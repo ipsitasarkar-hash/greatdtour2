@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Great D'Tour — Not just places to go. Experiences to remember.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <img src="assets/hero/logo.svg" alt="Great D'Tour" class="nav-logo-dark" height="34" />
+      <img src="assets/hero/logo-dark.svg" alt="Great D'Tour" class="nav-logo-light" height="34" />
+    </a>
+    <nav class="nav-links">
+      <a href="#" class="nav-link nav-link--active">Home</a>
+      <a href="#experiences" class="nav-link">Experiences</a>
+      <a href="volunteering.html" class="nav-link">Volunteering</a>
+      <a href="field-notes.html" class="nav-link">Field Notes</a>
+      <a href="about-us.html" class="nav-link">About Us</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="https://www.greatdtour.com/host" class="btn btn--orange btn--sm" target="_blank" rel="noopener">Become a Host</a>
+<div class="nav-avatar" aria-label="Account">AR</div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-video-wrap">
+      <video class="hero-video" id="heroVideo" autoplay muted playsinline loop>
+        <source src="assets/hero/videos/clip2.mp4" type="video/mp4" />
+      </video>
+      <img src="assets/hero/hero-bg.png" alt="" class="hero-img" />
+    </div>
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-title">
+      <p class="hero-title-line hero-title-italic">Not just places to go.</p>
+      <p class="hero-title-line hero-title-bold">Experiences to <span class="hero-title-orange">remember.</span></p>
+    </div>
+    <div class="hero-bottom">
+      <p class="hero-desc">Find journeys you won't find in a guidebook. Explore extraordinary adventures, living cultures, mindful escapes, and meaningful ways to make a difference.</p>
+      <div class="hero-ctas">
+        <a href="https://www.greatdtour.com/experiences" class="btn btn--white-pill" target="_blank" rel="noopener">Explore Experiences →</a>
+        <a href="#about" class="btn btn--outline-pill">Our Story</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span class="hero-scroll-label">Scroll</span>
+  </div>
+</section>
+
+<!-- ===== 01 — CATEGORIES ===== -->
+<section class="section-categories" id="categories">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header-left">
+        <div class="section-eyebrow">
+          <span class="eyebrow-num">01</span>
+          <span class="eyebrow-line"></span>
+          <span class="eyebrow-label">Explore by type</span>
+        </div>
+        <h2 class="section-heading">What kind of journey<br>calls <em class="heading-orange">you?</em></h2>
+      </div>
+      <a href="https://www.greatdtour.com/experiences" class="btn btn--ghost-dark" target="_blank" rel="noopener">Browse all →</a>
+    </div>
+
+    <div class="cat-mosaic">
+      <!-- Row 1: span3 + span3 + span2 + span2 + span2 = 12 -->
+      <a href="https://www.greatdtour.com/category/adventure" class="cat-tile cat-tile--span3 cat-tile--row1" target="_blank" rel="noopener">
+        <img src="assets/categories/adventure.png" alt="Adventure" class="cat-img" />
+        <div class="cat-gradient"></div>
+        <div class="cat-info">
+          <div class="cat-icon-wrap"><img src="assets/categories/icon-adventure.svg" alt="" class="cat-icon" /></div>
+          <span class="cat-name">Adventure</span>
+          <span class="cat-count">12 experiences</span>
+        </div>
+      </a>
+      <a href="https://www.greatdtour.com/category/wildlife" class="cat-tile cat-tile--span3 cat-tile--row1" target="_blank" rel="noopener">
+        <img src="assets/categories/wildlife.png" alt="Wildlife" class="cat-img" />
+        <div class="cat-gradient"></div>
+        <div class="cat-info">
+          <div class="cat-icon-wrap"><img src="assets/categories/icon-wildlife.svg" alt="" class="cat-icon" /></div>
+          <span class="cat-name">Wildlife</span>
+          <span class="cat-count">7 experiences</span>
+        </div>
+      </a>
+      <a href="https://www.greatdtour.com/category/wellness" class="cat-tile cat-tile--span2 cat-tile--row1" target="_blank" rel="noopener">
+        <img src="assets/categories/wellness.png" alt="Wellness &amp; Retreat" class="cat-img" />
+        <div class="cat-gradient"></div>
+        <div class="cat-info">
+          <div class="cat-icon-wrap"><img src="assets/categories/icon-wellness.svg" alt="" class="cat-icon" /></div>
+          <span class="cat-name">Wellness &amp; Retreat</span>
+          <span class="cat-count">8 experiences</span>
+        </div>
+      </a>
+      <a href="https://www.greatdtour.com/category/overlander" class="cat-tile cat-tile--span2 cat-tile--row1" target="_blank" rel="noopener">
+        <img src="assets/categories/overlander.png" alt="Overlander" class="cat-img" />
+        <div class="cat-gradient"></div>
+        <div class="cat-info">
+          <div class="cat-icon-wrap"><img src="assets/categories/icon-overlander.svg" alt="" class="cat-icon" /></div>
+          <span class="cat-name">Overlander</span>
+          <span class="cat-count">5 experiences</span>
+        </div>
+      </a>
+      <a href="https://www.greatdtour.com/category/culture" class="cat-tile cat-tile--span2 cat-tile--row1" target="_blank" rel="noopener">
+        <img src="assets/categories/culture.png" alt="Culture" class="cat-img" />
+        <div class="cat-gradient"></div>
+        <div class="cat-info">
+          <div class="cat-icon-wrap"><img src="assets/categories/icon-culture.svg" alt="" class="cat-icon" /></div>
+          <span class="cat-name">Culture</span>
+          <span class="cat-count">15 experiences</span>
+        </div>
+      </a>
+      <!-- Row 2: span2 × 6 = 12 -->
+      <a href="https://www.greatdtour.com/category/nature" class="cat-tile cat-tile--span2 cat-tile--row2" target="_blank" rel="noopener">
+        <img src="assets/categories/nature.png" alt="Nature" class="cat-img" />
+        <div class="cat-gradient"></div>
+        <div class="cat-info">
+          <div class="cat-icon-wrap"><img src="assets/categories/icon-nature.svg" alt="" class="cat-icon" /></div>
+          <span class="cat-name">Nature</span>
+          <span class="cat-count">11 experiences</span>
+        </div>
+      </a>
+      <a href="https://www.greatdtour.com/category/food" class="cat-tile cat-tile--span2 cat-tile--row2" target="_blank" rel="noopener">
+        <img src="assets/categories/food.png" alt="Food" class="cat-img" />
+        <div class="cat-gradient"></div>
+        <div class="cat-info">
+          <div class="cat-icon-wrap"><img src="assets/categories/icon-food.svg" alt="" class="cat-icon" /></div>
+          <span class="cat-name">Food</span>
+          <span class="cat-count">9 experiences</span>
+        </div>
+      </a>
+      <a href="https://www.greatdtour.com/category/staycation" class="cat-tile cat-tile--span2 cat-tile--row2" target="_blank" rel="noopener">
+        <img src="assets/categories/staycation.png" alt="Staycation" class="cat-img" />
+        <div class="cat-gradient"></div>
+        <div class="cat-info">
+          <div class="cat-icon-wrap"><img src="assets/categories/icon-staycation.svg" alt="" class="cat-icon" /></div>
+          <span class="cat-name">Staycation</span>
+          <span class="cat-count">6 experiences</span>
+        </div>
+      </a>
+      <a href="https://www.greatdtour.com/category/volunteering" class="cat-tile cat-tile--span2 cat-tile--row2" target="_blank" rel="noopener">
+        <img src="assets/categories/volunteering.png" alt="Volunteering" class="cat-img" />
+        <div class="cat-gradient"></div>
+        <div class="cat-info">
+          <div class="cat-icon-wrap"><img src="assets/categories/icon-volunteering.svg" alt="" class="cat-icon" /></div>
+          <span class="cat-name">Volunteering</span>
+          <span class="cat-count">18 programs</span>
+        </div>
+      </a>
+      <a href="https://www.greatdtour.com/category/workshop" class="cat-tile cat-tile--span2 cat-tile--row2" target="_blank" rel="noopener">
+        <img src="assets/categories/workshop.png" alt="Workshop" class="cat-img" />
+        <div class="cat-gradient"></div>
+        <div class="cat-info">
+          <div class="cat-icon-wrap"><img src="assets/categories/icon-workshop.svg" alt="" class="cat-icon" /></div>
+          <span class="cat-name">Workshop</span>
+          <span class="cat-count">10 workshops</span>
+        </div>
+      </a>
+      <a href="https://www.greatdtour.com/category/learning" class="cat-tile cat-tile--span2 cat-tile--row2" target="_blank" rel="noopener">
+        <img src="assets/categories/learning.png" alt="Learning – Courses" class="cat-img" />
+        <div class="cat-gradient"></div>
+        <div class="cat-info">
+          <div class="cat-icon-wrap"><img src="assets/categories/icon-learning.svg" alt="" class="cat-icon" /></div>
+          <span class="cat-name">Learning – Courses</span>
+          <span class="cat-count">7 courses</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 02 — EXPERIENCES ===== -->
+<section class="section-experiences" id="experiences">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header-left">
+        <div class="section-eyebrow">
+          <span class="eyebrow-num">02</span>
+          <span class="eyebrow-line"></span>
+          <span class="eyebrow-label">Curated journeys</span>
+        </div>
+        <h2 class="section-heading">Unique <em class="heading-orange">experiences.</em></h2>
+        <p class="section-desc">Explore India through its people, places, and traditions with journeys designed to create deeper connections and lasting memories.</p>
+      </div>
+      <a href="https://www.greatdtour.com/experiences" class="btn btn--ghost-dark" target="_blank" rel="noopener">Browse all →</a>
+    </div>
+  </div>
+  <div class="exp-cards-wrap">
+    <div class="exp-cards">
+      <a href="https://www.greatdtour.com/experience/spiti-valley-winter-trek" class="exp-card" target="_blank" rel="noopener">
+        <div class="exp-card-img-wrap">
+          <img src="assets/experiences/spiti.png" alt="Spiti Valley Winter Trek" class="exp-card-img" />
+          <span class="exp-tag exp-tag--featured">FEATURED</span>
+        </div>
+        <div class="exp-card-body">
+          <span class="exp-category">Adventure</span>
+          <h3 class="exp-title">Spiti Valley Winter Trek</h3>
+          <div class="exp-rating">
+            <span class="exp-star">★</span>
+            <span class="exp-rating-num">4.9</span>
+            <span class="exp-reviews">(84 reviews)</span>
+          </div>
+          <div class="exp-meta">
+            <span class="exp-meta-item"><img src="assets/experiences/icon-location.svg" alt="" class="exp-meta-icon" /> Himachal Pradesh</span>
+          </div>
+          <div class="exp-meta">
+            <span class="exp-meta-item"><img src="assets/experiences/icon-duration.svg" alt="" class="exp-meta-icon" /> 7 Days</span>
+            <span class="exp-meta-item"><img src="assets/experiences/icon-people.svg" alt="" class="exp-meta-icon" /> 6–10 people</span>
+          </div>
+          <p class="exp-desc">Follow ancient trade routes through frozen valleys, staying in monasteries and local homestays above 4,000m.</p>
+          <div class="exp-footer">
+            <div class="exp-price-row">
+              <span class="exp-price">₹31,500</span>
+              <span class="exp-price-old">₹38,000</span>
+            </div>
+            <span class="exp-tag exp-tag--discount">17% OFF</span>
+          </div>
+        </div>
+      </a>
+      <a href="https://www.greatdtour.com/experience/kerala-backwaters-wellness" class="exp-card" target="_blank" rel="noopener">
+        <div class="exp-card-img-wrap">
+          <img src="assets/experiences/kerala.png" alt="Kerala Backwaters Wellness Retreat" class="exp-card-img" />
+          <span class="exp-tag exp-tag--featured">FEATURED</span>
+        </div>
+        <div class="exp-card-body">
+          <span class="exp-category">Wellness Retreat</span>
+          <h3 class="exp-title">Kerala Backwaters Wellness Retreat</h3>
+          <div class="exp-rating">
+            <span class="exp-star">★</span>
+            <span class="exp-rating-num">4.9</span>
+            <span class="exp-reviews">(84 reviews)</span>
+          </div>
+          <div class="exp-meta">
+            <span class="exp-meta-item"><img src="assets/experiences/icon-location.svg" alt="" class="exp-meta-icon" /> Kerala</span>
+          </div>
+          <div class="exp-meta">
+            <span class="exp-meta-item"><img src="assets/experiences/icon-duration.svg" alt="" class="exp-meta-icon" /> 5 Days</span>
+            <span class="exp-meta-item"><img src="assets/experiences/icon-people.svg" alt="" class="exp-meta-icon" /> 6–10 people</span>
+          </div>
+          <p class="exp-desc">Drift through serene backwater canals, practise Ayurveda, and restore stillness in one of India's most tranquil landscapes.</p>
+          <div class="exp-footer">
+            <div class="exp-price-row">
+              <span class="exp-price">₹15,000</span>
+            </div>
+          </div>
+        </div>
+      </a>
+      <a href="https://www.greatdtour.com/experience/rajasthan-desert-immersion" class="exp-card" target="_blank" rel="noopener">
+        <div class="exp-card-img-wrap">
+          <img src="assets/experiences/rajasthan.png" alt="Rajasthan Desert Immersion" class="exp-card-img" />
+          <span class="exp-tag exp-tag--featured">FEATURED</span>
+        </div>
+        <div class="exp-card-body">
+          <span class="exp-category">Cultural</span>
+          <h3 class="exp-title">Rajasthan Desert Immersion</h3>
+          <div class="exp-rating">
+            <span class="exp-star">★</span>
+            <span class="exp-rating-num">4.9</span>
+            <span class="exp-reviews">(84 reviews)</span>
+          </div>
+          <div class="exp-meta">
+            <span class="exp-meta-item"><img src="assets/experiences/icon-location.svg" alt="" class="exp-meta-icon" /> Rajasthan</span>
+          </div>
+          <div class="exp-meta">
+            <span class="exp-meta-item"><img src="assets/experiences/icon-duration.svg" alt="" class="exp-meta-icon" /> 6 Days</span>
+            <span class="exp-meta-item"><img src="assets/experiences/icon-people.svg" alt="" class="exp-meta-icon" /> 10 people</span>
+          </div>
+          <p class="exp-desc">Navigate dunes by camel, sleep under open skies, and sit with pastoralist communities whose migrations map the land.</p>
+          <div class="exp-footer">
+            <div class="exp-price-row">
+              <span class="exp-price">₹21,000</span>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 — VOLUNTEERING ===== -->
+<section class="section-volunteering" id="volunteering">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header-left">
+        <div class="section-eyebrow">
+          <span class="eyebrow-num eyebrow-num--green">03</span>
+          <span class="eyebrow-line"></span>
+          <span class="eyebrow-label">Give back while you travel</span>
+        </div>
+        <h2 class="section-heading">Volunteering <em class="heading-green">programs.</em></h2>
+        <p class="section-desc">Be part of something bigger through work exchanges, apprenticeships, and community initiatives that connect you with local people and create a positive impact.</p>
+      </div>
+      <a href="https://www.greatdtour.com/volunteering" class="btn btn--ghost-dark" target="_blank" rel="noopener">Browse all →</a>
+    </div>
+  </div>
+  <div class="exp-cards-wrap">
+    <div class="exp-cards">
+      <a href="https://www.greatdtour.com/volunteering/tgi-treasure-hunt" class="vol-card" target="_blank" rel="noopener">
+        <div class="vol-card-img-wrap">
+          <img src="assets/volunteering/card1.png" alt="TGI Treasure Hunt" class="vol-card-img" />
+        </div>
+        <div class="vol-card-body">
+          <span class="vol-category">Education and Teaching</span>
+          <h3 class="vol-title">TGI Treasure Hunt | Travel, Learn, Transform | Experiential Learning</h3>
+          <p class="vol-desc">Support local NGOs and grassroots organisations with operational and logistical help where it's needed most.</p>
+          <div class="vol-meta">
+            <span class="vol-meta-item"><img src="assets/volunteering/icon-location.svg" alt="" class="vol-meta-icon" /> Gujarat</span>
+            <span class="vol-meta-item"><img src="assets/volunteering/icon-duration.svg" alt="" class="vol-meta-icon" /> 35 Days</span>
+            <span class="vol-meta-item"><img src="assets/volunteering/icon-spots.svg" alt="" class="vol-meta-icon" /> 10 Spots</span>
+          </div>
+        </div>
+      </a>
+      <a href="https://www.greatdtour.com/volunteering/regenerative-agriculture" class="vol-card" target="_blank" rel="noopener">
+        <div class="vol-card-img-wrap">
+          <img src="assets/volunteering/card2.png" alt="Work Exchange Regenerative Agriculture" class="vol-card-img" />
+        </div>
+        <div class="vol-card-body">
+          <span class="vol-category">Regenerative Agriculture</span>
+          <h3 class="vol-title">Work Exchange | Regenerative Agriculture | Common Skills</h3>
+          <p class="vol-desc">Live and work alongside host families while contributing meaningful labour to their land and harvest cycles.</p>
+          <div class="vol-meta">
+            <span class="vol-meta-item"><img src="assets/volunteering/icon-location.svg" alt="" class="vol-meta-icon" /> Karnataka</span>
+            <span class="vol-meta-item"><img src="assets/volunteering/icon-duration.svg" alt="" class="vol-meta-icon" /> 15 Days</span>
+            <span class="vol-meta-item"><img src="assets/volunteering/icon-spots.svg" alt="" class="vol-meta-icon" /> 10 Spots</span>
+          </div>
+        </div>
+      </a>
+      <a href="https://www.greatdtour.com/volunteering/organic-farming-seva" class="vol-card" target="_blank" rel="noopener">
+        <div class="vol-card-img-wrap">
+          <img src="assets/volunteering/card3.png" alt="Organic Farming Seva" class="vol-card-img" />
+        </div>
+        <div class="vol-card-body">
+          <span class="vol-category">Natural Building</span>
+          <h3 class="vol-title">Organic Farming Seva | Work Exchange | Sustainable Living</h3>
+          <p class="vol-desc">Learn traditional crafts and skills directly from master artisans in communities that have practised them for generations.</p>
+          <div class="vol-meta">
+            <span class="vol-meta-item"><img src="assets/volunteering/icon-location.svg" alt="" class="vol-meta-icon" /> Tamil Nadu</span>
+            <span class="vol-meta-item"><img src="assets/volunteering/icon-duration.svg" alt="" class="vol-meta-icon" /> 7 Days</span>
+            <span class="vol-meta-item"><img src="assets/volunteering/icon-spots.svg" alt="" class="vol-meta-icon" /> 10 Spots</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 — TESTIMONIALS ===== -->
+<section class="section-testimonials" id="testimonials">
+  <div class="container">
+    <div class="testi-top">
+      <div class="testi-top-left">
+        <div class="section-eyebrow section-eyebrow--dark">
+          <span class="eyebrow-num eyebrow-num--gold">04</span>
+          <span class="eyebrow-line eyebrow-line--dark"></span>
+          <span class="eyebrow-label eyebrow-label--dark">What travellers say</span>
+        </div>
+        <h2 class="section-heading section-heading--white">Heard from the<br><em class="heading-orange">community.</em></h2>
+      </div>
+      <a href="https://www.google.com/maps/place/Great+D%27Tour" class="testi-google-link" target="_blank" rel="noopener">
+        <img src="assets/testimonials/google-icon.svg" alt="" width="18" height="18" />
+        See all Google Reviews
+      </a>
+    </div>
+
+    <div class="testi-meta-row">
+      <div class="testi-avatars">
+        <img src="assets/testimonials/avatar1.png" alt="" class="testi-avatar" />
+        <img src="assets/testimonials/avatar2.png" alt="" class="testi-avatar" />
+        <img src="assets/testimonials/avatar3.png" alt="" class="testi-avatar" />
+        <img src="assets/testimonials/avatar4.png" alt="" class="testi-avatar" />
+        <img src="assets/testimonials/avatar1.png" alt="" class="testi-avatar" />
+        <img src="assets/testimonials/avatar2.png" alt="" class="testi-avatar" />
+        <img src="assets/testimonials/avatar3.png" alt="" class="testi-avatar" />
+        <img src="assets/testimonials/avatar4.png" alt="" class="testi-avatar" />
+      </div>
+      <div class="testi-rating-box">
+        <span class="testi-rating-num">4.9</span>
+        <div class="testi-rating-right">
+          <div class="testi-stars-row">★★★★★</div>
+          <span class="testi-rating-label">Based on 120+ Google Reviews</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-cards">
+      <div class="testi-card">
+        <div class="testi-card-stars">★★★★★</div>
+        <blockquote class="testi-quote">"The work exchange in Karnataka was life-changing. Waking up to farm work, learning from the family, and spending evenings listening to their stories — nothing prepares you for how real it feels."</blockquote>
+        <div class="testi-author">
+          <div class="testi-author-avatar">P</div>
+          <div>
+            <span class="testi-author-name">Priya S.</span>
+            <span class="testi-author-role">Work Exchange · Karnataka · Oct 2026</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-card-stars">★★★★★</div>
+        <blockquote class="testi-quote">"Spiti in winter is brutal and beautiful. GDT handled every detail — the monastery stays, the route, the safety planning. I never felt like a tourist, I felt like a guest."</blockquote>
+        <div class="testi-author">
+          <div class="testi-author-avatar">R</div>
+          <div>
+            <span class="testi-author-name">Rohan M.</span>
+            <span class="testi-author-role">Adventure · Spiti Valley · Jan 2026</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-card-stars">★★★★★</div>
+        <blockquote class="testi-quote">"I came to Coorg for a week and ended up staying two. The coffee trails, the seed bank visit, meeting the local farmers — it was the most grounding travel I've ever done."</blockquote>
+        <div class="testi-author">
+          <div class="testi-author-avatar">A</div>
+          <div>
+            <span class="testi-author-name">Ananya K.</span>
+            <span class="testi-author-role">Immersion Learning · Coorg · Sep 2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 05 — FIELD NOTES ===== -->
+<section class="section-fieldnotes" id="field-notes">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header-left">
+        <div class="section-eyebrow">
+          <span class="eyebrow-num">05</span>
+          <span class="eyebrow-line"></span>
+          <span class="eyebrow-label">From the field</span>
+        </div>
+        <h2 class="section-heading">Field Notes</h2>
+      </div>
+      <a href="https://www.greatdtour.com/post" class="btn btn--ghost-dark" target="_blank" rel="noopener">All Stories →</a>
+    </div>
+
+    <div class="fn-grid">
+      <a href="https://www.greatdtour.com/post/meaningful-uttarakhand" class="fn-card" target="_blank" rel="noopener">
+        <div class="fn-thumb"><img src="assets/fieldnotes/article1.png" alt="A More Meaningful Way to Experience Uttarakhand" loading="lazy" /></div>
+        <div class="fn-body">
+          <span class="fn-meta">Nov 2024 · 8 min read</span>
+          <h3 class="fn-title">A More Meaningful Way to Experience Uttarakhand</h3>
+          <span class="fn-author">GDT Editorial</span>
+        </div>
+      </a>
+      <a href="https://www.greatdtour.com/post/slow-down-spiti" class="fn-card" target="_blank" rel="noopener">
+        <div class="fn-thumb"><img src="assets/fieldnotes/article2.png" alt="What it means to slow down in Spiti Valley" loading="lazy" /></div>
+        <div class="fn-body">
+          <span class="fn-meta">Nov 2024 · 8 min read</span>
+          <h3 class="fn-title">What it means to slow down in Spiti Valley</h3>
+          <span class="fn-author">GDT Editorial</span>
+        </div>
+      </a>
+      <a href="https://www.greatdtour.com/post/seed-banks-coorg" class="fn-card" target="_blank" rel="noopener">
+        <div class="fn-thumb"><img src="assets/fieldnotes/article3.png" alt="The forgotten seed banks of Coorg" loading="lazy" /></div>
+        <div class="fn-body">
+          <span class="fn-meta">Nov 2024 · 8 min read</span>
+          <h3 class="fn-title">The forgotten seed banks of Coorg</h3>
+          <span class="fn-author">GDT Editorial</span>
+        </div>
+      </a>
+      <a href="https://www.greatdtour.com/post/pottery-ramesh" class="fn-card" target="_blank" rel="noopener">
+        <div class="fn-thumb"><img src="assets/fieldnotes/article4.png" alt="Learning pottery with 72-year-old Ramesh" loading="lazy" /></div>
+        <div class="fn-body">
+          <span class="fn-meta">Nov 2024 · 8 min read</span>
+          <h3 class="fn-title">Learning pottery with 72-year-old Ramesh</h3>
+          <span class="fn-author">GDT Editorial</span>
+        </div>
+      </a>
+      <a href="https://www.greatdtour.com/post/nomads-thar" class="fn-card" target="_blank" rel="noopener">
+        <div class="fn-thumb"><img src="assets/fieldnotes/article5.png" alt="Nomads of the Thar" loading="lazy" /></div>
+        <div class="fn-body">
+          <span class="fn-meta">Nov 2024 · 8 min read</span>
+          <h3 class="fn-title">Nomads of the Thar, and the maps they carry in their hearts</h3>
+          <span class="fn-author">GDT Editorial</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 06 — ABOUT ===== -->
+<section class="section-about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-col">
+        <div class="about-img-main">
+          <img src="assets/about/community.png" alt="GDT community gathered around a fire" />
+        </div>
+        <div class="about-img-inset">
+          <img src="assets/about/volunteer.png" alt="Volunteer at work" />
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="section-eyebrow">
+          <span class="eyebrow-num">06</span>
+          <span class="eyebrow-line"></span>
+          <span class="eyebrow-label">Who we are</span>
+        </div>
+        <h2 class="section-heading">Why <em class="heading-orange">Great D'Tour?</em></h2>
+        <p class="about-para">Great D'Tour was born from a simple belief — that the most meaningful journeys happen when you stop being a visitor and start being a participant. We connect curious travellers with host communities across India who want to share their land, their craft, and their way of life.</p>
+        <p class="about-para">We're not a tour operator. Every program is designed with the host community first — real work, real relationships, and real impact on both sides. Whether you're planting seeds in Karnataka, learning weaving in Rajasthan, or walking trade routes in Spiti, you leave having truly given something back.</p>
+        <div class="about-stats">
+          <div class="about-stat">
+            <span class="about-stat-num">120+</span>
+            <span class="about-stat-label">Host communities</span>
+          </div>
+          <div class="about-stat">
+            <span class="about-stat-num">18</span>
+            <span class="about-stat-label">States across India</span>
+          </div>
+          <div class="about-stat">
+            <span class="about-stat-num">3,400+</span>
+            <span class="about-stat-label">Travellers hosted</span>
+          </div>
+        </div>
+        <a href="https://www.greatdtour.com/about" class="btn btn--orange" target="_blank" rel="noopener">Our Story</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" id="footer">
+  <div class="footer-quote-wrap">
+    <p class="footer-quote">"Not a travel agency. Not just a tour aggregator. A movement for authentic exploration."</p>
+  </div>
+  <div class="container">
+    <div class="footer-cols">
+      <div class="footer-brand">
+        <span class="footer-brand-name">Great D'Tour</span>
+        <p class="footer-brand-tagline">Follow our journey as we curate India's most unique travel stories.</p>
+        <div class="footer-socials">
+          <a href="https://facebook.com/greatdtour" class="footer-social" target="_blank" rel="noopener" aria-label="Facebook">
+            <img src="assets/footer/social-facebook.svg" alt="Facebook" width="20" height="20" />
+          </a>
+          <a href="https://twitter.com/greatdtour" class="footer-social" target="_blank" rel="noopener" aria-label="Twitter">
+            <img src="assets/footer/social-twitter.svg" alt="Twitter" width="20" height="20" />
+          </a>
+          <a href="https://instagram.com/greatdtour" class="footer-social" target="_blank" rel="noopener" aria-label="Instagram">
+            <img src="assets/footer/social-instagram-bg.svg" alt="Instagram" width="20" height="20" />
+          </a>
+          <a href="https://linkedin.com/company/greatdtour" class="footer-social" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <img src="assets/footer/social-linkedin-box.svg" alt="LinkedIn" width="20" height="20" />
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-heading">Explore</h4>
+        <ul class="footer-col-list">
+          <li><a href="/">Home</a></li>
+          <li><a href="field-notes.html">Field Notes</a></li>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="https://www.greatdtour.com/share-story" target="_blank" rel="noopener">Share your Story</a></li>
+          <li><a href="https://www.greatdtour.com/host" target="_blank" rel="noopener">Partner with Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-heading">Legal</h4>
+        <ul class="footer-col-list">
+          <li><a href="https://www.greatdtour.com/privacy" target="_blank" rel="noopener">Privacy Policy</a></li>
+          <li><a href="https://www.greatdtour.com/terms" target="_blank" rel="noopener">Terms of Service</a></li>
+          <li><a href="https://www.greatdtour.com/cookies" target="_blank" rel="noopener">Cookie Policy</a></li>
+          <li><a href="https://www.greatdtour.com/disclaimer" target="_blank" rel="noopener">Disclaimer</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-heading">Connect</h4>
+        <ul class="footer-col-list">
+          <li><a href="https://www.greatdtour.com/contact" target="_blank" rel="noopener">Contact Us</a></li>
+          <li><a href="https://www.greatdtour.com/support" target="_blank" rel="noopener">Support</a></li>
+          <li><a href="https://www.greatdtour.com/advertise" target="_blank" rel="noopener">Advertise</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 GreatD'Tour. All Rights Reserved by Chomps Innovation Labs LLP, Bengaluru, India</p>
+    <div class="footer-legal-links">
+      <a href="https://www.greatdtour.com/privacy" target="_blank" rel="noopener">Privacy</a>
+      <span class="footer-sep">|</span>
+      <a href="https://www.greatdtour.com/terms" target="_blank" rel="noopener">Terms</a>
+      <span class="footer-sep">|</span>
+      <a href="https://www.greatdtour.com/cookies" target="_blank" rel="noopener">Cookies</a>
+      <span class="footer-sep">|</span>
+      <a href="https://www.greatdtour.com/sitemap" target="_blank" rel="noopener">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  // ── NAV: fully transparent on hero → white light theme on scroll ──
+  var nav = document.getElementById('nav');
+  function updateNav() {
+    nav.classList.toggle('nav--scrolled', window.scrollY > 60);
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  // ── HERO VIDEO: single looping beach/aerial clip ──────────────
+  var video = document.getElementById('heroVideo');
+  video.addEventListener('playing', function() {
+    video.classList.add('is-ready');
+  });
+  video.play().catch(function(){});
+})();
+</script>
+</body>
+</html>

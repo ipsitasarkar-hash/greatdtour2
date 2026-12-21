@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volunteering Programs — Great D'Tour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,500;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="about-us.css" />
+  <link rel="stylesheet" href="volunteering.css" />
+</head>
+<body>
+
+<!-- ===== NAV (same as About Us — always white) ===== -->
+<header class="nav nav--light" id="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <img src="assets/hero/logo-dark.svg" alt="Great D'Tour" height="34" />
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="index.html#experiences" class="nav-link">Experiences</a>
+      <a href="volunteering.html" class="nav-link nav-link--active">Volunteering</a>
+      <a href="field-notes.html" class="nav-link">Field Notes</a>
+      <a href="about-us.html" class="nav-link">About Us</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="https://www.greatdtour.com/host" class="btn btn--orange btn--sm" target="_blank" rel="noopener">Become a Host</a>
+      <div class="nav-avatar" aria-label="Account">AR</div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== PAGE HEADER (minimal) ===== -->
+<section class="vp-header">
+  <div class="vp-header-inner">
+    <div class="vp-header-text">
+      <p class="vp-header-eyebrow">Give back while you travel</p>
+      <h1 class="vp-header-title">Volunteering <em>Programs</em></h1>
+      <p class="vp-header-meta">Volunteering programs across India</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEARCH + FILTER BAR ===== -->
+<div class="vp-filterbar" id="filterbar">
+  <div class="vp-filterbar-inner">
+    <div class="vp-search-wrap">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <circle cx="7" cy="7" r="5" stroke="#9ca3af" stroke-width="1.5"/>
+        <path d="M11 11l3 3" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <input class="vp-search" id="searchInput" type="text" placeholder="Search Programs" />
+      <button class="vp-search-clear" id="searchClear" aria-label="Clear">✕</button>
+    </div>
+    <div class="vp-filterbar-actions">
+      <button class="vp-filter-btn" id="filterToggle">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 3h12M3 7h8M5 11h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Filters
+        <span class="vp-filter-count" id="filterCount" style="display:none">0</span>
+      </button>
+      <button class="vp-clear-btn" id="clearAllBtn">Clear filters</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FILTER DRAWER ===== -->
+<div class="vp-drawer-overlay" id="drawerOverlay"></div>
+<aside class="vp-drawer" id="filterDrawer" aria-hidden="true">
+  <div class="vp-drawer-head">
+    <span class="vp-drawer-title">Filters</span>
+    <button class="vp-drawer-close" id="drawerClose" aria-label="Close filters">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 3l10 10M13 3L3 13" stroke="#374151" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <div class="vp-drawer-body vp-drawer-body--tabbed">
+
+    <!-- Left: vertical tab nav -->
+    <nav class="vp-tab-nav" id="drawerTabNav">
+      <button class="vp-tab-nav-item vp-tab-nav-item--active" data-tab="cat">Category</button>
+      <button class="vp-tab-nav-item" data-tab="month">Month</button>
+      <button class="vp-tab-nav-item" data-tab="loc">Location</button>
+      <button class="vp-tab-nav-item" data-tab="skill">Skill</button>
+      <button class="vp-tab-nav-item" data-tab="type">Program Format</button>
+      <button class="vp-tab-nav-item" data-tab="cost">Cost</button>
+      <button class="vp-tab-nav-item" data-tab="host">Host</button>
+    </nav>
+
+    <!-- Right: panels -->
+    <div class="vp-tab-panels">
+
+      <!-- Category + Subcategory panel -->
+      <div class="vp-tab-panel vp-tab-panel--active" data-panel="cat">
+        <h4 class="vp-tab-panel-title">Category</h4>
+        <label class="vp-check"><input type="checkbox" name="cat" value="community" /> Community, People and Livelihoods</label>
+        <label class="vp-check"><input type="checkbox" name="cat" value="craft" /> Craft, Heritage and Culture</label>
+        <label class="vp-check"><input type="checkbox" name="cat" value="hospitality" /> Hospitality and Business Operations</label>
+        <label class="vp-check"><input type="checkbox" name="cat" value="nature" /> Nature and Conservation</label>
+        <label class="vp-check"><input type="checkbox" name="cat" value="sustainable" /> Sustainable Living and Renewable Resources</label>
+        <label class="vp-check"><input type="checkbox" name="cat" value="wellness" /> Wellness and Traditional Practice</label>
+
+        <h4 class="vp-tab-panel-title vp-tab-panel-title--sub">Subcategory</h4>
+        <label class="vp-check"><input type="checkbox" name="subcat" value="community-wellness" /> Community Wellness</label>
+        <label class="vp-check"><input type="checkbox" name="subcat" value="digital-support" /> Digital Support</label>
+        <label class="vp-check"><input type="checkbox" name="subcat" value="disaster-relief" /> Disaster Relief</label>
+        <label class="vp-check"><input type="checkbox" name="subcat" value="education-teaching" /> Education and Teaching</label>
+        <label class="vp-check"><input type="checkbox" name="subcat" value="farm-animal-care" /> Farm Animal Care</label>
+        <label class="vp-check"><input type="checkbox" name="subcat" value="farming" /> Farming</label>
+        <label class="vp-check"><input type="checkbox" name="subcat" value="rural-infrastructure" /> Rural Infrastructure</label>
+        <label class="vp-check"><input type="checkbox" name="subcat" value="special-care" /> Special Care</label>
+        <label class="vp-check"><input type="checkbox" name="subcat" value="vocational-skills" /> Vocational Skills Training</label>
+        <label class="vp-check"><input type="checkbox" name="subcat" value="women-youth" /> Women &amp; Youth Empowerment</label>
+        <label class="vp-check"><input type="checkbox" name="subcat" value="culinary-heritage" /> Culinary Heritage</label>
+        <label class="vp-check"><input type="checkbox" name="subcat" value="cultural-safeguarding" /> Cultural Safeguarding</label>
+        <label class="vp-check"><input type="checkbox" name="subcat" value="folk-arts" /> Folk Arts</label>
+        <label class="vp-check"><input type="checkbox" name="subcat" value="heritage-restoration" /> Heritage Restoration</label>
+        <label class="vp-check"><input type="checkbox" name="subcat" value="traditional-craft" /> Traditional Craft</label>
+      </div>
+
+      <!-- Month + Duration panel -->
+      <div class="vp-tab-panel" data-panel="month">
+        <h4 class="vp-tab-panel-title">Month</h4>
+        <div class="vp-select-field">
+          <select id="monthFilter" name="month" class="vp-native-select">
+            <option value="">Any month</option>
+            <option value="jan">January</option>
+            <option value="feb">February</option>
+            <option value="mar">March</option>
+            <option value="apr">April</option>
+            <option value="may">May</option>
+            <option value="jun">June</option>
+            <option value="jul">July</option>
+            <option value="aug">August</option>
+            <option value="sep">September</option>
+            <option value="oct">October</option>
+            <option value="nov">November</option>
+            <option value="dec">December</option>
+          </select>
+          <svg class="vp-select-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+
+        <h4 class="vp-tab-panel-title vp-tab-panel-title--sub">Duration</h4>
+        <div class="vp-select-field">
+          <select id="durFilter" name="dur" class="vp-native-select">
+            <option value="">Any duration</option>
+            <option value="1w">1 week</option>
+            <option value="2w">2 weeks</option>
+            <option value="3w">3 weeks</option>
+            <option value="3w+">3 weeks+</option>
+          </select>
+          <svg class="vp-select-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <!-- Location panel -->
+      <div class="vp-tab-panel" data-panel="loc">
+        <label class="vp-check"><input type="checkbox" name="loc" value="gujarat" /> Gujarat</label>
+        <label class="vp-check"><input type="checkbox" name="loc" value="karnataka" /> Karnataka</label>
+        <label class="vp-check"><input type="checkbox" name="loc" value="kerala" /> Kerala</label>
+        <label class="vp-check"><input type="checkbox" name="loc" value="ladakh" /> Ladakh</label>
+        <label class="vp-check"><input type="checkbox" name="loc" value="maharashtra" /> Maharashtra</label>
+        <label class="vp-check"><input type="checkbox" name="loc" value="rajasthan" /> Rajasthan</label>
+        <label class="vp-check"><input type="checkbox" name="loc" value="tamil-nadu" /> Tamil Nadu</label>
+        <label class="vp-check"><input type="checkbox" name="loc" value="uttarakhand" /> Uttarakhand</label>
+      </div>
+
+      <!-- Skill panel -->
+      <div class="vp-tab-panel" data-panel="skill">
+        <label class="vp-check"><input type="checkbox" name="skill" value="required" /> Required</label>
+        <label class="vp-check"><input type="checkbox" name="skill" value="not-required" /> Not Required</label>
+      </div>
+
+      <!-- Program Format panel -->
+      <div class="vp-tab-panel" data-panel="type">
+        <label class="vp-check"><input type="checkbox" name="type" value="apprenticeship" /> Apprenticeship</label>
+        <label class="vp-check"><input type="checkbox" name="type" value="operation-support" /> Operation Support</label>
+        <label class="vp-check"><input type="checkbox" name="type" value="community-service" /> Community Service</label>
+        <label class="vp-check"><input type="checkbox" name="type" value="work-exchange" /> Work Exchange</label>
+      </div>
+
+      <!-- Cost panel -->
+      <div class="vp-tab-panel" data-panel="cost">
+        <label class="vp-check"><input type="checkbox" name="cost" value="free" /> Free</label>
+        <label class="vp-check"><input type="checkbox" name="cost" value="paid" /> Paid</label>
+      </div>
+
+      <!-- Host panel -->
+      <div class="vp-tab-panel" data-panel="host">
+        <label class="vp-check"><input type="checkbox" name="host" value="guest-allowed" /> Guest Allowed</label>
+        <label class="vp-check"><input type="checkbox" name="host" value="women-friendly" /> Women Friendly</label>
+        <label class="vp-check"><input type="checkbox" name="host" value="allowance" /> Allowance</label>
+      </div>
+
+    </div><!-- /vp-tab-panels -->
+  </div><!-- /vp-drawer-body -->
+
+  <div class="vp-drawer-foot">
+    <button class="vp-drawer-reset-btn" id="drawerReset">Clear</button>
+    <button class="vp-drawer-apply btn btn--orange vp-drawer-apply--pill" id="drawerApply">Apply filters</button>
+  </div>
+</aside>
+
+<!-- ===== PROGRAM CARDS GRID ===== -->
+<section class="vp-programs">
+  <div class="vp-programs-inner">
+
+    <!-- Active filter tags -->
+    <div class="vp-active-tags" id="activeTags" style="display:none"></div>
+
+    <p class="vp-results-label"><span id="programCount">12</span> programs found</p>
+
+    <div class="vp-grid" id="volGrid">
+
+      <!-- Card 1 -->
+      <a href="https://www.greatdtour.com/volunteering/tgi-treasure-hunt" class="vp-card"
+         target="_blank" rel="noopener"
+         data-cat="community" data-loc="gujarat" data-dur="long" data-type="community-service"
+         data-cost="paid" data-meals="included" data-skill="not-required" data-host=""
+         data-subcat="education-teaching"
+         data-search="tgi treasure hunt gujarat education teaching india">
+        <div class="vp-card-img">
+          <img src="assets/volunteering-page/p1.jpg" alt="TGI Treasure Hunt" />
+          <span class="vp-card-tag">Featured</span>
+        </div>
+        <div class="vp-card-body">
+          <p class="vp-card-cat">Education and Teaching</p>
+          <h3 class="vp-card-title">TGI Treasure Hunt | Travel, Learn, Transform | Experiential Learning</h3>
+          <p class="vp-card-desc">Embark on a transformative 5-week journey across India — The Great Indian Treasure Hunt, 9th Edition.</p>
+          <div class="vp-card-meta">
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="6" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M7 1C4.24 1 2 3.24 2 6c0 3.75 5 7 5 7s5-3.25 5-7c0-2.76-2.24-5-5-5z" stroke="currentColor" stroke-width="1.3"/></svg> Gujarat</span>
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4v3l2 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 35 Days</span>
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><path d="M7 7a3 3 0 100-6 3 3 0 000 6zM2 13c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 10 Spots</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 2 -->
+      <a href="https://www.greatdtour.com/volunteering/organic-farming-seva" class="vp-card"
+         target="_blank" rel="noopener"
+         data-cat="sustainable" data-loc="tamil-nadu" data-dur="short" data-type="work-exchange"
+         data-cost="free" data-meals="included" data-skill="not-required" data-host="women-friendly"
+         data-subcat="farming"
+         data-search="organic farming seva sustainable ayurveda tamil nadu">
+        <div class="vp-card-img">
+          <img src="assets/volunteering-page/p2.jpg" alt="Organic Farming Seva" />
+        </div>
+        <div class="vp-card-body">
+          <p class="vp-card-cat">Sustainable Living</p>
+          <h3 class="vp-card-title">Organic Farming Seva | Work Exchange | Sustainable Living</h3>
+          <p class="vp-card-desc">Experience organic farming, reconnect with nature and become part of a greener, more sustainable community.</p>
+          <div class="vp-card-meta">
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="6" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M7 1C4.24 1 2 3.24 2 6c0 3.75 5 7 5 7s5-3.25 5-7c0-2.76-2.24-5-5-5z" stroke="currentColor" stroke-width="1.3"/></svg> Tamil Nadu</span>
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4v3l2 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 7 Days</span>
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><path d="M7 7a3 3 0 100-6 3 3 0 000 6zM2 13c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 10 Spots</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 3 -->
+      <a href="https://www.greatdtour.com/volunteering/regenerative-agriculture" class="vp-card"
+         target="_blank" rel="noopener"
+         data-cat="sustainable" data-loc="karnataka" data-dur="short" data-type="work-exchange"
+         data-cost="free" data-meals="included" data-skill="not-required" data-host=""
+         data-subcat="farming"
+         data-search="regenerative agriculture forest garden suryavana karnataka">
+        <div class="vp-card-img">
+          <img src="assets/volunteering-page/p3.jpg" alt="Regenerative Agriculture" />
+        </div>
+        <div class="vp-card-body">
+          <p class="vp-card-cat">Regenerative Agriculture</p>
+          <h3 class="vp-card-title">Work Exchange | Regenerative Agriculture | Common Skills</h3>
+          <p class="vp-card-desc">Suryavana is a regenerative forest garden bringing together nature, farming, and animal care in Karnataka.</p>
+          <div class="vp-card-meta">
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="6" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M7 1C4.24 1 2 3.24 2 6c0 3.75 5 7 5 7s5-3.25 5-7c0-2.76-2.24-5-5-5z" stroke="currentColor" stroke-width="1.3"/></svg> Karnataka</span>
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4v3l2 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 15 Days</span>
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><path d="M7 7a3 3 0 100-6 3 3 0 000 6zM2 13c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 2 Spots</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 4 -->
+      <a href="https://www.greatdtour.com/volunteering/farming-coorg" class="vp-card"
+         target="_blank" rel="noopener"
+         data-cat="sustainable" data-loc="karnataka" data-dur="short" data-type="work-exchange"
+         data-cost="free" data-meals="included" data-skill="not-required" data-host="guest-allowed"
+         data-subcat="farming"
+         data-search="farming coorg mannvana karnataka work exchange">
+        <div class="vp-card-img">
+          <img src="assets/volunteering-page/p4.jpg" alt="Farming Work Exchange Coorg" />
+        </div>
+        <div class="vp-card-body">
+          <p class="vp-card-cat">Farming</p>
+          <h3 class="vp-card-title">Work Exchange | Farming | Common Skills</h3>
+          <p class="vp-card-desc">Live and work alongside a welcoming host family at a 6–7 year-old family-owned farm in the hills of Coorg.</p>
+          <div class="vp-card-meta">
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="6" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M7 1C4.24 1 2 3.24 2 6c0 3.75 5 7 5 7s5-3.25 5-7c0-2.76-2.24-5-5-5z" stroke="currentColor" stroke-width="1.3"/></svg> Karnataka</span>
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4v3l2 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 7 Days</span>
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><path d="M7 7a3 3 0 100-6 3 3 0 000 6zM2 13c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 15 Spots</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 5 -->
+      <a href="https://www.greatdtour.com/volunteering/community-wellness-maharashtra" class="vp-card"
+         target="_blank" rel="noopener"
+         data-cat="community" data-loc="maharashtra" data-dur="long" data-type="community-service"
+         data-cost="paid" data-meals="separate" data-skill="required" data-host="women-friendly"
+         data-subcat="community-wellness"
+         data-search="community wellness maharashtra jamkhed health outreach">
+        <div class="vp-card-img">
+          <img src="assets/volunteering-page/p5.jpg" alt="Community Wellness Maharashtra" />
+        </div>
+        <div class="vp-card-body">
+          <p class="vp-card-cat">Community Wellness</p>
+          <h3 class="vp-card-title">Community Service | Community Wellness | Outreach</h3>
+          <p class="vp-card-desc">In the dry heartland of Maharashtra, the Jamkhed region became known worldwide for a simple idea — that communities can lead their own health revolution.</p>
+          <div class="vp-card-meta">
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="6" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M7 1C4.24 1 2 3.24 2 6c0 3.75 5 7 5 7s5-3.25 5-7c0-2.76-2.24-5-5-5z" stroke="currentColor" stroke-width="1.3"/></svg> Maharashtra</span>
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4v3l2 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 30 Days</span>
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><path d="M7 7a3 3 0 100-6 3 3 0 000 6zM2 13c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 8 Spots</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 6 -->
+      <a href="https://www.greatdtour.com/volunteering/culinary-heritage-coorg" class="vp-card"
+         target="_blank" rel="noopener"
+         data-cat="craft" data-loc="karnataka" data-dur="short" data-type="work-exchange"
+         data-cost="free" data-meals="included" data-skill="not-required" data-host="allowance"
+         data-subcat="culinary-heritage"
+         data-search="culinary heritage coorg traditional cooking kodava karnataka">
+        <div class="vp-card-img">
+          <img src="assets/volunteering-page/p6.jpg" alt="Culinary Heritage Coorg" />
+        </div>
+        <div class="vp-card-body">
+          <p class="vp-card-cat">Culinary Heritage</p>
+          <h3 class="vp-card-title">Work Exchange | Culinary Heritage | Traditional Cooking</h3>
+          <p class="vp-card-desc">In the coffee-scented hills of Coorg, learn traditional Kodava cooking shaped by monsoon rains, forest foraging, and heritage.</p>
+          <div class="vp-card-meta">
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="6" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M7 1C4.24 1 2 3.24 2 6c0 3.75 5 7 5 7s5-3.25 5-7c0-2.76-2.24-5-5-5z" stroke="currentColor" stroke-width="1.3"/></svg> Karnataka</span>
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4v3l2 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 15 Days</span>
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><path d="M7 7a3 3 0 100-6 3 3 0 000 6zM2 13c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 5 Spots</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 7 -->
+      <a href="https://www.greatdtour.com/volunteering/digital-support-mannvana" class="vp-card"
+         target="_blank" rel="noopener"
+         data-cat="hospitality" data-loc="karnataka" data-dur="long" data-type="community-service"
+         data-cost="free" data-meals="included" data-skill="required" data-host=""
+         data-subcat="digital-support"
+         data-search="digital support social media mannvana coorg karnataka content">
+        <div class="vp-card-img">
+          <img src="assets/volunteering-page/p7.jpg" alt="Digital Support MannVana" />
+        </div>
+        <div class="vp-card-body">
+          <p class="vp-card-cat">Digital Support</p>
+          <h3 class="vp-card-title">Community Service | Digital Support | Social Media Content</h3>
+          <p class="vp-card-desc">Help a family-owned farm in Coorg grow its digital presence through content creation, social media strategy, and storytelling.</p>
+          <div class="vp-card-meta">
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="6" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M7 1C4.24 1 2 3.24 2 6c0 3.75 5 7 5 7s5-3.25 5-7c0-2.76-2.24-5-5-5z" stroke="currentColor" stroke-width="1.3"/></svg> Karnataka</span>
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4v3l2 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 30 Days</span>
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><path d="M7 7a3 3 0 100-6 3 3 0 000 6zM2 13c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 2 Spots</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 8 -->
+      <a href="https://www.greatdtour.com/volunteering/natural-building-workshop" class="vp-card"
+         target="_blank" rel="noopener"
+         data-cat="sustainable" data-loc="karnataka" data-dur="short" data-type="work-exchange"
+         data-cost="paid" data-meals="included" data-skill="not-required" data-host=""
+         data-subcat="rural-infrastructure"
+         data-search="natural building workshop earthen construction mannvana coorg">
+        <div class="vp-card-img">
+          <img src="assets/volunteering-page/p8.jpg" alt="Natural Building Workshop" />
+        </div>
+        <div class="vp-card-body">
+          <p class="vp-card-cat">Natural Building</p>
+          <h3 class="vp-card-title">Natural Building Workshop | 7 Days | MannVana Farm</h3>
+          <p class="vp-card-desc">A 7-day immersive natural building workshop. Learn traditional earthen construction techniques from experienced builders.</p>
+          <div class="vp-card-meta">
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="6" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M7 1C4.24 1 2 3.24 2 6c0 3.75 5 7 5 7s5-3.25 5-7c0-2.76-2.24-5-5-5z" stroke="currentColor" stroke-width="1.3"/></svg> Karnataka</span>
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4v3l2 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 7 Days</span>
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><path d="M7 7a3 3 0 100-6 3 3 0 000 6zM2 13c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 20 Spots</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 9 -->
+      <a href="https://www.greatdtour.com/volunteering/hostel-operations-gokarna" class="vp-card"
+         target="_blank" rel="noopener"
+         data-cat="hospitality" data-loc="karnataka" data-dur="long" data-type="work-exchange"
+         data-cost="free" data-meals="included" data-skill="not-required" data-host="guest-allowed"
+         data-subcat="community-wellness"
+         data-search="hostel operations gokarna music community goko karnataka">
+        <div class="vp-card-img">
+          <img src="assets/volunteering-page/p9.jpg" alt="Hostel Operations Gokarna" />
+        </div>
+        <div class="vp-card-body">
+          <p class="vp-card-cat">Hostel Operations</p>
+          <h3 class="vp-card-title">Work Exchange | Hostel Operations | Music &amp; Community</h3>
+          <p class="vp-card-desc">Help run a community-driven hostel in Gokarna while jamming with travellers from around the world.</p>
+          <div class="vp-card-meta">
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="6" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M7 1C4.24 1 2 3.24 2 6c0 3.75 5 7 5 7s5-3.25 5-7c0-2.76-2.24-5-5-5z" stroke="currentColor" stroke-width="1.3"/></svg> Karnataka</span>
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4v3l2 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 30 Days</span>
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><path d="M7 7a3 3 0 100-6 3 3 0 000 6zM2 13c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 2 Spots</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 10 -->
+      <a href="https://www.greatdtour.com/volunteering/operation-regen-ag" class="vp-card"
+         target="_blank" rel="noopener"
+         data-cat="sustainable" data-loc="karnataka" data-dur="medium" data-type="operation-support"
+         data-cost="free" data-meals="separate" data-skill="not-required" data-host=""
+         data-subcat="farming"
+         data-search="operation support regenerative agriculture karnataka soil farming">
+        <div class="vp-card-img">
+          <img src="assets/volunteering-page/p10.jpg" alt="Operation Support Agriculture" />
+        </div>
+        <div class="vp-card-body">
+          <p class="vp-card-cat">Regenerative Agriculture</p>
+          <h3 class="vp-card-title">Operation Support | Regenerative Agriculture | 28 Days</h3>
+          <p class="vp-card-desc">Support regenerative farming operations across planting cycles, soil management, and harvest in Karnataka.</p>
+          <div class="vp-card-meta">
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="6" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M7 1C4.24 1 2 3.24 2 6c0 3.75 5 7 5 7s5-3.25 5-7c0-2.76-2.24-5-5-5z" stroke="currentColor" stroke-width="1.3"/></svg> Karnataka</span>
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4v3l2 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 28 Days</span>
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><path d="M7 7a3 3 0 100-6 3 3 0 000 6zM2 13c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 30 Spots</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 11 -->
+      <a href="https://www.greatdtour.com/volunteering/restore-nature-kerala" class="vp-card"
+         target="_blank" rel="noopener"
+         data-cat="nature" data-loc="kerala" data-dur="short" data-type="community-service"
+         data-cost="free" data-meals="separate" data-skill="not-required" data-host="women-friendly"
+         data-subcat="community-wellness"
+         data-search="restore nature biodiversity vypin island rewild kerala plants">
+        <div class="vp-card-img">
+          <img src="assets/volunteering-page/p11.jpg" alt="Restore Nature Kerala" />
+        </div>
+        <div class="vp-card-body">
+          <p class="vp-card-cat">Environmental Education</p>
+          <h3 class="vp-card-title">Restore Nature &amp; Biodiversity | Vypin Island | Rewild</h3>
+          <p class="vp-card-desc">Learn, grow and restore nature at Rewild Farm School — a native plant nursery and experiential learning space on Vypin Island.</p>
+          <div class="vp-card-meta">
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="6" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M7 1C4.24 1 2 3.24 2 6c0 3.75 5 7 5 7s5-3.25 5-7c0-2.76-2.24-5-5-5z" stroke="currentColor" stroke-width="1.3"/></svg> Kerala</span>
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4v3l2 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 7 Days</span>
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><path d="M7 7a3 3 0 100-6 3 3 0 000 6zM2 13c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 10 Spots</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 12 -->
+      <a href="https://www.greatdtour.com/volunteering/regenerative-ag-15" class="vp-card"
+         target="_blank" rel="noopener"
+         data-cat="sustainable" data-loc="karnataka" data-dur="short" data-type="operation-support"
+         data-cost="free" data-meals="separate" data-skill="not-required" data-host=""
+         data-subcat="farming"
+         data-search="operation support regenerative agriculture 15 days forest garden karnataka">
+        <div class="vp-card-img">
+          <img src="assets/volunteering-page/p12.jpg" alt="Regenerative Agriculture 15 Days" />
+        </div>
+        <div class="vp-card-body">
+          <p class="vp-card-cat">Regenerative Agriculture</p>
+          <h3 class="vp-card-title">Operation Support | Regenerative Agriculture | 15 Days</h3>
+          <p class="vp-card-desc">Join a regenerative agriculture operation for 15 days contributing to forest gardening, soil health, and biodiversity restoration.</p>
+          <div class="vp-card-meta">
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="6" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M7 1C4.24 1 2 3.24 2 6c0 3.75 5 7 5 7s5-3.25 5-7c0-2.76-2.24-5-5-5z" stroke="currentColor" stroke-width="1.3"/></svg> Karnataka</span>
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4v3l2 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 15 Days</span>
+            <span><svg class="vp-icon" viewBox="0 0 14 14" fill="none"><path d="M7 7a3 3 0 100-6 3 3 0 000 6zM2 13c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 4 Spots</span>
+          </div>
+        </div>
+      </a>
+
+    </div><!-- /vp-grid -->
+
+    <!-- Empty state -->
+    <div class="vp-empty" id="emptyState" style="display:none">
+      <p class="vp-empty-title">No programs match your filters</p>
+      <p class="vp-empty-sub">Try adjusting your search or clearing some filters.</p>
+      <button class="btn btn--ghost-dark" id="emptyReset">Clear all filters</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" id="footer">
+  <div class="footer-quote-wrap">
+    <p class="footer-quote">"Not a travel agency. Not just a tour aggregator. A movement for authentic exploration."</p>
+  </div>
+  <div class="container">
+    <div class="footer-cols">
+      <div class="footer-brand">
+        <span class="footer-brand-name">Great D'Tour</span>
+        <p class="footer-brand-tagline">Follow our journey as we curate India's most unique travel stories.</p>
+        <div class="footer-socials">
+          <a href="https://facebook.com/greatdtour" class="footer-social" target="_blank" rel="noopener" aria-label="Facebook">
+            <img src="assets/footer/social-facebook.svg" alt="Facebook" width="20" height="20" />
+          </a>
+          <a href="https://twitter.com/greatdtour" class="footer-social" target="_blank" rel="noopener" aria-label="Twitter">
+            <img src="assets/footer/social-twitter.svg" alt="Twitter" width="20" height="20" />
+          </a>
+          <a href="https://instagram.com/greatdtour" class="footer-social" target="_blank" rel="noopener" aria-label="Instagram">
+            <img src="assets/footer/social-instagram-bg.svg" alt="Instagram" width="20" height="20" />
+          </a>
+          <a href="https://linkedin.com/company/greatdtour" class="footer-social" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <img src="assets/footer/social-linkedin-box.svg" alt="LinkedIn" width="20" height="20" />
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-heading">Explore</h4>
+        <ul class="footer-col-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="volunteering.html">Volunteering</a></li>
+          <li><a href="field-notes.html">Field Notes</a></li>
+          <li><a href="about-us.html">Our Story</a></li>
+          <li><a href="https://www.greatdtour.com/host" target="_blank" rel="noopener">Partner with Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-heading">Legal</h4>
+        <ul class="footer-col-list">
+          <li><a href="https://www.greatdtour.com/privacy" target="_blank" rel="noopener">Privacy Policy</a></li>
+          <li><a href="https://www.greatdtour.com/terms" target="_blank" rel="noopener">Terms of Service</a></li>
+          <li><a href="https://www.greatdtour.com/cookies" target="_blank" rel="noopener">Cookie Policy</a></li>
+          <li><a href="https://www.greatdtour.com/cancellation" target="_blank" rel="noopener">Cancellation &amp; Refund</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-heading">Connect</h4>
+        <ul class="footer-col-list">
+          <li><a href="https://www.greatdtour.com/contact" target="_blank" rel="noopener">Contact Us</a></li>
+          <li><a href="https://www.greatdtour.com/support" target="_blank" rel="noopener">Traveller Support</a></li>
+          <li><a href="https://www.greatdtour.com/host-support" target="_blank" rel="noopener">Host Support</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 GreatD'Tour. All Rights Reserved by Chomps Innovation Labs LLP, Bengaluru, India</p>
+    <div class="footer-legal-links">
+      <a href="https://www.greatdtour.com/privacy" target="_blank" rel="noopener">Privacy</a>
+      <span class="footer-sep">|</span>
+      <a href="https://www.greatdtour.com/terms" target="_blank" rel="noopener">Terms</a>
+      <span class="footer-sep">|</span>
+      <a href="https://www.greatdtour.com/cookies" target="_blank" rel="noopener">Cookies</a>
+      <span class="footer-sep">|</span>
+      <a href="https://www.greatdtour.com/sitemap" target="_blank" rel="noopener">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // ── NAV scroll class ──────────────────────────────────────────
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function () {
+    nav.classList.toggle('nav--scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // ── DOM refs ──────────────────────────────────────────────────
+  var cards       = Array.from(document.querySelectorAll('.vp-card'));
+  var countEl     = document.getElementById('programCount');
+  var emptyEl     = document.getElementById('emptyState');
+  var tagsEl      = document.getElementById('activeTags');
+  var filterCount = document.getElementById('filterCount');
+  var filterBtn   = document.getElementById('filterToggle');
+  var clearAllBtn = document.getElementById('clearAllBtn');
+  var drawer      = document.getElementById('filterDrawer');
+  var overlay     = document.getElementById('drawerOverlay');
+  var searchInput = document.getElementById('searchInput');
+  var searchClear = document.getElementById('searchClear');
+  var monthSel    = document.getElementById('monthFilter');
+  var durSel      = document.getElementById('durFilter');
+
+  // ── State ─────────────────────────────────────────────────────
+  var searchQuery  = '';
+  // Applied filters: checkbox groups → arrays; selects → single value strings
+  var activeFilters = [];
+  // Select values applied
+  var appliedMonth = '';
+  var appliedDur   = '';
+
+  // ── Label map ─────────────────────────────────────────────────
+  var labelMap = {
+    // Category
+    community:   'Community & Livelihoods',
+    craft:       'Craft & Heritage',
+    hospitality: 'Hospitality',
+    nature:      'Nature & Conservation',
+    sustainable: 'Sustainable Living',
+    wellness:    'Wellness',
+    // Subcategory
+    'community-wellness':   'Community Wellness',
+    'digital-support':      'Digital Support',
+    'disaster-relief':      'Disaster Relief',
+    'education-teaching':   'Education & Teaching',
+    'farm-animal-care':     'Farm Animal Care',
+    farming:                'Farming',
+    'rural-infrastructure': 'Rural Infrastructure',
+    'special-care':         'Special Care',
+    'vocational-skills':    'Vocational Skills',
+    'women-youth':          'Women & Youth Empowerment',
+    'culinary-heritage':    'Culinary Heritage',
+    'cultural-safeguarding':'Cultural Safeguarding',
+    'folk-arts':            'Folk Arts',
+    'heritage-restoration': 'Heritage Restoration',
+    'traditional-craft':    'Traditional Craft',
+    // Location
+    gujarat:     'Gujarat',
+    karnataka:   'Karnataka',
+    kerala:      'Kerala',
+    ladakh:      'Ladakh',
+    maharashtra: 'Maharashtra',
+    rajasthan:   'Rajasthan',
+    'tamil-nadu':'Tamil Nadu',
+    uttarakhand: 'Uttarakhand',
+    // Skill
+    required:     'Skill Required',
+    'not-required':'No Skill Required',
+    // Program Format
+    'work-exchange':     'Work Exchange',
+    'community-service': 'Community Service',
+    'operation-support': 'Operation Support',
+    apprenticeship:      'Apprenticeship',
+    // Host
+    'guest-allowed':  'Guest Allowed',
+    'women-friendly': 'Women Friendly',
+    allowance:        'Allowance',
+    // Month
+    jan:'January', feb:'February', mar:'March',   apr:'April',
+    may:'May',     jun:'June',     jul:'July',     aug:'August',
+    sep:'September', oct:'October', nov:'November', dec:'December',
+    // Duration
+    '1w':'1 Week', '2w':'2 Weeks', '3w':'3 Weeks', '3w+':'3 Weeks+'
+  };
+
+  // ── Filter logic ──────────────────────────────────────────────
+  function runFilters() {
+    var q = searchQuery.toLowerCase();
+    var visible = 0;
+
+    // Build lookup from activeFilters: cat, subcat, loc, skill, type, cost, host
+    var sets = {
+      cat:    new Set(),
+      subcat: new Set(),
+      loc:    new Set(),
+      skill:  new Set(),
+      type:   new Set(),
+      cost:   new Set(),
+      host:   new Set()
+    };
+    activeFilters.forEach(function (f) { if (sets[f.name]) sets[f.name].add(f.value); });
+
+    cards.forEach(function (card) {
+      var d = card.dataset;
+      // For host: card may have multiple space-separated host values
+      var cardHost = (d.host || '').split(' ').filter(Boolean);
+      var hostMatch = sets.host.size === 0 || Array.from(sets.host).every(function (v) { return cardHost.includes(v); });
+
+      var match =
+        (sets.cat.size    === 0 || sets.cat.has(d.cat))    &&
+        (sets.subcat.size === 0 || sets.subcat.has(d.subcat)) &&
+        (sets.loc.size    === 0 || sets.loc.has(d.loc))    &&
+        (sets.skill.size  === 0 || sets.skill.has(d.skill)) &&
+        (sets.type.size   === 0 || sets.type.has(d.type))  &&
+        (sets.cost.size   === 0 || sets.cost.has(d.cost))  &&
+        hostMatch &&
+        (!appliedMonth || (d.months || '').includes(appliedMonth)) &&
+        (!appliedDur   || d.dur === appliedDur) &&
+        (!q || (d.search || '').includes(q) ||
+               card.querySelector('.vp-card-title').textContent.toLowerCase().includes(q));
+
+      card.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+
+    countEl.textContent = visible;
+    if (emptyEl) emptyEl.style.display = visible === 0 ? '' : 'none';
+    searchClear.style.display = searchQuery ? '' : 'none';
+    renderTags();
+    updateFilterBadge();
+  }
+
+  // ── Tag rendering ─────────────────────────────────────────────
+  function getAllActiveTags() {
+    var tags = activeFilters.slice();
+    if (appliedMonth) tags.push({ name: 'month', value: appliedMonth });
+    if (appliedDur)   tags.push({ name: 'dur',   value: appliedDur });
+    return tags;
+  }
+
+  function renderTags() {
+    var allTags = getAllActiveTags();
+    if (allTags.length === 0) {
+      tagsEl.style.display = 'none';
+      tagsEl.innerHTML = '';
+      return;
+    }
+    tagsEl.style.display = 'flex';
+    tagsEl.innerHTML = allTags.map(function (f) {
+      return '<span class="vp-active-tag" data-name="' + f.name + '" data-value="' + f.value + '">' +
+             (labelMap[f.value] || f.value) +
+             '<button class="vp-active-tag-remove" aria-label="Remove filter">✕</button>' +
+             '</span>';
+    }).join('');
+
+    tagsEl.querySelectorAll('.vp-active-tag-remove').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var tag = btn.closest('.vp-active-tag');
+        var n = tag.dataset.name, v = tag.dataset.value;
+        if (n === 'month') {
+          appliedMonth = '';
+          if (monthSel) monthSel.value = '';
+        } else if (n === 'dur') {
+          appliedDur = '';
+          if (durSel) durSel.value = '';
+        } else {
+          activeFilters = activeFilters.filter(function (f) { return !(f.name === n && f.value === v); });
+          var cb = drawer.querySelector('input[name="' + n + '"][value="' + v + '"]');
+          if (cb) cb.checked = false;
+        }
+        runFilters();
+      });
+    });
+  }
+
+  function updateFilterBadge() {
+    var n = getAllActiveTags().length;
+    if (n > 0) {
+      filterCount.textContent = n;
+      filterCount.style.display = '';
+      filterBtn.classList.add('is-active');
+    } else {
+      filterCount.style.display = 'none';
+      filterBtn.classList.remove('is-active');
+    }
+  }
+
+  // ── Tab dots ──────────────────────────────────────────────────
+  function updateTabDots() {
+    document.querySelectorAll('.vp-tab-nav-item').forEach(function (btn) {
+      var group = btn.dataset.tab;
+      var hasActivity = false;
+      if (group === 'month') {
+        hasActivity = !!(monthSel && monthSel.value) || !!(durSel && durSel.value);
+      } else {
+        hasActivity = drawer.querySelectorAll('input[name="' + group + '"]:checked').length > 0 ||
+                      drawer.querySelectorAll('input[name="subcat"]:checked').length > 0 && group === 'cat';
+      }
+      var existing = btn.querySelector('.vp-tab-dot');
+      if (hasActivity && !existing) {
+        var dot = document.createElement('span');
+        dot.className = 'vp-tab-dot';
+        btn.appendChild(dot);
+      } else if (!hasActivity && existing) {
+        existing.remove();
+      }
+    });
+  }
+
+  // ── Tab switching ─────────────────────────────────────────────
+  document.getElementById('drawerTabNav').addEventListener('click', function (e) {
+    var btn = e.target.closest('.vp-tab-nav-item');
+    if (!btn) return;
+    var tab = btn.dataset.tab;
+    document.querySelectorAll('.vp-tab-nav-item').forEach(function (b) { b.classList.remove('vp-tab-nav-item--active'); });
+    btn.classList.add('vp-tab-nav-item--active');
+    document.querySelectorAll('.vp-tab-panel').forEach(function (p) { p.classList.remove('vp-tab-panel--active'); });
+    document.querySelector('.vp-tab-panel[data-panel="' + tab + '"]').classList.add('vp-tab-panel--active');
+  });
+
+  drawer.addEventListener('change', function () { updateTabDots(); });
+
+  // ── Drawer open / close ───────────────────────────────────────
+  function openDrawer() {
+    // Sync checkboxes to applied state
+    drawer.querySelectorAll('input[type="checkbox"]').forEach(function (cb) {
+      cb.checked = activeFilters.some(function (f) { return f.name === cb.name && f.value === cb.value; });
+    });
+    // Sync selects
+    if (monthSel) monthSel.value = appliedMonth;
+    if (durSel)   durSel.value   = appliedDur;
+    updateTabDots();
+    drawer.classList.add('is-open');
+    overlay.classList.add('is-open');
+    drawer.removeAttribute('aria-hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDrawer() {
+    drawer.classList.remove('is-open');
+    overlay.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  filterBtn.addEventListener('click', openDrawer);
+  document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', closeDrawer);
+
+  // ── Apply filters ─────────────────────────────────────────────
+  document.getElementById('drawerApply').addEventListener('click', function () {
+    activeFilters = [];
+    drawer.querySelectorAll('input[type="checkbox"]:checked').forEach(function (cb) {
+      activeFilters.push({ name: cb.name, value: cb.value });
+    });
+    appliedMonth = monthSel ? monthSel.value : '';
+    appliedDur   = durSel   ? durSel.value   : '';
+    closeDrawer();
+    runFilters();
+  });
+
+  // ── Clear all ─────────────────────────────────────────────────
+  function resetAll() {
+    activeFilters = [];
+    appliedMonth  = '';
+    appliedDur    = '';
+    drawer.querySelectorAll('input[type="checkbox"]').forEach(function (cb) { cb.checked = false; });
+    if (monthSel) monthSel.value = '';
+    if (durSel)   durSel.value   = '';
+    updateTabDots();
+    searchInput.value = '';
+    searchQuery = '';
+    runFilters();
+  }
+
+  if (clearAllBtn) clearAllBtn.addEventListener('click', resetAll);
+  var drawerReset = document.getElementById('drawerReset');
+  if (drawerReset) drawerReset.addEventListener('click', resetAll);
+  var emptyReset = document.getElementById('emptyReset');
+  if (emptyReset) emptyReset.addEventListener('click', resetAll);
+
+  // ── Live search ───────────────────────────────────────────────
+  searchInput.addEventListener('input', function () {
+    searchQuery = this.value.trim();
+    runFilters();
+  });
+  searchClear.addEventListener('click', function () {
+    searchInput.value = '';
+    searchQuery = '';
+    runFilters();
+  });
+  searchClear.style.display = 'none';
+
+  // ── Init ──────────────────────────────────────────────────────
+  runFilters();
+})();
+</script>
+</body>
+</html>

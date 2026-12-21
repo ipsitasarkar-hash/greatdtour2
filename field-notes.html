@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Field Notes — Great D'Tour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,500;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="about-us.css" />
+  <link rel="stylesheet" href="volunteering.css" />
+  <link rel="stylesheet" href="field-notes.css" />
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<header class="nav nav--light" id="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <img src="assets/hero/logo-dark.svg" alt="Great D'Tour" height="34" />
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="index.html#experiences" class="nav-link">Experiences</a>
+      <a href="volunteering.html" class="nav-link">Volunteering</a>
+      <a href="field-notes.html" class="nav-link nav-link--active fn-active">Field Notes</a>
+      <a href="about-us.html" class="nav-link">About Us</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="https://www.greatdtour.com/host" class="btn btn--orange btn--sm" target="_blank" rel="noopener">Become a Host</a>
+      <div class="nav-avatar" aria-label="Account">AR</div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO — EDITORIAL LAYOUT ===== -->
+<section class="fn-hero">
+  <div class="fn-hero-inner">
+
+    <!-- Left: cinematic featured + two smaller cards below -->
+    <div class="fn-hero-main">
+      <!-- Big featured card -->
+      <a href="#" class="fn-featured">
+        <div class="fn-featured-img">
+          <img src="assets/field-notes/hero-patagonia.png" alt="Patagonia Trekking" />
+          <div class="fn-featured-overlay"></div>
+          <div class="fn-featured-content">
+            <span class="fn-cat-pill fn-cat-pill--light">Adventure</span>
+            <h1 class="fn-featured-title">Into the Wild: 30 Days Trekking Through Patagonia</h1>
+            <p class="fn-featured-desc">An unforgettable journey through one of the world's most dramatic landscapes, where towering peaks meet endless glaciers and the wind carries stories of ancient explorers.</p>
+          </div>
+        </div>
+      </a>
+
+      <!-- Two side-by-side cards flush below, no gap from featured -->
+      <div class="fn-hero-two">
+        <a href="#" class="fn-small-card">
+          <div class="fn-small-card-img">
+            <img src="assets/field-notes/hero-iceland.png" alt="Iceland Northern Lights" />
+            <div class="fn-small-card-overlay"></div>
+            <div class="fn-small-card-content">
+              <span class="fn-cat-label fn-cat-label--gold">Adventure</span>
+              <h3 class="fn-small-card-title">Chasing Northern Lights in Iceland</h3>
+            </div>
+          </div>
+        </a>
+        <a href="#" class="fn-small-card">
+          <div class="fn-small-card-img">
+            <img src="assets/field-notes/hero-ceramics.png" alt="Portuguese Ceramics" />
+            <div class="fn-small-card-overlay"></div>
+            <div class="fn-small-card-content">
+              <span class="fn-cat-label fn-cat-label--gold">Cultural</span>
+              <h3 class="fn-small-card-title">The Art of Portuguese Ceramics</h3>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: Latest Stories sidebar -->
+    <aside class="fn-sidebar">
+      <div class="fn-sidebar-heading">
+        <span class="fn-sidebar-rule"></span>
+        <h2 class="fn-sidebar-title">Latest Stories</h2>
+      </div>
+      <div class="fn-sidebar-list">
+        <a href="#" class="fn-sidebar-item">
+          <div class="fn-sidebar-thumb"><img src="assets/field-notes/sidebar1.png" alt="" /></div>
+          <div class="fn-sidebar-info">
+            <span class="fn-cat-label fn-cat-label--gold">Retreat</span>
+            <p class="fn-sidebar-item-title">Finding Peace in the Japanese Countryside</p>
+          </div>
+        </a>
+        <a href="#" class="fn-sidebar-item">
+          <div class="fn-sidebar-thumb"><img src="assets/field-notes/sidebar2.png" alt="" /></div>
+          <div class="fn-sidebar-info">
+            <span class="fn-cat-label fn-cat-label--gold">Cultural</span>
+            <p class="fn-sidebar-item-title">The Colors of Holi: A Festival Immersion</p>
+          </div>
+        </a>
+        <a href="#" class="fn-sidebar-item">
+          <div class="fn-sidebar-thumb"><img src="assets/field-notes/sidebar3.png" alt="" /></div>
+          <div class="fn-sidebar-info">
+            <span class="fn-cat-label fn-cat-label--gold">Retreat</span>
+            <p class="fn-sidebar-item-title">Finding Peace in the Japanese Countryside</p>
+          </div>
+        </a>
+        <a href="#" class="fn-sidebar-item">
+          <div class="fn-sidebar-thumb"><img src="assets/field-notes/sidebar4.png" alt="" /></div>
+          <div class="fn-sidebar-info">
+            <span class="fn-cat-label fn-cat-label--gold">Immersive</span>
+            <p class="fn-sidebar-item-title">Living with Nomads in the Sahara</p>
+          </div>
+        </a>
+        <a href="#" class="fn-sidebar-item">
+          <div class="fn-sidebar-thumb"><img src="assets/field-notes/sidebar5.png" alt="" /></div>
+          <div class="fn-sidebar-info">
+            <span class="fn-cat-label fn-cat-label--gold">Reflections</span>
+            <p class="fn-sidebar-item-title">Solo Travel and Self-Discovery</p>
+          </div>
+        </a>
+        <a href="#" class="fn-sidebar-item fn-sidebar-item--last">
+          <div class="fn-sidebar-thumb"><img src="assets/field-notes/sidebar6.png" alt="" /></div>
+          <div class="fn-sidebar-info">
+            <span class="fn-cat-label fn-cat-label--gold">Cultural</span>
+            <p class="fn-sidebar-item-title">The Colors of Holi: A Festival Immersion</p>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+  </div>
+</section>
+
+<!-- ===== TRENDING NOW — AUTO-SCROLL TICKER ===== -->
+<section class="fn-trending">
+  <!-- Full-width ticker — no header, just the scrolling cards -->
+  <div class="fn-ticker-wrap">
+    <!-- fade masks -->
+    <div class="fn-ticker-fade fn-ticker-fade--left"></div>
+    <div class="fn-ticker-fade fn-ticker-fade--right"></div>
+    <div class="fn-ticker-track" id="trendTrack">
+      <!-- original set -->
+      <a href="#" class="fn-trend-card">
+        <div class="fn-trend-img"><img src="assets/field-notes/trending-marrakech.png" alt="Marrakech" /><div class="fn-trend-overlay"></div><span class="fn-trend-cat">Adventure</span></div>
+        <p class="fn-trend-title">The Last Train to Marrakech</p>
+      </a>
+      <a href="#" class="fn-trend-card">
+        <div class="fn-trend-img"><img src="assets/field-notes/hero-iceland.png" alt="Swiss Alps" /><div class="fn-trend-overlay"></div><span class="fn-trend-cat">Retreat</span></div>
+        <p class="fn-trend-title">Silence in the Swiss Alps</p>
+      </a>
+      <a href="#" class="fn-trend-card">
+        <div class="fn-trend-img"><img src="assets/field-notes/trending-bangkok.png" alt="Bangkok" /><div class="fn-trend-overlay"></div><span class="fn-trend-cat">Immersive</span></div>
+        <p class="fn-trend-title">Street Food Chronicles: Bangkok After Dark</p>
+      </a>
+      <a href="#" class="fn-trend-card">
+        <div class="fn-trend-img"><img src="assets/field-notes/hero-ceramics.png" alt="Angkor" /><div class="fn-trend-overlay"></div><span class="fn-trend-cat">Cultural</span></div>
+        <p class="fn-trend-title">Ruins of Angkor at Dawn</p>
+      </a>
+      <a href="#" class="fn-trend-card">
+        <div class="fn-trend-img"><img src="assets/field-notes/trending-amalfi.png" alt="Amalfi" /><div class="fn-trend-overlay"></div><span class="fn-trend-cat">Reflections</span></div>
+        <p class="fn-trend-title">Letters from the Amalfi Coast</p>
+      </a>
+      <a href="#" class="fn-trend-card">
+        <div class="fn-trend-img"><img src="assets/field-notes/sidebar4.png" alt="Sahara" /><div class="fn-trend-overlay"></div><span class="fn-trend-cat">Adventure</span></div>
+        <p class="fn-trend-title">Nomad's Guide to the Sahara</p>
+      </a>
+      <a href="#" class="fn-trend-card">
+        <div class="fn-trend-img"><img src="assets/field-notes/sidebar6.png" alt="Portugal" /><div class="fn-trend-overlay"></div><span class="fn-trend-cat">Cultural</span></div>
+        <p class="fn-trend-title">The Pottery Villages of Portugal</p>
+      </a>
+      <a href="#" class="fn-trend-card">
+        <div class="fn-trend-img"><img src="assets/field-notes/sidebar1.png" alt="Patagonia" /><div class="fn-trend-overlay"></div><span class="fn-trend-cat">Reflections</span></div>
+        <p class="fn-trend-title">Finding Myself in Patagonia</p>
+      </a>
+      <!-- duplicate set for seamless loop -->
+      <a href="#" class="fn-trend-card" aria-hidden="true">
+        <div class="fn-trend-img"><img src="assets/field-notes/trending-marrakech.png" alt="" /><div class="fn-trend-overlay"></div><span class="fn-trend-cat">Adventure</span></div>
+        <p class="fn-trend-title">The Last Train to Marrakech</p>
+      </a>
+      <a href="#" class="fn-trend-card" aria-hidden="true">
+        <div class="fn-trend-img"><img src="assets/field-notes/hero-iceland.png" alt="" /><div class="fn-trend-overlay"></div><span class="fn-trend-cat">Retreat</span></div>
+        <p class="fn-trend-title">Silence in the Swiss Alps</p>
+      </a>
+      <a href="#" class="fn-trend-card" aria-hidden="true">
+        <div class="fn-trend-img"><img src="assets/field-notes/trending-bangkok.png" alt="" /><div class="fn-trend-overlay"></div><span class="fn-trend-cat">Immersive</span></div>
+        <p class="fn-trend-title">Street Food Chronicles: Bangkok After Dark</p>
+      </a>
+      <a href="#" class="fn-trend-card" aria-hidden="true">
+        <div class="fn-trend-img"><img src="assets/field-notes/hero-ceramics.png" alt="" /><div class="fn-trend-overlay"></div><span class="fn-trend-cat">Cultural</span></div>
+        <p class="fn-trend-title">Ruins of Angkor at Dawn</p>
+      </a>
+      <a href="#" class="fn-trend-card" aria-hidden="true">
+        <div class="fn-trend-img"><img src="assets/field-notes/trending-amalfi.png" alt="" /><div class="fn-trend-overlay"></div><span class="fn-trend-cat">Reflections</span></div>
+        <p class="fn-trend-title">Letters from the Amalfi Coast</p>
+      </a>
+      <a href="#" class="fn-trend-card" aria-hidden="true">
+        <div class="fn-trend-img"><img src="assets/field-notes/sidebar4.png" alt="" /><div class="fn-trend-overlay"></div><span class="fn-trend-cat">Adventure</span></div>
+        <p class="fn-trend-title">Nomad's Guide to the Sahara</p>
+      </a>
+      <a href="#" class="fn-trend-card" aria-hidden="true">
+        <div class="fn-trend-img"><img src="assets/field-notes/sidebar6.png" alt="" /><div class="fn-trend-overlay"></div><span class="fn-trend-cat">Cultural</span></div>
+        <p class="fn-trend-title">The Pottery Villages of Portugal</p>
+      </a>
+      <a href="#" class="fn-trend-card" aria-hidden="true">
+        <div class="fn-trend-img"><img src="assets/field-notes/sidebar1.png" alt="" /><div class="fn-trend-overlay"></div><span class="fn-trend-cat">Reflections</span></div>
+        <p class="fn-trend-title">Finding Myself in Patagonia</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FILTER / SEARCH BAR ===== -->
+<div class="fn-filterbar">
+  <div class="fn-filterbar-inner">
+    <!-- Search -->
+    <div class="fn-search-wrap">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <circle cx="7" cy="7" r="4.5" stroke="#9ca3af" stroke-width="1.4"/>
+        <path d="M11 11l3 3" stroke="#9ca3af" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <input type="text" class="fn-search" id="fnSearch" placeholder="Search stories…" />
+      <button class="fn-search-clear" id="fnSearchClear" aria-label="Clear">✕</button>
+    </div>
+
+    <!-- Category pills -->
+    <div class="fn-cat-filters" id="catFilters">
+      <button class="fn-cat-btn fn-cat-btn--active" data-cat="all">All</button>
+      <button class="fn-cat-btn" data-cat="adventure">Adventure</button>
+      <button class="fn-cat-btn" data-cat="retreat">Retreat</button>
+      <button class="fn-cat-btn" data-cat="immersive">Immersive</button>
+      <button class="fn-cat-btn" data-cat="cultural">Cultural</button>
+      <button class="fn-cat-btn" data-cat="reflections">Reflections</button>
+    </div>
+
+    <!-- Sort dropdowns -->
+    <div class="fn-sort-group">
+      <select class="fn-sort-select" id="fnSortTime" aria-label="Read time">
+        <option value="">Read time</option>
+        <option value="short">Under 5 min</option>
+        <option value="medium">5–8 min</option>
+        <option value="long">9+ min</option>
+      </select>
+      <select class="fn-sort-select" id="fnSortOrder" aria-label="Sort order">
+        <option value="newest">Newest</option>
+        <option value="oldest">Oldest</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ALL STORIES GRID ===== -->
+<section class="fn-stories">
+  <div class="fn-stories-inner">
+    <div class="fn-stories-header">
+      <h2 class="fn-stories-title">All Stories</h2>
+      <p class="fn-stories-count" id="fnCount">9 stories found</p>
+    </div>
+
+    <div class="fn-grid" id="fnGrid">
+
+      <!-- Article 1 -->
+      <a href="#" class="fn-article" data-cat="adventure" data-search="uttarakhand meaningful experience trek mountains">
+        <div class="fn-article-img">
+          <img src="assets/field-notes/hero-kedarnath.png" alt="Uttarakhand" />
+        </div>
+        <div class="fn-article-body">
+          <p class="fn-article-meta">Nov 2024 · 8 min read</p>
+          <h3 class="fn-article-title">A More Meaningful Way to Experience Uttarakhand</h3>
+          <p class="fn-article-desc">Follow ancient trade routes through frozen valleys, staying in monasteries and local homestays…</p>
+          <p class="fn-article-author">GDT Editorial</p>
+        </div>
+      </a>
+
+      <!-- Article 2 -->
+      <a href="#" class="fn-article" data-cat="retreat" data-search="japan peace countryside rural slow travel">
+        <div class="fn-article-img">
+          <img src="assets/field-notes/sidebar1.png" alt="Japan" />
+        </div>
+        <div class="fn-article-body">
+          <p class="fn-article-meta">Oct 2024 · 6 min read</p>
+          <h3 class="fn-article-title">Finding Peace in the Japanese Countryside</h3>
+          <p class="fn-article-desc">Hidden among misty mountain villages, Japan's countryside offers a profound stillness that transforms how you see the world…</p>
+          <p class="fn-article-author">GDT Editorial</p>
+        </div>
+      </a>
+
+      <!-- Article 3 -->
+      <a href="#" class="fn-article" data-cat="cultural" data-search="holi festival india colours immersion culture">
+        <div class="fn-article-img">
+          <img src="assets/field-notes/sidebar2.png" alt="Holi" />
+        </div>
+        <div class="fn-article-body">
+          <p class="fn-article-meta">Mar 2024 · 5 min read</p>
+          <h3 class="fn-article-title">The Colors of Holi: A Festival Immersion</h3>
+          <p class="fn-article-desc">Standing in a cloud of magenta and saffron, surrounded by laughter and music — Holi is not just a festival, it's a feeling…</p>
+          <p class="fn-article-author">GDT Editorial</p>
+        </div>
+      </a>
+
+      <!-- Article 4 -->
+      <a href="#" class="fn-article" data-cat="immersive" data-search="sahara nomads desert living culture africa">
+        <div class="fn-article-img">
+          <img src="assets/field-notes/sidebar4.png" alt="Sahara" />
+        </div>
+        <div class="fn-article-body">
+          <p class="fn-article-meta">Aug 2024 · 10 min read</p>
+          <h3 class="fn-article-title">Living with Nomads in the Sahara</h3>
+          <p class="fn-article-desc">Days measured not by clocks but by the shifting light across dunes — a week among nomadic families in Morocco's deep south…</p>
+          <p class="fn-article-author">GDT Editorial</p>
+        </div>
+      </a>
+
+      <!-- Article 5 -->
+      <a href="#" class="fn-article" data-cat="reflections" data-search="solo travel self discovery personal journey identity">
+        <div class="fn-article-img">
+          <img src="assets/field-notes/sidebar5.png" alt="Solo Travel" />
+        </div>
+        <div class="fn-article-body">
+          <p class="fn-article-meta">Sep 2024 · 7 min read</p>
+          <h3 class="fn-article-title">Solo Travel and Self-Discovery</h3>
+          <p class="fn-article-desc">What happens when you remove every familiar comfort and travel alone to a place where nobody knows your name…</p>
+          <p class="fn-article-author">GDT Editorial</p>
+        </div>
+      </a>
+
+      <!-- Article 6 -->
+      <a href="#" class="fn-article" data-cat="adventure" data-search="patagonia trekking wild nature argentina chile">
+        <div class="fn-article-img">
+          <img src="assets/field-notes/hero-patagonia.png" alt="Patagonia" />
+        </div>
+        <div class="fn-article-body">
+          <p class="fn-article-meta">Nov 2024 · 12 min read</p>
+          <h3 class="fn-article-title">Into the Wild: 30 Days Trekking Through Patagonia</h3>
+          <p class="fn-article-desc">An unforgettable journey through one of the world's most dramatic landscapes, where towering peaks meet endless glaciers…</p>
+          <p class="fn-article-author">GDT Editorial</p>
+        </div>
+      </a>
+
+      <!-- Article 7 -->
+      <a href="#" class="fn-article" data-cat="adventure" data-search="iceland northern lights aurora borealis winter">
+        <div class="fn-article-img">
+          <img src="assets/field-notes/hero-iceland.png" alt="Iceland" />
+        </div>
+        <div class="fn-article-body">
+          <p class="fn-article-meta">Jan 2024 · 6 min read</p>
+          <h3 class="fn-article-title">Chasing Northern Lights in Iceland</h3>
+          <p class="fn-article-desc">Night after night, standing in sub-zero darkness waiting for the sky to ignite — Iceland's aurora is worth every frozen moment…</p>
+          <p class="fn-article-author">GDT Editorial</p>
+        </div>
+      </a>
+
+      <!-- Article 8 -->
+      <a href="#" class="fn-article" data-cat="cultural" data-search="ceramics portugal craft tradition heritage art">
+        <div class="fn-article-img">
+          <img src="assets/field-notes/hero-ceramics.png" alt="Ceramics" />
+        </div>
+        <div class="fn-article-body">
+          <p class="fn-article-meta">Jun 2024 · 5 min read</p>
+          <h3 class="fn-article-title">The Art of Portuguese Ceramics</h3>
+          <p class="fn-article-desc">In the hilltop villages of Alentejo, centuries-old ceramic traditions are being kept alive by a new generation of artisans…</p>
+          <p class="fn-article-author">GDT Editorial</p>
+        </div>
+      </a>
+
+      <!-- Article 9 -->
+      <a href="#" class="fn-article" data-cat="reflections" data-search="amalfi coast italy letters sea view mediterranean">
+        <div class="fn-article-img">
+          <img src="assets/field-notes/trending-amalfi.png" alt="Amalfi" />
+        </div>
+        <div class="fn-article-body">
+          <p class="fn-article-meta">Jul 2024 · 4 min read</p>
+          <h3 class="fn-article-title">Letters from the Amalfi Coast</h3>
+          <p class="fn-article-desc">What if travel was slow enough to write letters? Reflections from a month spent on the cliffs of southern Italy…</p>
+          <p class="fn-article-author">GDT Editorial</p>
+        </div>
+      </a>
+
+    </div><!-- /fn-grid -->
+
+    <!-- Empty state -->
+    <div class="fn-empty" id="fnEmpty" style="display:none">
+      <p class="fn-empty-title">No stories match your search</p>
+      <p class="fn-empty-sub">Try a different category or clear your search.</p>
+    </div>
+
+    <!-- Pagination -->
+    <div class="fn-pagination">
+      <button class="fn-page-btn fn-page-btn--disabled" id="fnPrev">←</button>
+      <button class="fn-page-btn fn-page-btn--active">1</button>
+      <button class="fn-page-btn">2</button>
+      <button class="fn-page-btn" id="fnNext">→</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" id="footer">
+  <div class="footer-quote-wrap">
+    <p class="footer-quote">"Not a travel agency. Not just a tour aggregator. A movement for authentic exploration."</p>
+  </div>
+  <div class="container">
+    <div class="footer-cols">
+      <div class="footer-brand">
+        <span class="footer-brand-name">Great D'Tour</span>
+        <p class="footer-brand-tagline">Follow our journey as we curate India's most unique travel stories.</p>
+        <div class="footer-socials">
+          <a href="https://facebook.com/greatdtour" class="footer-social" target="_blank" rel="noopener" aria-label="Facebook">
+            <img src="assets/footer/social-facebook.svg" alt="Facebook" width="20" height="20" />
+          </a>
+          <a href="https://twitter.com/greatdtour" class="footer-social" target="_blank" rel="noopener" aria-label="Twitter">
+            <img src="assets/footer/social-twitter.svg" alt="Twitter" width="20" height="20" />
+          </a>
+          <a href="https://instagram.com/greatdtour" class="footer-social" target="_blank" rel="noopener" aria-label="Instagram">
+            <img src="assets/footer/social-instagram-bg.svg" alt="Instagram" width="20" height="20" />
+          </a>
+          <a href="https://linkedin.com/company/greatdtour" class="footer-social" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <img src="assets/footer/social-linkedin-box.svg" alt="LinkedIn" width="20" height="20" />
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-heading">Explore</h4>
+        <ul class="footer-col-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="volunteering.html">Volunteering</a></li>
+          <li><a href="field-notes.html">Field Notes</a></li>
+          <li><a href="about-us.html">Our Story</a></li>
+          <li><a href="https://www.greatdtour.com/host" target="_blank" rel="noopener">Partner with Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-heading">Legal</h4>
+        <ul class="footer-col-list">
+          <li><a href="https://www.greatdtour.com/privacy" target="_blank" rel="noopener">Privacy Policy</a></li>
+          <li><a href="https://www.greatdtour.com/terms" target="_blank" rel="noopener">Terms of Service</a></li>
+          <li><a href="https://www.greatdtour.com/cookies" target="_blank" rel="noopener">Cookie Policy</a></li>
+          <li><a href="https://www.greatdtour.com/cancellation" target="_blank" rel="noopener">Cancellation &amp; Refund</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-heading">Connect</h4>
+        <ul class="footer-col-list">
+          <li><a href="https://www.greatdtour.com/contact" target="_blank" rel="noopener">Contact Us</a></li>
+          <li><a href="https://www.greatdtour.com/support" target="_blank" rel="noopener">Traveller Support</a></li>
+          <li><a href="https://www.greatdtour.com/host-support" target="_blank" rel="noopener">Host Support</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 GreatD'Tour. All Rights Reserved by Chomps Innovation Labs LLP, Bengaluru, India</p>
+    <div class="footer-legal-links">
+      <a href="https://www.greatdtour.com/privacy" target="_blank" rel="noopener">Privacy</a>
+      <span class="footer-sep">|</span>
+      <a href="https://www.greatdtour.com/terms" target="_blank" rel="noopener">Terms</a>
+      <span class="footer-sep">|</span>
+      <a href="https://www.greatdtour.com/cookies" target="_blank" rel="noopener">Cookies</a>
+      <span class="footer-sep">|</span>
+      <a href="https://www.greatdtour.com/sitemap" target="_blank" rel="noopener">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // ── NAV scroll ──────────────────────────────────────────────
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function () {
+    nav.classList.toggle('nav--scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // ── FILTER STATE ─────────────────────────────────────────────
+  var articles  = Array.from(document.querySelectorAll('.fn-article'));
+  var countEl   = document.getElementById('fnCount');
+  var emptyEl   = document.getElementById('fnEmpty');
+  var searchEl  = document.getElementById('fnSearch');
+  var activeCat = 'all';
+  var searchQ   = '';
+  var readTime  = '';
+
+  function runFilters() {
+    var q = searchQ.toLowerCase();
+    var visible = 0;
+    articles.forEach(function (a) {
+      var catMatch  = activeCat === 'all' || a.dataset.cat === activeCat;
+      var searchMatch = !q || (a.dataset.search || '').toLowerCase().includes(q) ||
+                        a.querySelector('.fn-article-title').textContent.toLowerCase().includes(q);
+      var readMatch = !readTime || (a.dataset.readtime === readTime);
+      var show = catMatch && searchMatch && readMatch;
+      a.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    countEl.textContent = visible + ' stor' + (visible === 1 ? 'y' : 'ies') + ' found';
+    emptyEl.style.display = visible === 0 ? '' : 'none';
+  }
+
+  // ── CATEGORY PILLS ───────────────────────────────────────────
+  document.getElementById('catFilters').addEventListener('click', function (e) {
+    var btn = e.target.closest('.fn-cat-btn');
+    if (!btn) return;
+    document.querySelectorAll('.fn-cat-btn').forEach(function (b) { b.classList.remove('fn-cat-btn--active'); });
+    btn.classList.add('fn-cat-btn--active');
+    activeCat = btn.dataset.cat;
+    runFilters();
+  });
+
+  // ── SEARCH ───────────────────────────────────────────────────
+  searchEl.addEventListener('input', function () {
+    searchQ = this.value.trim();
+    runFilters();
+  });
+  document.getElementById('fnSearchClear').addEventListener('click', function () {
+    searchEl.value = '';
+    searchQ = '';
+    runFilters();
+  });
+
+  // ── SORT DROPDOWNS ───────────────────────────────────────────
+  document.getElementById('fnSortTime').addEventListener('change', function () {
+    readTime = this.value;
+    runFilters();
+  });
+  // fnSortOrder: would require article date data to sort DOM; skip for prototype
+
+  // ── TRENDING TICKER hover-pause ──────────────────────────────
+  var track = document.getElementById('trendTrack');
+  track.addEventListener('mouseenter', function () {
+    track.style.animationPlayState = 'paused';
+  });
+  track.addEventListener('mouseleave', function () {
+    track.style.animationPlayState = 'running';
+  });
+})();
+</script>
+
+</body>
+</html>

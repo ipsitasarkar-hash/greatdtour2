@@ -1,0 +1,3697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Add New Listing — Great D'Tour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+/* ── RESET / BASE ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); background: #f3f4f6; color: var(--near-black); min-height: 100vh; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: var(--font-sans); }
+input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
+
+/* ── APP SHELL ────────────────────────────────────────────── */
+.al-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── SIDEBAR ──────────────────────────────────────────────── */
+.al-sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: #101828;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 200;
+  transition: transform 0.3s;
+}
+.al-sidebar-logo {
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.al-sidebar-logo-text {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.al-logo-icon {
+  width: 28px; height: 28px;
+  background: var(--orange);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: #fff;
+  font-family: var(--font-sans);
+}
+.al-sidebar-user {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.al-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--orange);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: #fff;
+  flex-shrink: 0;
+}
+.al-user-name { font-size: 13px; font-weight: 600; color: #fff; }
+.al-user-since { font-size: 11px; color: rgba(255,255,255,0.5); }
+.al-sidebar-nav { flex: 1; padding: 12px 0; overflow-y: auto; }
+.al-nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 20px;
+  font-size: 13px; font-weight: 500;
+  color: rgba(255,255,255,0.65);
+  border-left: 3px solid transparent;
+  transition: color 0.15s, background 0.15s;
+  background: none; border-right: none; border-top: none; border-bottom: none;
+  width: 100%; text-align: left;
+}
+.al-nav-item:hover { color: #fff; background: rgba(255,255,255,0.05); }
+.al-nav-item--active { color: var(--orange); border-left-color: var(--orange); background: rgba(245,73,0,0.08); }
+.al-nav-icon { width: 16px; height: 16px; opacity: 0.8; flex-shrink: 0; }
+.al-sidebar-footer {
+  padding: 16px 20px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  font-size: 11px; color: rgba(255,255,255,0.3);
+}
+
+/* ── MAIN AREA ────────────────────────────────────────────── */
+.al-main {
+  margin-left: 220px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ── UNIFIED HEADER (exit + progress) ────────────────────── */
+.al-header {
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 16px 32px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.al-header-toprow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0;
+}
+.al-exit-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 13px; font-weight: 700;
+  color: var(--orange);
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+.al-exit-link:hover { opacity: 0.75; }
+.al-draft-badge {
+  font-size: 12px; font-weight: 600;
+  color: #6b7280;
+}
+.al-hamburger {
+  display: none;
+  background: none; border: none;
+  color: var(--near-black);
+  padding: 4px;
+  margin-right: 4px;
+}
+.al-header-eyebrow {
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  color: #4a5565;
+  padding-top: 14px;
+  margin-bottom: 0;
+}
+.al-header-title {
+  font-family: var(--font-sans);
+  font-size: 28px; font-weight: 600;
+  letter-spacing: 0.4px;
+  color: #1a1c18;
+  line-height: 36px;
+  margin-bottom: 0;
+}
+.al-seg-track {
+  display: flex;
+  gap: 3px;
+  height: 5px;
+  margin-top: 14px;
+}
+.al-seg {
+  flex: 1;
+  border-radius: 100px;
+  background: #e5e7eb;
+  transition: background 0.2s;
+}
+.al-seg--done    { background: var(--orange); }
+.al-seg--active  { background: var(--orange); opacity: 0.55; }
+
+/* ── CONTENT ──────────────────────────────────────────────── */
+.al-content {
+  flex: 1;
+  padding: 32px;
+  padding-bottom: 100px;
+}
+.al-content-inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* ── STEP PANELS ──────────────────────────────────────────── */
+.step-panel { display: none; }
+.step-panel--active { display: block; }
+
+.al-step-heading {
+  font-size: 24px; font-weight: 700;
+  color: var(--near-black);
+  margin-bottom: 24px;
+}
+.al-step-subhead {
+  font-size: 13px; color: var(--grey-muted);
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+/* ── SECTION CARDS ────────────────────────────────────────── */
+.al-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+.al-card-title {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--grey-muted);
+  margin-bottom: 20px;
+}
+
+/* ── FORM ELEMENTS ────────────────────────────────────────── */
+.al-field { margin-bottom: 20px; }
+.al-field:last-child { margin-bottom: 0; }
+.al-label {
+  display: block;
+  font-size: 13px; font-weight: 600;
+  color: var(--near-black);
+  margin-bottom: 6px;
+}
+.al-label-hint {
+  font-size: 11px; font-weight: 400;
+  color: var(--grey-muted);
+  margin-left: 6px;
+}
+.al-input, .al-select, .al-textarea {
+  width: 100%;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--near-black);
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.al-input:focus, .al-select:focus, .al-textarea:focus {
+  border-color: var(--orange);
+}
+.al-textarea { resize: vertical; min-height: 120px; line-height: 1.6; }
+.al-select-wrap { position: relative; }
+.al-select-wrap::after {
+  content: '';
+  position: absolute; right: 12px; top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  width: 0; height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid #6b7280;
+}
+.al-hint {
+  font-size: 11px; color: var(--grey-muted);
+  margin-top: 4px;
+}
+.al-char-row {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 4px;
+}
+.al-char-count { font-size: 11px; color: var(--grey-muted); }
+
+/* ── TWO-COL FIELDS ───────────────────────────────────────── */
+.al-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.al-field-row .al-field { margin-bottom: 0; }
+
+/* ── TOGGLE PAIR ──────────────────────────────────────────── */
+.al-toggle-pair {
+  display: inline-flex;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 100px;
+  overflow: hidden;
+}
+.al-toggle-opt {
+  padding: 8px 20px;
+  font-size: 13px; font-weight: 600;
+  color: var(--grey-muted);
+  background: #fff;
+  border: none;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+.al-toggle-opt--active {
+  background: #101828;
+  color: #fff;
+}
+.al-toggle-opt--active-orange {
+  background: var(--orange);
+  color: #fff;
+}
+
+/* ── CHIPS ────────────────────────────────────────────────── */
+.al-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.al-chip {
+  padding: 7px 16px;
+  font-size: 13px; font-weight: 500;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 100px;
+  background: #fff;
+  color: var(--near-black);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.al-chip:hover { border-color: #9ca3af; }
+.al-chip--active {
+  background: #101828;
+  color: #fff;
+  border-color: #101828;
+}
+.al-chip--remove {
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.al-chip-x {
+  font-size: 12px; opacity: 0.6;
+  background: none; border: none; color: inherit;
+  padding: 0; line-height: 1;
+  cursor: pointer;
+}
+.al-chip-add {
+  border-style: dashed;
+  color: var(--grey-muted);
+}
+
+/* ── STEPPER ──────────────────────────────────────────────── */
+.al-stepper {
+  display: inline-flex; align-items: center;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.al-stepper-btn {
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  background: #f9fafb; border: none;
+  font-size: 18px; font-weight: 400;
+  color: var(--near-black);
+  transition: background 0.15s;
+}
+.al-stepper-btn:hover { background: #f3f4f6; }
+.al-stepper-val {
+  min-width: 40px; text-align: center;
+  font-size: 15px; font-weight: 700;
+  color: var(--near-black);
+  padding: 0 4px;
+}
+
+/* ── INLINE TOGGLE (yes/no) ───────────────────────────────── */
+.al-inline-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+.al-inline-row:last-child { border-bottom: none; }
+.al-inline-label { font-size: 14px; font-weight: 500; color: var(--near-black); }
+.al-inline-hint { font-size: 12px; color: var(--grey-muted); margin-top: 2px; }
+.al-yn-pair {
+  display: inline-flex; gap: 6px;
+}
+.al-yn-btn {
+  padding: 6px 14px;
+  font-size: 13px; font-weight: 600;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 100px;
+  background: #fff;
+  color: var(--grey-muted);
+  transition: all 0.15s;
+}
+.al-yn-btn--active { background: #101828; color: #fff; border-color: #101828; }
+
+/* ── SWITCH ───────────────────────────────────────────────── */
+.al-switch-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 4px 0;
+}
+.al-switch {
+  position: relative;
+  width: 40px; height: 22px;
+  flex-shrink: 0;
+}
+.al-switch input { opacity: 0; width: 0; height: 0; }
+.al-switch-track {
+  position: absolute; inset: 0;
+  background: #d1d5db;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.al-switch input:checked + .al-switch-track { background: #101828; }
+.al-switch-track::after {
+  content: '';
+  position: absolute;
+  left: 3px; top: 3px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+.al-switch input:checked + .al-switch-track::after { transform: translateX(18px); }
+
+/* ── ACCORDION ITEM (categories) ─────────────────────────── */
+.al-accordion-item {
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.al-accordion-head {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px;
+  background: #fff;
+  cursor: pointer;
+  user-select: none;
+}
+.al-accordion-head:hover { background: #fafafa; }
+.al-accordion-head.is-open { background: #fff8f5; }
+.al-accordion-cb {
+  width: 18px; height: 18px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 50%;
+  flex-shrink: 0;
+  appearance: none; -webkit-appearance: none;
+  background: #fff;
+  position: relative;
+  pointer-events: none;
+  transition: all 0.15s;
+}
+.al-accordion-cb:checked {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+.al-accordion-cb:checked::after {
+  content: '';
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #fff;
+}
+.al-accordion-name { font-size: 14px; font-weight: 600; color: var(--near-black); flex: 1; }
+.al-accordion-arrow {
+  color: var(--grey-muted);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+.al-accordion-head.is-open .al-accordion-arrow { transform: rotate(180deg); }
+.al-accordion-body {
+  display: none;
+  padding: 4px 16px 16px 46px;
+  background: #fff8f5;
+  border-top: 1px solid #fde8d8;
+}
+.al-accordion-body.is-open { display: block; }
+.al-accordion-hint {
+  font-size: 11px; color: var(--grey-muted);
+  margin-bottom: 10px;
+}
+.al-subcat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.al-subcat-label {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--near-black);
+  cursor: pointer;
+}
+.al-subcat-cb {
+  width: 16px; height: 16px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 4px;
+  flex-shrink: 0;
+  appearance: none; -webkit-appearance: none;
+  background: #fff;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.al-subcat-cb:checked {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+.al-subcat-cb:checked::after {
+  content: '';
+  position: absolute; left: 2px; top: 1px;
+  width: 9px; height: 5px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(-45deg);
+}
+
+/* ── FLOW OPTIONS (customers / volunteers) ────────────────── */
+.al-flow-opts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.al-flow-opt {
+  border: 1.5px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 18px 16px;
+  cursor: pointer;
+  background: #fff;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+}
+.al-flow-opt:hover { border-color: #9ca3af; }
+.al-flow-opt--active {
+  border-color: var(--orange);
+  background: #fff8f5;
+}
+.al-flow-label { font-size: 14px; font-weight: 700; color: var(--near-black); margin-bottom: 4px; }
+.al-flow-desc { font-size: 12px; color: #6b7280; line-height: 1.5; }
+
+/* ── FORMAT SELECTOR ──────────────────────────────────────── */
+.al-format-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.al-format-opt {
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: #fff;
+  text-align: left;
+}
+.al-format-opt:hover { border-color: #9ca3af; }
+.al-format-opt--active {
+  border-color: var(--orange);
+  background: #fff8f5;
+}
+.al-format-opt--dim { opacity: 0.4; cursor: not-allowed; }
+.al-format-title { font-size: 13px; font-weight: 700; color: var(--near-black); }
+.al-format-desc { font-size: 11px; color: var(--grey-muted); margin-top: 3px; line-height: 1.4; }
+
+/* ── ANSWERS SUMMARY PANEL ────────────────────────────────── */
+.al-answers-panel {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 8px;
+}
+.al-answers-title {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: #92400e;
+  margin-bottom: 10px;
+}
+.al-answers-row {
+  display: flex; gap: 8px;
+  font-size: 12px; color: #78350f;
+  margin-bottom: 4px;
+  line-height: 1.5;
+}
+.al-answers-key { font-weight: 600; flex-shrink: 0; }
+
+/* ── SESSION PLAN CARDS ───────────────────────────────────── */
+.al-day-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 8px;
+  background: #fff;
+}
+.al-day-label { font-size: 14px; font-weight: 600; color: var(--near-black); }
+.al-day-desc { font-size: 12px; color: var(--grey-muted); margin-top: 2px; }
+.al-edit-btn {
+  font-size: 12px; font-weight: 600;
+  color: var(--orange);
+  background: none; border: none;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+/* ── INCLUSION LIST ───────────────────────────────────────── */
+.al-incl-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.al-incl-item {
+  display: flex; align-items: center; gap: 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: #fff;
+}
+.al-incl-text {
+  flex: 1;
+  font-size: 14px; color: var(--near-black);
+  background: none; border: none; outline: none;
+}
+.al-incl-show {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 600; color: var(--grey-muted);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.al-incl-cb {
+  width: 16px; height: 16px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 4px;
+  appearance: none; -webkit-appearance: none;
+  background: #fff;
+  position: relative;
+  cursor: pointer;
+}
+.al-incl-cb:checked { background: var(--orange); border-color: var(--orange); }
+.al-incl-cb:checked::after {
+  content: '';
+  position: absolute; left: 2px; top: 1px;
+  width: 9px; height: 5px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(-45deg);
+}
+.al-incl-remove {
+  background: none; border: none;
+  color: #9ca3af; font-size: 16px;
+  cursor: pointer; padding: 0 2px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.al-incl-remove:hover { color: #ef4444; }
+.al-add-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 600;
+  color: var(--near-black);
+  background: none;
+  border: 1.5px dashed #d1d5db;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+.al-add-btn:hover { border-color: var(--orange); color: var(--orange); }
+
+/* ── PACKAGE COMPOSITION ──────────────────────────────────── */
+.al-pkg-row {
+  display: flex; align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f3f4f6;
+  gap: 12px;
+}
+.al-pkg-row:last-child { border-bottom: none; }
+.al-pkg-name { flex: 1; font-size: 14px; font-weight: 500; color: var(--near-black); }
+.al-pkg-opts { display: flex; gap: 6px; }
+.al-pkg-opt {
+  padding: 5px 12px;
+  font-size: 12px; font-weight: 600;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 100px;
+  background: #fff;
+  color: var(--grey-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.al-pkg-opt--active { background: #101828; color: #fff; border-color: #101828; }
+
+/* ── COURSE RUN CARDS ─────────────────────────────────────── */
+.al-run-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 10px;
+  background: #fff;
+}
+.al-run-dates { font-size: 14px; font-weight: 700; color: var(--near-black); margin-bottom: 6px; }
+.al-run-meta { font-size: 12px; color: var(--grey-muted); line-height: 1.8; }
+.al-run-meta strong { color: var(--near-black); font-weight: 600; }
+.al-run-sold { color: #ef4444; font-size: 11px; font-weight: 700; margin-top: 4px; }
+.al-run-waiting { color: var(--grey-muted); font-size: 11px; }
+.al-run-head { display: flex; align-items: flex-start; justify-content: space-between; }
+
+/* ── REVIEW STEP ──────────────────────────────────────────── */
+.al-preview-card {
+  border: 1.5px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.al-preview-img {
+  height: 140px;
+  background: #e5e7eb;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; color: var(--grey-muted);
+}
+.al-preview-body { padding: 16px; }
+.al-preview-title { font-size: 15px; font-weight: 700; color: var(--near-black); margin-bottom: 4px; }
+.al-preview-meta { font-size: 12px; color: var(--grey-muted); }
+.al-receipt-row {
+  display: flex; justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 13px; color: var(--near-black);
+}
+.al-receipt-row:last-child { border-bottom: none; }
+.al-receipt-row--total {
+  font-weight: 700;
+  border-top: 2px solid #e5e7eb;
+  margin-top: 4px;
+  padding-top: 10px;
+}
+.al-checklist { display: flex; flex-direction: column; gap: 2px; }
+.al-check-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+.al-check-row:last-child { border-bottom: none; }
+.al-check-icon {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: #dcfce7;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.al-check-name { flex: 1; font-size: 13px; font-weight: 500; color: var(--near-black); }
+.al-check-edit { font-size: 12px; font-weight: 600; color: var(--orange); background: none; border: none; cursor: pointer; }
+
+.al-dist-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.al-dist-wrap .al-input {
+  padding-right: 64px;
+}
+.al-dist-badge {
+  position: absolute;
+  right: 10px;
+  font-size: 11px; font-weight: 700;
+  color: #fff;
+  background: #4a5565;
+  border-radius: 100px;
+  padding: 2px 8px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.al-dist-badge.is-loading {
+  background: #d1d5db;
+  color: #6b7280;
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* ── MAP PLACEHOLDER ──────────────────────────────────────── */
+.al-map {
+  height: 160px;
+  background: #e5e7eb;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; color: var(--grey-muted);
+  margin: 10px 0;
+  position: relative;
+  overflow: hidden;
+}
+.al-map-pin {
+  position: absolute;
+  font-size: 24px;
+}
+
+/* ── GDT FEE NOTICE ───────────────────────────────────────── */
+.al-fee-notice {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 12px; color: #166534;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+
+/* ── STICKY FOOTER ────────────────────────────────────────── */
+.al-footer {
+  position: fixed;
+  bottom: 0;
+  left: 220px;
+  right: 0;
+  background: #fff;
+  border-top: 1px solid #e5e7eb;
+  padding: 14px 0;
+  z-index: 150;
+}
+.al-footer-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.al-footer-left { display: flex; align-items: center; gap: 16px; }
+.al-footer-step { font-size: 12px; font-weight: 600; color: var(--grey-muted); }
+.al-btn-back {
+  padding: 10px 24px;
+  font-size: 14px; font-weight: 600;
+  color: var(--near-black);
+  background: #fff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  transition: border-color 0.15s;
+}
+.al-btn-back:hover { border-color: var(--near-black); }
+.al-btn-continue {
+  padding: 10px 28px;
+  font-size: 14px; font-weight: 700;
+  color: #fff;
+  background: var(--orange);
+  border: none;
+  border-radius: 8px;
+  display: flex; align-items: center; gap: 8px;
+  transition: background 0.15s;
+}
+.al-btn-continue:hover { background: var(--orange-hover); }
+
+/* ── MOBILE OVERLAY SIDEBAR ───────────────────────────────── */
+.al-sidebar-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 190;
+}
+
+/* ── RESPONSIVE ───────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .al-sidebar { transform: translateX(-100%); }
+  .al-sidebar.is-open { transform: translateX(0); }
+  .al-sidebar-overlay.is-open { display: block; }
+  .al-main { margin-left: 0; }
+  .al-footer { left: 0; }
+  .al-footer-inner { padding: 0 16px; }
+  .al-hamburger { display: flex; }
+  .al-header { padding: 12px 16px 14px; }
+  .al-header-title { font-size: 20px; margin-bottom: 10px; }
+  .al-content { padding: 20px 16px 100px; }
+  .al-flow-opts { grid-template-columns: 1fr; }
+  .al-format-grid { grid-template-columns: 1fr; }
+  .al-subcat-grid { grid-template-columns: 1fr 1fr; }
+  .al-field-row { grid-template-columns: 1fr; }
+  .al-pkg-opts { flex-wrap: wrap; }
+}
+@media (max-width: 480px) {
+  .al-step-label { display: none; }
+  .al-step-line { width: 16px; }
+  .al-step-circle { width: 28px; height: 28px; font-size: 11px; }
+}
+
+/* ── STEP 4 — PROGRAM LENGTH ─────────────────────────────── */
+.al-resp-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.al-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.al-timeline-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.al-time-input {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--near-black);
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 8px 10px;
+  width: 96px;
+  flex-shrink: 0;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.al-time-input:focus { border-color: var(--orange); }
+.al-add-row-btn {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--orange);
+  background: none;
+  border: 1.5px dashed #f54900;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.al-add-row-btn:hover { background: #fff7f4; }
+
+/* Meals chip selector */
+.al-incl-item--meals { flex-direction: column; align-items: stretch; }
+.al-meal-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.al-meal-chip {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+  background: #f3f4f6;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 100px;
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.al-meal-chip--active {
+  background: #101828;
+  color: #fff;
+  border-color: #101828;
+}
+
+/* ── STEP 7 — SCREEN GUESTS ─────────────────────────────── */
+.al-sg-explainer {
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.65;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.al-sg-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 16px;
+  font-size: 13px;
+}
+.al-sg-summary-count { font-weight: 700; color: var(--near-black); }
+.al-sg-summary-sub { font-size: 12px; color: var(--grey-muted); margin-top: 2px; }
+.al-sg-summary-right { color: var(--grey-muted); font-size: 12px; white-space: nowrap; }
+
+/* accordion groups */
+.al-sg-group { border-bottom: 1px solid #f3f4f6; }
+.al-sg-group:last-child { border-bottom: none; }
+.al-sg-group-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: none;
+  border: none;
+  padding: 13px 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--near-black);
+  cursor: pointer;
+  text-align: left;
+}
+.al-sg-added { font-weight: 400; color: var(--grey-muted); }
+.al-sg-chevron { transition: transform 0.2s; flex-shrink: 0; }
+.al-sg-group-head.is-open .al-sg-chevron { transform: rotate(180deg); }
+.al-sg-group-body { display: none; padding-bottom: 8px; }
+.al-sg-group-body.is-open { display: block; }
+
+/* question card (added/configured) */
+.al-sg-q-card {
+  display: flex;
+  gap: 10px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.al-sg-q-check { flex-shrink: 0; margin-top: 2px; }
+.al-sg-q-check input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--orange); cursor: pointer; }
+.al-sg-q-body { flex: 1; min-width: 0; }
+.al-sg-q-text { font-size: 13px; font-weight: 600; color: var(--near-black); margin-bottom: 8px; line-height: 1.4; }
+.al-sg-q-controls { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+.al-sg-q-controls:last-child { margin-bottom: 0; }
+.al-sg-q-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--grey-muted); white-space: nowrap; min-width: 52px; }
+
+/* plain question row (library list) */
+.al-sg-q-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid #f3f4f6;
+  font-size: 13px;
+  color: var(--near-black);
+  line-height: 1.4;
+}
+
+/* small toggle pair variant */
+.al-toggle-pair--sm { gap: 4px; }
+.al-toggle-pair--sm .al-toggle-opt { font-size: 12px; padding: 4px 10px; }
+
+/* undertakings */
+.al-sg-undertaking-list { display: flex; flex-direction: column; gap: 2px; }
+.al-sg-ut {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 13px;
+  color: var(--near-black);
+  line-height: 1.5;
+  cursor: pointer;
+}
+.al-sg-ut:last-child { border-bottom: none; }
+.al-sg-ut input[type="checkbox"] { flex-shrink: 0; margin-top: 2px; width: 16px; height: 16px; accent-color: var(--orange); cursor: pointer; }
+
+/* own questions list */
+.al-sg-own-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.al-sg-own-item {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-left: 3px solid var(--orange);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--near-black);
+}
+.al-sg-own-item-body { display: flex; flex-direction: column; }
+.al-sg-own-item-top { display: flex; align-items: center; gap: 8px; }
+.al-sg-own-item-text { flex: 1; font-size: 13px; color: var(--near-black); line-height: 1.4; }
+.al-sg-own-item-type {
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: #374151;
+  border-radius: 100px;
+  padding: 2px 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Flexible period notice */
+.al-flex-notice {
+  margin-top: 16px;
+  background: #fff4ed;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #c43900;
+  line-height: 1.5;
+}
+
+/* ── STEP 3 — PHOTOS & VIDEO ────────────────────────────────── */
+.al-photo-cover {
+  display: block;
+  width: 100%;
+  height: 220px;
+  border: 2px dashed #d1d5db;
+  border-radius: 10px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.15s, background 0.15s;
+  position: relative;
+}
+.al-photo-cover:hover { border-color: var(--orange); background: #fff9f7; }
+.al-photo-cover-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 100%;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7280;
+}
+.al-photo-cover-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.al-photo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.al-photo-thumb {
+  width: 110px;
+  height: 88px;
+  border: 2px dashed #d1d5db;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.15s, background 0.15s;
+  position: relative;
+}
+.al-photo-thumb--add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+}
+.al-photo-thumb--add:hover { border-color: var(--orange); background: #fff9f7; color: var(--orange); }
+.al-photo-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.al-photo-thumb-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.al-sg-notice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: #f9fafb;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: #374151;
+  line-height: 1.55;
+}
+.al-sg-notice svg { flex-shrink: 0; margin-top: 1px; }
+
+.al-sg-section-head {
+  margin-bottom: 10px;
+}
+.al-sg-section-head h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--near-black);
+  margin: 0 0 2px;
+}
+.al-sg-section-head p {
+  font-size: 12px;
+  color: var(--grey-muted);
+  margin: 0;
+}
+
+/* Tabs */
+.al-sg-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 14px;
+}
+.al-sg-tab {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--grey-muted);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 8px 14px;
+  cursor: pointer;
+  margin-bottom: -1px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.al-sg-tab:hover { color: var(--near-black); }
+.al-sg-tab--active { color: var(--near-black); border-bottom-color: var(--near-black); }
+.al-sg-tab-panel { display: none; }
+.al-sg-tab-panel--active { display: block; }
+
+/* Open-ended hint */
+.al-sg-oe-hint {
+  font-size: 12px;
+  color: var(--grey-muted);
+  font-style: italic;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+/* Review badge */
+.al-sg-review-badge {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: #2563eb;
+  border-radius: 100px;
+  padding: 2px 7px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* Own questions compose row */
+.al-sg-own-compose {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.al-sg-own-compose .al-toggle-pair { flex-shrink: 0; }
+.al-sg-own-compose input[type="text"] {
+  flex: 1;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--near-black);
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 7px 10px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.al-sg-own-compose input[type="text"]:focus { border-color: var(--orange); }
+.al-sg-own-compose .al-sg-add-btn {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--near-black);
+  border: none;
+  border-radius: 8px;
+  padding: 7px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+.al-sg-own-compose .al-sg-add-btn:hover { background: #1f2937; }
+
+/* q-row checked state */
+.al-sg-q-row--checked {
+  background: #f9fafb;
+  border-radius: 8px;
+  padding: 6px 8px;
+  border-left: 3px solid var(--orange);
+}
+/* question main column (text + config strip) */
+.al-sg-q-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+/* config strip — single row with both dropdowns */
+.al-sg-q-cfg {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.al-sg-cfg-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.al-sg-cfg-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9ca3af;
+  white-space: nowrap;
+}
+.al-sg-select {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--near-black);
+  background: #fff;
+  border: 1.5px solid #d1d5db;
+  border-radius: 100px;
+  padding: 4px 28px 4px 12px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236b7280' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  transition: border-color 0.15s;
+  min-width: 100px;
+}
+.al-sg-select:focus { border-color: var(--near-black); }
+
+/* ── STEP 9 — PACKAGE & PRICE ────────────────────────────── */
+.al-pkg-section-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--near-black);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-bottom: 8px;
+}
+.al-pkg-fee-notice {
+  margin-top: 12px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: #6b7280;
+  line-height: 1.6;
+}
+.al-pkg-info-box {
+  background: #fffbea;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 12px;
+  color: #92400e;
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+.al-pkg-comp-section {
+  padding: 14px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+.al-pkg-comp-section:last-child { border-bottom: none; }
+.al-pkg-comp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.al-pkg-comp-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--near-black);
+}
+.al-pkg-comp-meta {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--grey-muted);
+  letter-spacing: 0.04em;
+}
+/* Room block */
+.al-pkg-room-block {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+}
+.al-pkg-room-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.al-pkg-room-select {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--near-black);
+  background: #fff;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  padding: 6px 28px 6px 10px;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  flex: 1;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236b7280' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  transition: border-color 0.15s;
+  cursor: pointer;
+}
+.al-pkg-room-select:focus { border-color: var(--orange); }
+.al-pkg-row-remove {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: color 0.15s;
+}
+.al-pkg-row-remove:hover { color: #ef4444; }
+.al-pkg-room-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.al-pkg-room-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.al-pkg-room-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--near-black);
+}
+/* Included / Extra +₹ buttons */
+.al-pkg-incl-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+.al-pkg-incl-btn {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--grey-muted);
+  background: #fff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 100px;
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.al-pkg-incl-btn:hover { border-color: var(--near-black); color: var(--near-black); }
+.al-pkg-incl-btn--active {
+  background: #101828;
+  color: #fff;
+  border-color: #101828;
+}
+/* Room sleep status */
+.al-pkg-sleep-status {
+  font-size: 12px;
+  font-weight: 600;
+  color: #059669;
+  margin-top: 8px;
+}
+/* Vehicle chips */
+.al-pkg-vehicle-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.al-pkg-vehicle-chip {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--near-black);
+  background: #f3f4f6;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 100px;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.al-pkg-vehicle-chip:hover { border-color: #ef4444; color: #ef4444; background: #fef2f2; }
+.al-pkg-vehicle-chip--add {
+  color: var(--orange);
+  border-color: var(--orange);
+  background: #fff7f4;
+}
+/* Location 2 notice */
+.al-pkg-location2-notice {
+  background: #f9fafb;
+  border: 1px dashed #d1d5db;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 14px 0;
+}
+/* Meals row */
+.al-pkg-meal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+.al-pkg-meal-row:last-child { border-bottom: none; }
+.al-pkg-meal-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--near-black);
+}
+/* Activity item */
+.al-pkg-activity-row { display: flex; flex-direction: column; gap: 8px; }
+.al-pkg-activity-item {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.al-pkg-activity-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--near-black);
+  margin-bottom: 4px;
+}
+/* Add-on status */
+.al-pkg-addon-status {
+  font-size: 12px;
+  font-weight: 600;
+  color: #059669;
+  margin-bottom: 4px;
+}
+/* Discount row */
+.al-pkg-discount-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+.al-pkg-discount-row:last-child { border-bottom: none; }
+.al-pkg-discount-info { flex: 1; }
+.al-pkg-setup-btn {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--orange);
+  background: #fff7f4;
+  border: 1.5px solid var(--orange);
+  border-radius: 100px;
+  padding: 5px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.al-pkg-setup-btn:hover { background: #feece6; }
+/* Try it panel */
+.al-pkg-tryit {
+  background: var(--near-black);
+  border-radius: 12px;
+  padding: 20px 20px 16px;
+  color: #fff;
+  margin-top: 4px;
+}
+.al-pkg-tryit-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--orange);
+  margin-bottom: 4px;
+}
+.al-pkg-tryit-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.al-pkg-tryit-sub {
+  font-size: 12px;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+.al-pkg-tryit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.al-pkg-tryit-label {
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+}
+.al-pkg-tryit-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+}
+/* Room chips row inside try-it */
+.al-pkg-room-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.al-pkg-tryit-room-chip {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  background: rgba(255,255,255,0.1);
+  border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  color: rgba(255,255,255,0.7);
+  transition: all 0.15s;
+}
+.al-pkg-tryit-room-chip span {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.45);
+  margin-top: 2px;
+}
+.al-pkg-tryit-room-chip--active {
+  background: rgba(245,73,0,0.25);
+  border-color: var(--orange);
+  color: #fff;
+}
+/* Price calc block */
+.al-pkg-tryit-calc {
+  background: rgba(255,255,255,0.07);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.al-pkg-tryit-calc-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: rgba(255,255,255,0.65);
+  padding: 3px 0;
+}
+.al-pkg-tryit-calc-row:last-child { color: #fff; font-weight: 700; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 7px; margin-top: 2px; }
+.al-pkg-tryit-calc-row--you { color: #4ade80 !important; font-weight: 600 !important; }
+/* Actions */
+.al-pkg-tryit-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.al-pkg-tryit-reset {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.65);
+  background: none;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 100px;
+  padding: 8px 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.15s, color 0.15s;
+}
+.al-pkg-tryit-reset:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
+/* Inventory */
+.al-pkg-tryit-inventory {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.al-pkg-tryit-inv-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: rgba(255,255,255,0.45);
+}
+/* Stepper inside try-it panel */
+.al-pkg-tryit .al-stepper-btn {
+  color: rgba(255,255,255,0.7);
+  border-color: rgba(255,255,255,0.2);
+}
+.al-pkg-tryit .al-stepper-val {
+  color: #fff;
+  min-width: 28px;
+}
+</style>
+</head>
+<body>
+
+<!-- ── SIDEBAR OVERLAY ── -->
+<div class="al-sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ── SIDEBAR ── -->
+<aside class="al-sidebar" id="sidebar">
+  <div class="al-sidebar-logo">
+    <div class="al-sidebar-logo-text">
+      <div class="al-logo-icon">D</div>
+      great d'tour
+    </div>
+  </div>
+  <div class="al-sidebar-user">
+    <div class="al-avatar">JD</div>
+    <div>
+      <div class="al-user-name">John Doe</div>
+      <div class="al-user-since">Since Feb 2025</div>
+    </div>
+  </div>
+  <nav class="al-sidebar-nav">
+    <button class="al-nav-item">
+      <svg class="al-nav-icon" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.4"/></svg>
+      Dashboard
+    </button>
+    <button class="al-nav-item al-nav-item--active">
+      <svg class="al-nav-icon" viewBox="0 0 16 16" fill="none"><path d="M8 2l1.5 3H13l-2.75 2 1 3L8 8.5 4.75 10l1-3L3 5h3.5L8 2z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      My Listings
+    </button>
+    <button class="al-nav-item">
+      <svg class="al-nav-icon" viewBox="0 0 16 16" fill="none"><rect x="2" y="4" width="12" height="10" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 4V3a1 1 0 011-1h4a1 1 0 011 1v1" stroke="currentColor" stroke-width="1.4"/></svg>
+      Bookings
+    </button>
+    <button class="al-nav-item">
+      <svg class="al-nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4"/><path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      Payments
+    </button>
+    <button class="al-nav-item">
+      <svg class="al-nav-icon" viewBox="0 0 16 16" fill="none"><path d="M2 12l3-3 3 3 3-5 3 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Analytics
+    </button>
+    <button class="al-nav-item">
+      <svg class="al-nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4"/><path d="M8 7v4M8 5h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Support
+    </button>
+    <button class="al-nav-item">
+      <svg class="al-nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="2.5" stroke="currentColor" stroke-width="1.4"/><path d="M3 13c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      Account Settings
+    </button>
+  </nav>
+  <div class="al-sidebar-footer">© 2025 Great D'Tour</div>
+</aside>
+
+<!-- ── MAIN ── -->
+<div class="al-main">
+
+  <!-- UNIFIED HEADER -->
+  <div class="al-header" id="alHeader">
+    <div class="al-header-toprow">
+      <div style="display:flex;align-items:center;gap:8px">
+        <button class="al-hamburger" id="hamburger" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+        <a href="index.html" class="al-exit-link">
+          <img src="assets/icon-chevron-left.svg" width="14" height="14" alt="" />
+          Exit
+        </a>
+      </div>
+      <span class="al-draft-badge" id="draftBadge">Draft</span>
+    </div>
+    <div class="al-header-eyebrow" id="headerEyebrow">NEW LISTING &nbsp;&middot;&nbsp; STEP 1 OF 10</div>
+    <div class="al-header-title" id="headerTitle">Set up your listing</div>
+    <div class="al-seg-track" id="progressTrack"></div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="al-content">
+    <div class="al-content-inner">
+
+      <!-- ══ STEP 1: SET UP ══ -->
+      <div class="step-panel step-panel--active" id="step-1">
+
+        <!-- Card 1: Customer or Volunteer? -->
+        <div class="al-card">
+          <div class="al-card-title">1 · What are you looking for?</div>
+          <div class="al-flow-opts" id="flowToggle">
+            <button class="al-flow-opt al-flow-opt--active" data-flow="customers" onclick="setFlow(this)">
+              <div class="al-flow-label">Looking for customers</div>
+              <div class="al-flow-desc">Sell a tour, course, retreat or experience to paying guests.</div>
+            </button>
+            <button class="al-flow-opt" data-flow="volunteers" onclick="setFlow(this)">
+              <div class="al-flow-label">Looking for volunteers</div>
+              <div class="al-flow-desc">Find people who'll help in exchange for accommodation, food or skills.</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: Category -->
+        <div class="al-card">
+          <div class="al-card-title">2 · What is it about?</div>
+          <p class="al-hint" style="margin-bottom:14px">Pick a category, then up to 3 sub-categories.</p>
+
+          <!-- Customer flow categories -->
+          <div id="customerCats">
+            <div class="al-accordion-item">
+              <div class="al-accordion-head is-open" onclick="toggleAccordion(this)">
+                <input type="checkbox" class="al-accordion-cb" checked />
+                <span class="al-accordion-name">Adventure</span>
+                <svg class="al-accordion-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="al-accordion-body is-open">
+                <div class="al-subcat-grid">
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Trekking</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Rafting</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Paragliding</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Rock climbing</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Camping</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" checked /> Scuba &amp; snorkelling</label>
+                </div>
+              </div>
+            </div>
+            <div class="al-accordion-item">
+              <div class="al-accordion-head" onclick="toggleAccordion(this)">
+                <input type="checkbox" class="al-accordion-cb" />
+                <span class="al-accordion-name">Overland expeditions</span>
+                <svg class="al-accordion-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="al-accordion-body">
+                <div class="al-subcat-grid">
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Road trip</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Motorcycle tour</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Cycling tour</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Camel safari</label>
+                </div>
+              </div>
+            </div>
+            <div class="al-accordion-item">
+              <div class="al-accordion-head" onclick="toggleAccordion(this)">
+                <input type="checkbox" class="al-accordion-cb" />
+                <span class="al-accordion-name">Nature &amp; wildlife</span>
+                <svg class="al-accordion-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="al-accordion-body">
+                <div class="al-subcat-grid">
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Birding</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Jungle safari</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Marine wildlife</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Stargazing</label>
+                </div>
+              </div>
+            </div>
+            <div class="al-accordion-item">
+              <div class="al-accordion-head" onclick="toggleAccordion(this)">
+                <input type="checkbox" class="al-accordion-cb" />
+                <span class="al-accordion-name">Wellness</span>
+                <svg class="al-accordion-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="al-accordion-body">
+                <div class="al-subcat-grid">
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Yoga retreat</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Meditation</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Ayurveda</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Digital detox</label>
+                </div>
+              </div>
+            </div>
+            <div class="al-accordion-item">
+              <div class="al-accordion-head" onclick="toggleAccordion(this)">
+                <input type="checkbox" class="al-accordion-cb" />
+                <span class="al-accordion-name">Immersion</span>
+                <svg class="al-accordion-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="al-accordion-body">
+                <div class="al-subcat-grid">
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Farm stay</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Cultural homestay</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Language immersion</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Craft apprenticeship</label>
+                </div>
+              </div>
+            </div>
+            <div class="al-accordion-item">
+              <div class="al-accordion-head" onclick="toggleAccordion(this)">
+                <input type="checkbox" class="al-accordion-cb" />
+                <span class="al-accordion-name">Learning</span>
+                <svg class="al-accordion-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="al-accordion-body">
+                <div class="al-subcat-grid">
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Scuba certification</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Yoga teacher training</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Cooking classes</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Photography</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Riding lessons</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Arts &amp; crafts</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Volunteer flow categories (pre-expanded, Volunteering only) -->
+          <div id="volunteerCats" style="display:none">
+            <div class="al-accordion-item">
+              <div class="al-accordion-head is-open" onclick="toggleAccordion(this)">
+                <input type="checkbox" class="al-accordion-cb" checked />
+                <span class="al-accordion-name">Volunteering</span>
+                <svg class="al-accordion-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="al-accordion-body is-open">
+                <p class="al-accordion-hint">Select the types of volunteer work you need:</p>
+                <div class="al-subcat-grid">
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" checked /> Work exchange</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Teaching</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Conservation</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Animal care</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Community &amp; health</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Farming</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Eco-building</label>
+                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Arts &amp; media</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ══ STEP 2: BASICS ══ -->
+      <div class="step-panel" id="step-2">
+
+        <div class="al-card">
+          <div class="al-card-title">Name and story</div>
+          <div class="al-field">
+            <label class="al-label">Title <span style="color:#ef4444">*</span></label>
+            <input type="text" class="al-input" id="courseName" maxlength="70" value="Open Water scuba at Netrani Island" oninput="updateCount(this,'nameCount',70)" />
+            <div class="al-char-row">
+              <span class="al-hint">Say what it is and where</span>
+              <span class="al-char-count"><span id="nameCount">34</span> / 70</span>
+            </div>
+          </div>
+          <div class="al-field">
+            <label class="al-label">One-line summary</label>
+            <input type="text" class="al-input" id="courseSummary" maxlength="120" value="Get certified in 4 days with 4 open-water dives" oninput="updateCount(this,'summaryCount',120)" />
+            <div class="al-char-row">
+              <span class="al-hint">Shown on the search card</span>
+              <span class="al-char-count"><span id="summaryCount">47</span> / 120</span>
+            </div>
+          </div>
+          <div class="al-field">
+            <label class="al-label">Description</label>
+            <textarea class="al-textarea" id="courseDesc" placeholder="What will participants learn, practise and leave with?&#10;&#10;50–300 words"></textarea>
+            <span class="al-hint">50–300 words</span>
+          </div>
+        </div>
+
+        <div class="al-card">
+          <div class="al-card-title">Who it suits</div>
+          <div class="al-chips" id="suitChips">
+            <button class="al-chip al-chip--active" onclick="toggleChip(this)">First-timers</button>
+            <button class="al-chip al-chip--active" onclick="toggleChip(this)">Solo travellers</button>
+            <button class="al-chip" onclick="toggleChip(this)">Couples</button>
+            <button class="al-chip" onclick="toggleChip(this)">Families with older kids</button>
+            <button class="al-chip" onclick="toggleChip(this)">Friends</button>
+            <button class="al-chip" onclick="toggleChip(this)">Experts / Advanced</button>
+          </div>
+          <div class="al-inline-row" style="margin-top:16px">
+            <div>
+              <div class="al-inline-label">Solo-women friendly</div>
+              <div class="al-inline-hint">Shown as a badge</div>
+            </div>
+            <label class="al-switch">
+              <input type="checkbox" checked />
+              <span class="al-switch-track"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="al-card">
+          <div class="al-card-title">Languages you teach in</div>
+          <div class="al-chips">
+            <span class="al-chip al-chip--active al-chip--remove">English <button class="al-chip-x" onclick="this.closest('.al-chip').remove()">×</button></span>
+            <span class="al-chip al-chip--active al-chip--remove">Kannada <button class="al-chip-x" onclick="this.closest('.al-chip').remove()">×</button></span>
+            <span class="al-chip al-chip--active al-chip--remove">Hindi <button class="al-chip-x" onclick="this.closest('.al-chip').remove()">×</button></span>
+            <button class="al-chip al-chip-add" onclick="addLanguage()">+ Add</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ STEP 3: PHOTOS & VIDEO ══ -->
+      <div class="step-panel" id="step-3">
+
+        <!-- Cover photo -->
+        <div class="al-card">
+          <div class="al-card-title">Cover photo</div>
+          <label class="al-photo-cover" id="coverPhotoLabel">
+            <input type="file" accept="image/*" style="display:none" onchange="setCoverPhoto(this)" />
+            <div class="al-photo-cover-empty" id="coverPhotoEmpty">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1" y="4" width="20" height="14" rx="3" stroke="#9ca3af" stroke-width="1.5"/><circle cx="7.5" cy="9.5" r="1.5" stroke="#9ca3af" stroke-width="1.5"/><path d="M1 15l5-4 4 3 3-2.5 7 5.5" stroke="#9ca3af" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              <span>+ Upload cover photo</span>
+            </div>
+            <img class="al-photo-cover-preview" id="coverPhotoPreview" src="" alt="" style="display:none" />
+          </label>
+          <p class="al-hint" style="margin-top:8px">Landscape, at least 1,600 px wide</p>
+        </div>
+
+        <!-- More photos -->
+        <div class="al-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <div class="al-card-title" style="margin:0">More photos</div>
+            <span class="al-hint" id="photoCountLabel">0 of 5 minimum</span>
+          </div>
+          <div class="al-photo-grid" id="photoGrid">
+            <label class="al-photo-thumb al-photo-thumb--add"><input type="file" accept="image/*" multiple style="display:none" onchange="addPhotos(this)" /><span>+ Add</span></label>
+            <label class="al-photo-thumb al-photo-thumb--add"><input type="file" accept="image/*" multiple style="display:none" onchange="addPhotos(this)" /><span>+ Add</span></label>
+            <label class="al-photo-thumb al-photo-thumb--add"><input type="file" accept="image/*" multiple style="display:none" onchange="addPhotos(this)" /><span>+ Add</span></label>
+          </div>
+          <p class="al-hint" style="margin-top:10px">Select many at once · drag to reorder · up to 20</p>
+        </div>
+
+        <!-- YouTube video -->
+        <div class="al-card">
+          <div class="al-card-title">YouTube video <span style="font-weight:400;color:var(--grey-muted)">(optional)</span></div>
+          <input class="al-input" type="url" placeholder="https://youtube.com/..." style="width:100%;box-sizing:border-box" />
+        </div>
+
+      </div>
+
+      <!-- ══ STEP 4: WHERE ══ -->
+      <div class="step-panel" id="step-4">
+
+        <div class="al-card">
+          <div class="al-card-title">Your base</div>
+          <div class="al-field">
+            <label class="al-label">Search a place</label>
+            <input type="text" class="al-input" value="Murudeshwar dive centre" placeholder="Search for your venue…" />
+          </div>
+          <div class="al-map">
+            <span class="al-map-pin">📍</span>
+            Map · drag the pin
+          </div>
+          <div class="al-field">
+            <label class="al-label">Full address</label>
+            <input type="text" class="al-input" value="Beach Rd, Murudeshwar, Bhatkal taluk" />
+            <span class="al-hint">From the pin. Guests see it after booking.</span>
+          </div>
+          <div class="al-field-row">
+            <div class="al-field">
+              <label class="al-label">State</label>
+              <input type="text" class="al-input" value="Karnataka ✓" readonly style="background:#f9fafb;color:var(--grey-muted)" />
+              <span class="al-hint">Matches step 1</span>
+            </div>
+            <div class="al-field">
+              <label class="al-label">Shown publicly as</label>
+              <input type="text" class="al-input" value="Murudeshwar" />
+            </div>
+          </div>
+        </div>
+
+        <div class="al-card">
+          <div class="al-card-title">Where it starts</div>
+          <div class="al-toggle-pair" id="startToggle" style="margin-bottom:16px">
+            <button class="al-toggle-opt al-toggle-opt--active" onclick="setToggle('startToggle',this)">At your base</button>
+            <button class="al-toggle-opt" onclick="setToggle('startToggle',this)">Somewhere else</button>
+          </div>
+          <div class="al-field-row">
+            <div class="al-field">
+              <label class="al-label">Start point</label>
+              <input type="text" class="al-input" value="Dive centre, Murudeshwar" />
+            </div>
+            <div class="al-field">
+              <label class="al-label">Reporting time, day 1</label>
+              <input type="time" class="al-input" value="07:30" />
+            </div>
+          </div>
+        </div>
+
+        <div class="al-card">
+          <div class="al-card-title">Where it ends</div>
+          <div class="al-toggle-pair" id="endToggle" style="margin-bottom:16px">
+            <button class="al-toggle-opt al-toggle-opt--active" onclick="setToggle('endToggle',this)">Same as start</button>
+            <button class="al-toggle-opt" onclick="setToggle('endToggle',this)">Somewhere else</button>
+          </div>
+          <div class="al-field-row">
+            <div class="al-field">
+              <label class="al-label">End point</label>
+              <input type="text" class="al-input" value="Dive centre, Murudeshwar" />
+            </div>
+            <div class="al-field">
+              <label class="al-label">Finish time, last day</label>
+              <input type="time" class="al-input" value="15:00" />
+            </div>
+          </div>
+          <span class="al-hint">Guests see both, so they can book travel to the start and onward from the end.</span>
+        </div>
+
+        <div class="al-card">
+          <div class="al-card-title">Getting to the start</div>
+          <div class="al-field">
+            <label class="al-label">Nearest railway</label>
+            <div class="al-dist-wrap">
+              <input type="text" class="al-input" id="t-rail" value="Murdeshwar station" oninput="calcDist(this,'d-rail')" />
+              <span class="al-dist-badge" id="d-rail">3 km</span>
+            </div>
+          </div>
+          <div class="al-field">
+            <label class="al-label">Nearest bus stand</label>
+            <div class="al-dist-wrap">
+              <input type="text" class="al-input" id="t-bus" value="Murudeshwar" oninput="calcDist(this,'d-bus')" />
+              <span class="al-dist-badge" id="d-bus">1 km</span>
+            </div>
+          </div>
+          <div class="al-field">
+            <label class="al-label">Nearest airport</label>
+            <div class="al-dist-wrap">
+              <input type="text" class="al-input" id="t-airport" value="Mangaluru" oninput="calcDist(this,'d-airport')" />
+              <span class="al-dist-badge" id="d-airport">150 km</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="al-card">
+          <div class="al-card-title">Getting back from the end</div>
+          <div class="al-toggle-pair" id="backToggle">
+            <button class="al-toggle-opt al-toggle-opt--active" onclick="setToggle('backToggle',this)">Same as getting to the start</button>
+            <button class="al-toggle-opt" onclick="setToggle('backToggle',this)">Different</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ STEP 5: THE PROGRAM ══ -->
+      <div class="step-panel" id="step-5">
+
+        <!-- Program length question -->
+        <div class="al-card">
+          <div class="al-card-title">Program length</div>
+          <div class="al-flow-opts">
+            <button class="al-flow-opt al-flow-opt--active" onclick="setDayType(this,'single')" data-daytype="single">
+              <div class="al-flow-label">Single day</div>
+              <div class="al-flow-desc">Guests arrive and leave the same day</div>
+            </button>
+            <button class="al-flow-opt" onclick="setDayType(this,'multi')" data-daytype="multi">
+              <div class="al-flow-label">Multiday</div>
+              <div class="al-flow-desc">Guests stay one or more nights</div>
+            </button>
+          </div>
+
+          <!-- Single-day options -->
+          <div id="singleDayOpts" style="margin-top:20px">
+            <div class="al-field">
+              <label class="al-label">Hours a day</label>
+              <div class="al-stepper">
+                <button class="al-stepper-btn" onclick="stepperChange('hours',-1)">−</button>
+                <span class="al-stepper-val" id="hours">7</span>
+                <button class="al-stepper-btn" onclick="stepperChange('hours',1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Multiday options -->
+          <div id="multiDayOpts" style="margin-top:20px;display:none">
+            <div class="al-field">
+              <label class="al-label">Program length</label>
+              <div style="display:flex;align-items:center;gap:12px">
+                <div class="al-stepper">
+                  <button class="al-stepper-btn" onclick="stepperChange('nights',-1)">−</button>
+                  <span class="al-stepper-val" id="nights">3</span>
+                  <button class="al-stepper-btn" onclick="stepperChange('nights',1)">+</button>
+                </div>
+                <span style="font-size:14px;color:var(--grey-muted)">nights</span>
+              </div>
+            </div>
+            <div class="al-field" style="margin-top:16px">
+              <label class="al-label">How guests join</label>
+              <div class="al-flow-opts" style="margin-top:8px">
+                <button class="al-flow-opt al-flow-opt--active" onclick="setJoinType(this,'fixed')" data-jointype="fixed">
+                  <div class="al-flow-label">Fixed dates</div>
+                  <div class="al-flow-desc">Everyone starts and ends on the batch dates. Priced per person for the whole program.</div>
+                </button>
+                <button class="al-flow-opt" onclick="setJoinType(this,'flexible')" data-jointype="flexible">
+                  <div class="al-flow-label">Flexible within the period</div>
+                  <div class="al-flow-desc">Guests choose how long to stay, at least a minimum. Priced per person per night.</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Flexible options — shown when "Flexible within the period" is active -->
+            <div id="flexibleOpts" style="display:none;margin-top:20px">
+              <div class="al-field">
+                <label class="al-label" style="font-size:14px;font-weight:700;color:var(--near-black);letter-spacing:0;text-transform:none">Start date</label>
+                <div class="al-toggle-pair" id="startDateToggle" style="margin-top:8px">
+                  <button class="al-toggle-opt al-toggle-opt--active" onclick="setToggle('startDateToggle',this);updateFlexNotice()">Must start on day 1</button>
+                  <button class="al-toggle-opt" onclick="setToggle('startDateToggle',this);updateFlexNotice()">Any day in the period</button>
+                </div>
+              </div>
+              <div class="al-field" style="margin-top:16px">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+                  <div>
+                    <div style="font-size:14px;font-weight:700;color:var(--near-black)">Minimum stay (nights)</div>
+                    <div style="font-size:12px;color:var(--grey-muted);margin-top:2px">Up to 30 nights</div>
+                  </div>
+                  <div class="al-stepper">
+                    <button class="al-stepper-btn" onclick="stepperChange('minStay',-1);updateFlexNotice()">−</button>
+                    <span class="al-stepper-val" id="minStay">2</span>
+                    <button class="al-stepper-btn" onclick="stepperChange('minStay',1);updateFlexNotice()">+</button>
+                  </div>
+                </div>
+              </div>
+              <div class="al-flex-notice" id="flexNotice">
+                Guests pick dates inside each period, at least 2 nights. No price (free).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- The program -->
+        <div class="al-card">
+          <div class="al-card-title">The program</div>
+          <div class="al-field">
+            <label class="al-label">Work setting</label>
+            <div class="al-select-wrap">
+              <select class="al-select">
+                <option>Outdoors / field-based</option>
+                <option>Indoors / office-based</option>
+                <option>Community / classroom</option>
+                <option>Mixed</option>
+              </select>
+            </div>
+          </div>
+          <div class="al-field" style="margin-top:16px">
+            <label class="al-label">Format</label>
+            <div class="al-chips">
+              <button class="al-chip al-chip--active" onclick="toggleChip(this)">On-site</button>
+              <button class="al-chip" onclick="toggleChip(this)">Remote</button>
+              <button class="al-chip" onclick="toggleChip(this)">Hybrid</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Time they give -->
+        <div class="al-card">
+          <div class="al-card-title">Time they give</div>
+          <div class="al-field-row">
+            <div class="al-field">
+              <label class="al-label">Hours a day</label>
+              <div class="al-stepper">
+                <button class="al-stepper-btn" onclick="stepperChange('hoursDay',-1)">−</button>
+                <span class="al-stepper-val" id="hoursDay">6</span>
+                <button class="al-stepper-btn" onclick="stepperChange('hoursDay',1)">+</button>
+              </div>
+            </div>
+            <div class="al-field">
+              <label class="al-label">Days a week</label>
+              <div class="al-stepper">
+                <button class="al-stepper-btn" onclick="stepperChange('daysWeek',-1)">−</button>
+                <span class="al-stepper-val" id="daysWeek">5</span>
+                <button class="al-stepper-btn" onclick="stepperChange('daysWeek',1)">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="al-inline-row" style="margin-top:12px">
+            <div>
+              <div class="al-inline-label">Days off a week</div>
+              <div class="al-inline-hint" id="daysOffCalc">2 days off (7 − 5)</div>
+            </div>
+          </div>
+          <div class="al-field" style="margin-top:16px">
+            <label class="al-label">Schedule</label>
+            <div class="al-chips">
+              <button class="al-chip al-chip--active" onclick="toggleChip(this)">Fixed hours</button>
+              <button class="al-chip" onclick="toggleChip(this)">Flexible within the day</button>
+              <button class="al-chip" onclick="toggleChip(this)">Varies by season</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skills and the work -->
+        <div class="al-card">
+          <div class="al-card-title">Skills and the work</div>
+          <div class="al-field">
+            <label class="al-label">Skills required</label>
+            <div class="al-toggle-pair" id="skillsToggle">
+              <button class="al-toggle-opt al-toggle-opt--active" onclick="setToggle('skillsToggle',this);setSkillsNeeded(false)">No skills needed</button>
+              <button class="al-toggle-opt" onclick="setToggle('skillsToggle',this);setSkillsNeeded(true)">Skills needed</button>
+            </div>
+          </div>
+          <div id="skillsNeededOpts" style="display:none;margin-top:16px">
+            <div class="al-field">
+              <label class="al-label">Main skill</label>
+              <div class="al-select-wrap">
+                <select class="al-select">
+                  <option>Marine biology</option>
+                  <option>Teaching / facilitation</option>
+                  <option>Construction / building</option>
+                  <option>Photography / media</option>
+                  <option>Healthcare</option>
+                  <option>IT / tech</option>
+                  <option>Agriculture</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="al-field" style="margin-top:16px">
+            <label class="al-label">Key responsibilities</label>
+            <div class="al-resp-list" id="respList">
+              <div class="al-resp-item">
+                <input class="al-input" value="Coral reef monitoring and data recording" style="flex:1" />
+                <button class="al-incl-remove" onclick="this.closest('.al-resp-item').remove()">×</button>
+              </div>
+            </div>
+            <button class="al-add-row-btn" onclick="addRespItem()" style="margin-top:8px">+ Add responsibility</button>
+          </div>
+          <div class="al-field" style="margin-top:16px">
+            <label class="al-label">A typical day</label>
+            <div class="al-timeline" id="timelineList">
+              <div class="al-timeline-item">
+                <input class="al-time-input" type="time" value="08:00" />
+                <input class="al-input" value="Morning briefing and equipment check" style="flex:1" />
+                <button class="al-incl-remove" onclick="this.closest('.al-timeline-item').remove()">×</button>
+              </div>
+              <div class="al-timeline-item">
+                <input class="al-time-input" type="time" value="09:30" />
+                <input class="al-input" value="Dive / field session" style="flex:1" />
+                <button class="al-incl-remove" onclick="this.closest('.al-timeline-item').remove()">×</button>
+              </div>
+              <div class="al-timeline-item">
+                <input class="al-time-input" type="time" value="13:00" />
+                <input class="al-input" value="Lunch and data entry" style="flex:1" />
+                <button class="al-incl-remove" onclick="this.closest('.al-timeline-item').remove()">×</button>
+              </div>
+            </div>
+            <button class="al-add-row-btn" onclick="addTimelineItem()" style="margin-top:8px">+ Add time</button>
+          </div>
+          <div class="al-field" style="margin-top:16px">
+            <label class="al-label">Certificate on completion</label>
+            <div class="al-toggle-pair" id="certToggle">
+              <button class="al-toggle-opt al-toggle-opt--active" onclick="setToggle('certToggle',this)">No</button>
+              <button class="al-toggle-opt" onclick="setToggle('certToggle',this)">Yes</button>
+            </div>
+          </div>
+          <div class="al-field" style="margin-top:16px">
+            <label class="al-label">Allowance / stipend</label>
+            <div class="al-toggle-pair" id="allowanceToggle">
+              <button class="al-toggle-opt al-toggle-opt--active" onclick="setToggle('allowanceToggle',this)">None</button>
+              <button class="al-toggle-opt" onclick="setToggle('allowanceToggle',this)">Yes</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Group size -->
+        <div class="al-card">
+          <div class="al-card-title">Group size</div>
+          <div class="al-field-row">
+            <div class="al-field">
+              <label class="al-label">Minimum to run</label>
+              <div class="al-stepper">
+                <button class="al-stepper-btn" onclick="stepperChange('minRun',-1)">−</button>
+                <span class="al-stepper-val" id="minRun">2</span>
+                <button class="al-stepper-btn" onclick="stepperChange('minRun',1)">+</button>
+              </div>
+            </div>
+            <div class="al-field">
+              <label class="al-label">Total capacity</label>
+              <div class="al-stepper">
+                <button class="al-stepper-btn" onclick="stepperChange('capacity',-1)">−</button>
+                <span class="al-stepper-val" id="capacity">6</span>
+                <button class="al-stepper-btn" onclick="stepperChange('capacity',1)">+</button>
+              </div>
+            </div>
+          </div>
+          <label style="display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:13px;color:var(--near-black);cursor:pointer">
+            <input type="checkbox" checked style="margin-top:2px;accent-color:var(--orange);flex-shrink:0" />
+            I confirm 6 is the real total group size for every run, including people booked through other channels. I won't run larger groups than this.
+          </label>
+        </div>
+      </div>
+
+      <!-- ══ STEP 6: INCLUSIONS ══ -->
+      <div class="step-panel" id="step-6">
+
+        <div class="al-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <div class="al-card-title" style="margin:0">Included</div>
+            <span style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--grey-muted)">Show on listing</span>
+          </div>
+          <div class="al-incl-list" id="inclList">
+            <div class="al-incl-item"><input class="al-incl-text" value="Stay (accommodation on-site)" /><label class="al-incl-show"><input type="checkbox" class="al-incl-cb" checked />Show</label><button class="al-incl-remove" onclick="this.closest('.al-incl-item').remove()">×</button></div>
+            <!-- Meals row with meal selector -->
+            <div class="al-incl-item al-incl-item--meals">
+              <div style="flex:1;min-width:0">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+                  <input class="al-incl-text" id="mealsLabel" value="Meals included" style="flex:1" oninput="updateMealsLabel()" />
+                  <label class="al-incl-show"><input type="checkbox" class="al-incl-cb" checked />Show</label>
+                  <button class="al-incl-remove" onclick="this.closest('.al-incl-item').remove()">×</button>
+                </div>
+                <div class="al-meal-chips" id="mealChips">
+                  <button class="al-meal-chip al-meal-chip--active" onclick="toggleMealChip(this,'Breakfast')">Breakfast</button>
+                  <button class="al-meal-chip al-meal-chip--active" onclick="toggleMealChip(this,'Lunch')">Lunch</button>
+                  <button class="al-meal-chip al-meal-chip--active" onclick="toggleMealChip(this,'Dinner')">Dinner</button>
+                  <button class="al-meal-chip" onclick="toggleMealChip(this,'Tea / snacks')">Tea / snacks</button>
+                </div>
+              </div>
+            </div>
+            <div class="al-incl-item"><input class="al-incl-text" value="Certified instructor, 1 per 4 volunteers" /><label class="al-incl-show"><input type="checkbox" class="al-incl-cb" checked />Show</label><button class="al-incl-remove" onclick="this.closest('.al-incl-item').remove()">×</button></div>
+            <div class="al-incl-item"><input class="al-incl-text" value="Full scuba gear for all dives" /><label class="al-incl-show"><input type="checkbox" class="al-incl-cb" checked />Show</label><button class="al-incl-remove" onclick="this.closest('.al-incl-item').remove()">×</button></div>
+            <div class="al-incl-item"><input class="al-incl-text" value="Certification on passing" /><label class="al-incl-show"><input type="checkbox" class="al-incl-cb" checked />Show</label><button class="al-incl-remove" onclick="this.closest('.al-incl-item').remove()">×</button></div>
+          </div>
+          <div style="margin-bottom:12px">
+            <span style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--grey-muted);display:block;margin-bottom:8px">Quick add</span>
+            <div class="al-chips">
+              <button class="al-chip" onclick="quickAddIncl('Permits')">+ Permits</button>
+              <button class="al-chip" onclick="quickAddIncl('Insurance')">+ Insurance</button>
+              <button class="al-chip" onclick="quickAddIncl('Photos')">+ Photos</button>
+              <button class="al-chip" onclick="quickAddIncl('')">+ Custom</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="al-card">
+          <div class="al-card-title">Not included</div>
+          <div class="al-incl-list" id="notInclList">
+            <div class="al-incl-item"><input class="al-incl-text" value="Travel to and from the destination" /><button class="al-incl-remove" onclick="this.closest('.al-incl-item').remove()">×</button></div>
+            <div class="al-incl-item"><input class="al-incl-text" value="Medical fitness certificate, if needed" /><button class="al-incl-remove" onclick="this.closest('.al-incl-item').remove()">×</button></div>
+            <div class="al-incl-item"><input class="al-incl-text" value="Personal expenses" /><button class="al-incl-remove" onclick="this.closest('.al-incl-item').remove()">×</button></div>
+          </div>
+          <button class="al-add-btn" onclick="addNotIncl()">+ Add</button>
+        </div>
+      </div>
+
+      <!-- ══ STEP 7: WHO CAN JOIN ══ -->
+      <div class="step-panel" id="step-7">
+
+        <div class="al-card">
+          <div class="al-card-title">Age and fitness</div>
+          <div class="al-field-row">
+            <div class="al-field">
+              <label class="al-label">Minimum age</label>
+              <input type="number" class="al-input" value="10" min="0" />
+            </div>
+            <div class="al-field">
+              <label class="al-label">Maximum age</label>
+              <input type="text" class="al-input" value="" placeholder="No limit" />
+            </div>
+          </div>
+          <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:10px 14px;font-size:12px;color:#92400e;margin-bottom:16px;line-height:1.6">
+            Your age range unlocks <strong>Adult (12+)</strong> and <strong>Child (10–11)</strong> pricing in the next step. Infant pricing is off.
+          </div>
+          <div class="al-field">
+            <label class="al-label">Fitness needed</label>
+            <div class="al-toggle-pair" id="fitnessToggle">
+              <button class="al-toggle-opt" onclick="setToggle('fitnessToggle',this)">Basic</button>
+              <button class="al-toggle-opt al-toggle-opt--active" onclick="setToggle('fitnessToggle',this)">Good</button>
+              <button class="al-toggle-opt" onclick="setToggle('fitnessToggle',this)">Very good</button>
+            </div>
+          </div>
+          <div class="al-field">
+            <label class="al-label">Open to</label>
+            <div class="al-toggle-pair" id="nationalityToggle">
+              <button class="al-toggle-opt al-toggle-opt--active" onclick="setToggle('nationalityToggle',this)">Indian and foreign nationals</button>
+              <button class="al-toggle-opt" onclick="setToggle('nationalityToggle',this)">Indian nationals only</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="al-card">
+          <div class="al-card-title">Health heads-up</div>
+          <div class="al-chips">
+            <button class="al-chip" onclick="toggleChip(this)">No specific concerns</button>
+            <button class="al-chip al-chip--active" onclick="toggleChip(this)">Ear or sinus problems</button>
+            <button class="al-chip al-chip--active" onclick="toggleChip(this)">Heart or lung conditions</button>
+            <button class="al-chip al-chip--active" onclick="toggleChip(this)">Recent surgery</button>
+            <button class="al-chip" onclick="toggleChip(this)">+ Other</button>
+          </div>
+          <span class="al-hint" style="margin-top:8px;display:block">Shown on the listing. Guests confirm before paying.</span>
+        </div>
+
+        <div class="al-card">
+          <div class="al-card-title">Safety on site</div>
+          <div class="al-inline-row">
+            <div class="al-inline-label">24/7 emergency contact</div>
+            <div class="al-yn-pair">
+              <button class="al-yn-btn al-yn-btn--active" onclick="ynToggle(this)">Yes</button>
+              <button class="al-yn-btn" onclick="ynToggle(this)">No</button>
+            </div>
+          </div>
+          <div class="al-inline-row">
+            <div class="al-inline-label">First aid and oxygen kit</div>
+            <div class="al-yn-pair">
+              <button class="al-yn-btn al-yn-btn--active" onclick="ynToggle(this)">Yes</button>
+              <button class="al-yn-btn" onclick="ynToggle(this)">No</button>
+            </div>
+          </div>
+          <div class="al-inline-row">
+            <div class="al-inline-label">Insurance included</div>
+            <div class="al-yn-pair">
+              <button class="al-yn-btn" onclick="ynToggle(this)">Yes</button>
+              <button class="al-yn-btn al-yn-btn--active" onclick="ynToggle(this)">No</button>
+            </div>
+          </div>
+          <div class="al-field-row" style="margin-top:16px">
+            <div class="al-field" style="flex:1">
+              <label class="al-label">Nearest hospital</label>
+              <div class="al-dist-wrap">
+                <input type="text" class="al-input" id="t-hospital" value="Bhatkal Govt Hospital" oninput="calcDist(this,'d-hospital')" />
+                <span class="al-dist-badge" id="d-hospital">18 km</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="al-card">
+          <div class="al-card-title">House rules</div>
+          <div class="al-incl-list" id="rulesList">
+            <div class="al-incl-item"><input class="al-incl-text" value="No alcohol within 12 hours of a dive" /><button class="al-incl-remove" onclick="this.closest('.al-incl-item').remove()">×</button></div>
+            <div class="al-incl-item"><input class="al-incl-text" value="Respect local customs and dress codes" /><button class="al-incl-remove" onclick="this.closest('.al-incl-item').remove()">×</button></div>
+          </div>
+          <button class="al-add-btn" onclick="addRule()">+ Add rule</button>
+        </div>
+
+        <div class="al-card">
+          <div class="al-card-title">ID guests must carry</div>
+          <div class="al-chips">
+            <button class="al-chip al-chip--active" onclick="toggleChip(this)">Aadhaar</button>
+            <button class="al-chip" onclick="toggleChip(this)">PAN</button>
+            <button class="al-chip" onclick="toggleChip(this)">Driving licence</button>
+            <button class="al-chip al-chip--active" onclick="toggleChip(this)">Passport (foreign nationals)</button>
+            <button class="al-chip" onclick="toggleChip(this)">+ Other</button>
+          </div>
+        </div>
+
+        <div class="al-card">
+          <div class="al-card-title">Screen guests before accepting</div>
+          <div class="al-inline-row">
+            <div>
+              <div class="al-inline-label">Screen guests before accepting</div>
+              <div class="al-inline-hint">Bookings become requests you accept or decline. When on: questions open here, and step 8 is set to two-step booking.</div>
+            </div>
+            <label class="al-switch" style="opacity:0.6;cursor:not-allowed">
+              <input type="checkbox" checked disabled />
+              <span class="al-switch-track"></span>
+            </label>
+          </div>
+          <div style="margin-top:10px;font-size:12px;color:var(--grey-muted)">Screening is always on for volunteering programs.</div>
+        </div>
+      </div>
+
+      <!-- ══ STEP 8: SCREEN GUESTS ══ -->
+      <div class="step-panel" id="step-8">
+
+        <!-- How it works notice -->
+        <div class="al-sg-notice">
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none" style="flex-shrink:0;margin-top:1px"><circle cx="7.5" cy="7.5" r="6.5" stroke="#6b7280" stroke-width="1.4"/><path d="M7.5 7v4M7.5 4.5v.5" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span>Guests answer when they apply. A yes/no mismatch or unaccepted undertaking marks the application <strong>Not eligible</strong> — the guest never sees your expected answers.</span>
+        </div>
+
+        <!-- Section 1: GDT question library -->
+        <div class="al-card">
+          <div class="al-sg-section-head">
+            <div>
+              <div class="al-card-title" style="margin:0">Questions from GDT's library</div>
+              <div class="al-hint" style="margin-top:4px">Tick to add. Configure the passing answer and proof requirement.</div>
+            </div>
+          </div>
+
+          <!-- Tab bar -->
+          <div class="al-sg-tabs" id="sgTabs">
+            <button class="al-sg-tab al-sg-tab--active" onclick="setSgTab(this,'yn')">Yes / No</button>
+            <button class="al-sg-tab" onclick="setSgTab(this,'oe')">Open-ended</button>
+          </div>
+
+          <!-- YES/NO panel -->
+          <div class="al-sg-tab-panel al-sg-tab-panel--active" id="sgPanel-yn">
+            <div class="al-sg-group">
+              <button class="al-sg-group-head" onclick="toggleSgGroup(this)">
+                <span>Skills &amp; education</span>
+                <svg class="al-sg-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="al-sg-group-body">
+                <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgToggleConfig(this)" /></label><span class="al-sg-q-text">Do you have prior experience relevant to this program?</span></div>
+                <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgToggleConfig(this)" /></label><span class="al-sg-q-text">Have you completed any relevant training or certification?</span></div>
+              </div>
+            </div>
+
+            <div class="al-sg-group">
+              <button class="al-sg-group-head is-open" onclick="toggleSgGroup(this)">
+                <span>Practical</span>
+                <svg class="al-sg-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="al-sg-group-body is-open">
+                <div class="al-sg-q-row al-sg-q-row--checked">
+                  <label class="al-sg-q-check"><input type="checkbox" checked onchange="sgToggleConfig(this)" /></label>
+                  <div class="al-sg-q-main">
+                    <span class="al-sg-q-text">Can you work the stated hours and days each week?</span>
+                    <div class="al-sg-q-cfg">
+                      <div class="al-sg-cfg-item"><span class="al-sg-cfg-label">Passes if</span><select class="al-sg-select"><option>Yes</option><option>No</option><option>I'll decide</option></select></div>
+                      <div class="al-sg-cfg-item"><span class="al-sg-cfg-label">Proof</span><select class="al-sg-select"><option>None</option><option>Optional</option><option>Required</option></select></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgToggleConfig(this)" /></label><span class="al-sg-q-text">Are you comfortable with shared, basic accommodation?</span></div>
+                <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgToggleConfig(this)" /></label><span class="al-sg-q-text">Are you comfortable with limited phone signal and internet?</span></div>
+                <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgToggleConfig(this)" /></label><span class="al-sg-q-text">Will you carry valid ID (and a valid visa, if you are a foreign national)?</span></div>
+              </div>
+            </div>
+
+            <div class="al-sg-group">
+              <button class="al-sg-group-head" onclick="toggleSgGroup(this)">
+                <span>Cultural</span>
+                <svg class="al-sg-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="al-sg-group-body">
+                <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgToggleConfig(this)" /></label><span class="al-sg-q-text">Are you comfortable with local customs and modest dress codes?</span></div>
+                <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgToggleConfig(this)" /></label><span class="al-sg-q-text">Can you follow a vegetarian or vegan diet during the program?</span></div>
+              </div>
+            </div>
+
+            <div class="al-sg-group">
+              <button class="al-sg-group-head" onclick="toggleSgGroup(this)">
+                <span>Behavioural</span>
+                <svg class="al-sg-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="al-sg-group-body">
+                <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgToggleConfig(this)" /></label><span class="al-sg-q-text">Are you comfortable working independently without close supervision?</span></div>
+                <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgToggleConfig(this)" /></label><span class="al-sg-q-text">Can you work respectfully in a multicultural team?</span></div>
+              </div>
+            </div>
+
+            <div class="al-sg-group">
+              <button class="al-sg-group-head" onclick="toggleSgGroup(this)">
+                <span>Health &amp; safety</span>
+                <svg class="al-sg-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="al-sg-group-body">
+                <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgToggleConfig(this)" /></label><span class="al-sg-q-text">Do you have any medical conditions that may affect your participation?</span></div>
+                <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgToggleConfig(this)" /></label><span class="al-sg-q-text">Are you comfortable with outdoor physical activity in varying weather?</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- OPEN-ENDED panel -->
+          <div class="al-sg-tab-panel" id="sgPanel-oe">
+            <div class="al-sg-oe-hint">You read the answers and decide — these don't auto-filter.</div>
+            <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgUpdateSummary()" /></label><span class="al-sg-q-text">Tell us about experience or skills relevant to this program.</span></div>
+            <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgUpdateSummary()" /></label><span class="al-sg-q-text">What do you hope to learn or contribute?</span></div>
+            <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgUpdateSummary()" /></label><span class="al-sg-q-text">Any dietary needs or anything else the host should know?</span></div>
+            <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgUpdateSummary()" /></label><span class="al-sg-q-text">Share a link to your work, portfolio or social profile.</span></div>
+          </div>
+        </div>
+
+        <!-- Section 2: Your own questions -->
+        <div class="al-card">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:4px">
+            <div class="al-card-title" style="margin:0">Your own questions</div>
+            <span class="al-sg-review-badge">GDT REVIEWS</span>
+          </div>
+          <p class="al-hint" style="margin-bottom:16px">GDT checks these before your listing goes live. Questions about religion, caste, health conditions or personal matters aren't approved.</p>
+          <div class="al-sg-own-list" id="ownQList"></div>
+          <div class="al-sg-own-compose">
+            <div class="al-toggle-pair" id="ownQTypeToggle" style="width:fit-content;flex-shrink:0">
+              <button class="al-toggle-opt al-toggle-opt--active" onclick="setToggle('ownQTypeToggle',this)">Yes/no</button>
+              <button class="al-toggle-opt" onclick="setToggle('ownQTypeToggle',this)">Open-ended</button>
+            </div>
+            <input type="text" class="al-input" id="ownQInput" placeholder="e.g. Can you ride a geared motorcycle?" style="flex:1" onkeydown="if(event.key==='Enter')addOwnQuestion()" />
+            <button class="al-btn al-btn--orange" onclick="addOwnQuestion()" style="flex-shrink:0;white-space:nowrap">Add</button>
+          </div>
+        </div>
+
+        <!-- Section 3: Undertakings -->
+        <div class="al-card">
+          <div class="al-card-title">Undertakings</div>
+          <p class="al-hint" style="margin-bottom:16px">The guest ticks "I accept" before submitting. Declining one makes the application <strong>Not eligible</strong>.</p>
+          <div class="al-sg-undertaking-list">
+            <label class="al-sg-ut"><input type="checkbox" checked onchange="sgUpdateSummary()" /><span>I will follow the house rules and the host's instructions.</span></label>
+            <label class="al-sg-ut"><input type="checkbox" onchange="sgUpdateSummary()" /><span>I will not bring or use drugs on the premises.</span></label>
+            <label class="al-sg-ut"><input type="checkbox" onchange="sgUpdateSummary()" /><span>I will not engage in any romantic or sexual misconduct.</span></label>
+            <label class="al-sg-ut"><input type="checkbox" onchange="sgUpdateSummary()" /><span>I understand the host may end my stay for serious misconduct.</span></label>
+            <label class="al-sg-ut"><input type="checkbox" onchange="sgUpdateSummary()" /><span>I am responsible for my own belongings and documents.</span></label>
+          </div>
+        </div>
+
+        <!-- Dynamic insight summary -->
+        <div class="al-sg-summary" id="sgSummaryBar">
+          <div>
+            <div class="al-sg-summary-count" id="sgSummaryCount">1 question added · 1 undertaking</div>
+            <div class="al-sg-summary-sub" id="sgSummarySub">1 yes/no</div>
+          </div>
+          <div class="al-sg-summary-right" id="sgSummaryTime">About 1 min for guests</div>
+        </div>
+      </div>
+
+      <!-- ══ STEP 9: PACKAGE & PRICE ══ -->
+      <div class="step-panel" id="step-9">
+
+        <!-- 1. Base price -->
+        <div class="al-card">
+          <div class="al-pkg-section-num">1</div>
+          <div class="al-card-title" style="margin-bottom:4px">Base price</div>
+          <p class="al-hint" style="margin-bottom:12px">Participation fee per volunteer, whole program</p>
+          <div style="position:relative;max-width:200px;margin-bottom:8px">
+            <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--grey-muted)">₹</span>
+            <input type="number" class="al-input" id="basePrice" value="18000" style="padding-left:28px" oninput="updateTryIt()" />
+          </div>
+          <p class="al-hint" style="margin-bottom:16px">Everything below sits inside this price or adds to it.</p>
+          <div class="al-field-row" style="max-width:340px">
+            <div class="al-field">
+              <label class="al-label">Min guests per booking</label>
+              <div class="al-stepper">
+                <button class="al-stepper-btn" onclick="stepperChange('minBook',-1);updateTryIt()">−</button>
+                <span class="al-stepper-val" id="minBook">1</span>
+                <button class="al-stepper-btn" onclick="stepperChange('minBook',1);updateTryIt()">+</button>
+              </div>
+            </div>
+            <div class="al-field">
+              <label class="al-label">Max guests per booking</label>
+              <div class="al-stepper">
+                <button class="al-stepper-btn" onclick="stepperChange('maxBook',-1);updateTryIt()">−</button>
+                <span class="al-stepper-val" id="maxBook">6</span>
+                <button class="al-stepper-btn" onclick="stepperChange('maxBook',1);updateTryIt()">+</button>
+              </div>
+              <span class="al-hint">= total capacity</span>
+            </div>
+          </div>
+          <div class="al-pkg-fee-notice">
+            GDT fee: 5% + GST on a batch where all 6 seats are on GDT. 10% + GST where only some are. You set seats per batch in Dates.
+          </div>
+        </div>
+
+        <!-- 2. Package composition -->
+        <div class="al-card">
+          <div class="al-pkg-section-num">2</div>
+          <div class="al-card-title" style="margin-bottom:4px">Package composition</div>
+          <p class="al-hint" style="margin-bottom:12px">Every option has a "how many for this experience" count that runs down with each booking. Mark the basic option "Included". Better options can cost extra, never less than the included one. In Karnataka, stay, meals and transport can cost extra, with GST added for the guest.</p>
+          <div class="al-pkg-info-box">
+            Guests see "Included" or "+₹". On receipts, GDT shows included stay, meals and transport as complimentary: not on the receipt, named in the booking confirmation. Extra stay, meals and transport are billed by GDT with GST (Karnataka only).
+          </div>
+
+          <!-- Accommodation -->
+          <div class="al-pkg-comp-section" id="accomSection">
+            <div class="al-pkg-comp-head">
+              <span class="al-pkg-comp-title">Accommodation · Location 1</span>
+              <span class="al-pkg-comp-meta">Sleeps per room</span>
+            </div>
+
+            <div class="al-pkg-room-block" id="roomBlock1">
+              <div class="al-pkg-room-row">
+                <select class="al-pkg-room-select">
+                  <option>Dorm</option><option>Private room</option><option>Shared room</option><option>Tent</option>
+                </select>
+                <button class="al-pkg-row-remove" onclick="this.closest('.al-pkg-room-block').remove();updateRoomSleeps()">×</button>
+              </div>
+              <div class="al-pkg-room-detail">
+                <div class="al-pkg-room-detail-row">
+                  <span class="al-pkg-room-label">Sleeps <span style="font-weight:400;color:var(--grey-muted)">· sold by the bed</span></span>
+                  <div class="al-stepper al-stepper--sm">
+                    <button class="al-stepper-btn" onclick="stepperChange('roomSleeps1',-1);updateRoomSleeps()">−</button>
+                    <span class="al-stepper-val" id="roomSleeps1">6</span>
+                    <button class="al-stepper-btn" onclick="stepperChange('roomSleeps1',1);updateRoomSleeps()">+</button>
+                  </div>
+                </div>
+                <div class="al-pkg-room-detail-row">
+                  <span class="al-pkg-room-label">How many for this experience</span>
+                  <div class="al-stepper al-stepper--sm">
+                    <button class="al-stepper-btn" onclick="stepperChange('roomCount1',-1);updateRoomSleeps()">−</button>
+                    <span class="al-stepper-val" id="roomCount1">1</span>
+                    <button class="al-stepper-btn" onclick="stepperChange('roomCount1',1);updateRoomSleeps()">+</button>
+                  </div>
+                </div>
+                <div class="al-pkg-incl-row">
+                  <button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgInclSelect(this)">Included</button>
+                  <button class="al-pkg-incl-btn" onclick="pkgInclSelect(this)">Extra +₹</button>
+                </div>
+              </div>
+            </div>
+
+            <button class="al-add-btn" style="margin-top:8px" onclick="addRoomType()">+ Add room type</button>
+            <div class="al-pkg-sleep-status" id="roomSleepStatus">Rooms sleep 6 of 6 ✓</div>
+          </div>
+
+          <!-- Transport -->
+          <div class="al-pkg-comp-section">
+            <div class="al-pkg-comp-head">
+              <span class="al-pkg-comp-title">Transport · Location 1</span>
+              <span class="al-pkg-comp-meta">Seats per vehicle</span>
+            </div>
+            <div class="al-pkg-vehicle-chips" id="vehicleChips">
+              <button class="al-pkg-vehicle-chip" onclick="removeVehicle(this)">+ Shared jeep (6) ×</button>
+              <button class="al-pkg-vehicle-chip" onclick="removeVehicle(this)">+ Private SUV (6) ×</button>
+              <button class="al-pkg-vehicle-chip al-pkg-vehicle-chip--add" onclick="addVehicle()">+ Tempo traveller (12) ×</button>
+            </div>
+            <button class="al-add-btn" style="margin-top:8px" onclick="addVehicle()">+ Add vehicle</button>
+          </div>
+
+          <div class="al-pkg-location2-notice">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:#9ca3af;margin-bottom:4px">Location 2 rooms and vehicles · Coming soon</div>
+            <div style="font-size:12px;color:var(--grey-muted)">Rooms, vehicles and their counts will be set per location. Prices and options stay shared.</div>
+          </div>
+
+          <!-- Meals -->
+          <div class="al-pkg-comp-section">
+            <div class="al-pkg-comp-head">
+              <span class="al-pkg-comp-title">Meals</span>
+              <span class="al-pkg-comp-meta">Each guest picks one</span>
+            </div>
+            <div class="al-pkg-meal-row">
+              <span class="al-pkg-meal-label">Veg</span>
+              <div class="al-pkg-incl-row">
+                <button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgInclSelect(this)">Included</button>
+                <button class="al-pkg-incl-btn" onclick="pkgInclSelect(this)">Extra +₹</button>
+              </div>
+            </div>
+            <div class="al-pkg-meal-row">
+              <span class="al-pkg-meal-label">Non-veg</span>
+              <div class="al-pkg-incl-row">
+                <button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgInclSelect(this)">Included</button>
+                <button class="al-pkg-incl-btn" onclick="pkgInclSelect(this)">Extra +₹</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activities -->
+          <div class="al-pkg-comp-section">
+            <div class="al-pkg-comp-head">
+              <span class="al-pkg-comp-title">Activities</span>
+            </div>
+            <div class="al-pkg-activity-row" id="activityList">
+              <div class="al-pkg-activity-item">
+                <div class="al-pkg-activity-name">Weekend heritage walk</div>
+                <div class="al-pkg-room-detail-row" style="margin-top:6px">
+                  <span class="al-pkg-room-label">How many for this experience</span>
+                  <div class="al-stepper al-stepper--sm">
+                    <button class="al-stepper-btn" onclick="stepperChange('actCount1',-1)">−</button>
+                    <span class="al-stepper-val" id="actCount1">6</span>
+                    <button class="al-stepper-btn" onclick="stepperChange('actCount1',1)">+</button>
+                  </div>
+                </div>
+                <div class="al-pkg-incl-row" style="margin-top:6px">
+                  <button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgInclSelect(this)">Included</button>
+                  <button class="al-pkg-incl-btn" onclick="pkgInclSelect(this)">Extra +₹</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add-ons -->
+          <div class="al-pkg-comp-section" style="border-bottom:none">
+            <div class="al-pkg-comp-head">
+              <span class="al-pkg-comp-title">Add-ons</span>
+            </div>
+            <div class="al-pkg-addon-status" id="addonStatus">Base activities cover all 6 guests ✓</div>
+            <p class="al-hint" style="margin-top:4px">Services only, no goods.</p>
+          </div>
+        </div>
+
+        <!-- 3. Discounts -->
+        <div class="al-card">
+          <div class="al-pkg-section-num">3</div>
+          <div class="al-card-title" style="margin-bottom:4px">Discounts</div>
+          <p class="al-hint" style="margin-bottom:12px">You fund them. They don't stack: the guest gets the best one. GDT coupons can apply on top, paid by GDT.</p>
+          <div class="al-pkg-discount-row">
+            <div class="al-pkg-discount-info">
+              <div class="al-inline-label">Early bird · 10% if booked 30+ days ahead</div>
+            </div>
+            <label class="al-switch"><input type="checkbox" checked /><span class="al-switch-track"></span></label>
+          </div>
+          <div class="al-pkg-discount-row">
+            <div class="al-pkg-discount-info">
+              <div class="al-inline-label">Group · 5% for 4+ adults</div>
+            </div>
+            <label class="al-switch"><input type="checkbox" checked /><span class="al-switch-track"></span></label>
+          </div>
+          <div class="al-pkg-discount-row">
+            <div class="al-pkg-discount-info">
+              <div class="al-inline-label">Flash sale</div>
+            </div>
+            <button class="al-pkg-setup-btn">Set up</button>
+          </div>
+        </div>
+
+        <!-- 4. Try it simulator -->
+        <div class="al-pkg-tryit" id="tryItPanel">
+          <div class="al-pkg-tryit-eyebrow">TRY IT</div>
+          <div class="al-pkg-tryit-title">Test bookings on batch 1</div>
+          <p class="al-pkg-tryit-sub">See how rooms and seats count down. Nothing here is saved.</p>
+
+          <div class="al-pkg-tryit-row">
+            <span class="al-pkg-tryit-label">Party size</span>
+            <div class="al-stepper al-stepper--sm">
+              <button class="al-stepper-btn" onclick="stepperChange('tryParty',-1);updateTryIt()">−</button>
+              <span class="al-stepper-val" id="tryParty">2</span>
+              <button class="al-stepper-btn" onclick="stepperChange('tryParty',1);updateTryIt()">+</button>
+            </div>
+          </div>
+
+          <div class="al-pkg-room-chip-row" id="tryRoomChips">
+            <div class="al-pkg-tryit-room-chip al-pkg-tryit-room-chip--active">Dorm<br><span>6 beds left</span></div>
+          </div>
+
+          <div class="al-pkg-tryit-row" style="margin-top:8px">
+            <span class="al-pkg-tryit-label">Room to themselves</span>
+            <span class="al-pkg-tryit-val" id="tryRoomSelf">No</span>
+          </div>
+
+          <div class="al-pkg-tryit-calc" id="tryCalc">
+            <div class="al-pkg-tryit-calc-row"><span id="tryFeeLabel">Volunteer participation fee · 2 × ₹18,000</span><span id="tryFeeVal">₹36,000</span></div>
+            <div class="al-pkg-tryit-calc-row"><span>Guest pays</span><span id="tryGuestPays">₹36,000</span></div>
+            <div class="al-pkg-tryit-calc-row al-pkg-tryit-calc-row--you"><span>You receive at 5% + GST</span><span id="tryYouGet">₹33,878</span></div>
+          </div>
+
+          <div class="al-pkg-tryit-actions">
+            <button class="al-btn al-btn--orange" style="flex:1" onclick="tryItBook()">Book <span id="tryBookLabel">2 in Dorm</span></button>
+            <button class="al-pkg-tryit-reset" onclick="tryItReset()">Reset</button>
+          </div>
+
+          <div class="al-pkg-tryit-inventory" id="tryInventory">
+            <div class="al-pkg-tryit-inv-row"><span>Dorm (by bed)</span><span id="tryDormLeft">6 beds · 1 empty rooms</span></div>
+            <div class="al-pkg-tryit-inv-row"><span>Seats left on batch 1</span><span id="trySeatsLeft">6</span></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ══ STEP 10: BOOKING & CANCELLATION ══ -->
+      <div class="step-panel" id="step-10">
+
+        <div class="al-card">
+          <div class="al-card-title">How guests book</div>
+          <div class="al-toggle-pair" id="bookToggle" style="margin-bottom:12px">
+            <button class="al-toggle-opt al-toggle-opt--active" onclick="setToggle('bookToggle',this)">Instant booking</button>
+            <button class="al-toggle-opt" onclick="setToggle('bookToggle',this)">Through GDT Tour</button>
+          </div>
+          <span class="al-hint">Instant: guest pays and is auto-confirmed. You still get notified.</span>
+        </div>
+
+        <div class="al-card">
+          <div class="al-card-title">Going directly to you</div>
+          <div class="al-inline-row">
+            <div>
+              <div class="al-inline-label">Going directly to you</div>
+              <div class="al-inline-hint">GDT will share contact info to coordinate logistics.</div>
+            </div>
+            <label class="al-switch"><input type="checkbox" /><span class="al-switch-track"></span></label>
+          </div>
+        </div>
+
+        <div class="al-card">
+          <div class="al-card-title">Decide by — booking cut-off</div>
+          <p class="al-hint" style="margin-bottom:12px">For runs you haven't confirmed yet, guests wait for you to decide by this many days before the run starts.</p>
+          <div class="al-stepper">
+            <button class="al-stepper-btn" onclick="stepperChange('decideDays',-1)">−</button>
+            <span class="al-stepper-val" id="decideDays">7</span>
+            <button class="al-stepper-btn" onclick="stepperChange('decideDays',1)">+</button>
+          </div>
+          <span class="al-hint" style="margin-left:12px">days before</span>
+        </div>
+
+        <div class="al-card">
+          <div class="al-card-title">Free cancellation for guests</div>
+          <div class="al-toggle-pair" id="cancelToggle">
+            <button class="al-toggle-opt al-toggle-opt--active" onclick="setToggle('cancelToggle',this)">48 hours</button>
+            <button class="al-toggle-opt" onclick="setToggle('cancelToggle',this)">72 hours</button>
+            <button class="al-toggle-opt" onclick="setToggle('cancelToggle',this)">7 days</button>
+            <button class="al-toggle-opt" onclick="setToggle('cancelToggle',this)">No free cancel</button>
+          </div>
+          <span class="al-hint" style="margin-top:8px;display:block">After this, GDT's 5% commission is non-refundable. After it, 10%.</span>
+        </div>
+
+        <div class="al-card">
+          <div class="al-card-title">Booking amount</div>
+          <div class="al-toggle-pair" id="depositToggle">
+            <button class="al-toggle-opt al-toggle-opt--active" onclick="setToggle('depositToggle',this)">Guests booking earlier than the free-cancellation window pay in full</button>
+            <button class="al-toggle-opt" onclick="setToggle('depositToggle',this)">Set an amount</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ STEP 11: PROGRAM DATES ══ -->
+      <div class="step-panel" id="step-11">
+
+        <div class="al-card">
+          <div class="al-card-title">Add a course run</div>
+          <div class="al-toggle-pair" id="runTypeToggle" style="margin-bottom:20px">
+            <button class="al-toggle-opt al-toggle-opt--active" onclick="setToggle('runTypeToggle',this)">One run at a time</button>
+            <button class="al-toggle-opt" onclick="setToggle('runTypeToggle',this)">Repeat on a pattern</button>
+          </div>
+          <div class="al-field-row">
+            <div class="al-field"><label class="al-label">Starts</label><input type="date" class="al-input" value="2027-02-08" /></div>
+            <div class="al-field"><label class="al-label">Ends</label><input type="date" class="al-input" value="2027-02-11" /></div>
+          </div>
+          <div class="al-field-row">
+            <div class="al-field"><label class="al-label">Daily time</label><div style="display:flex;gap:8px;align-items:center"><input type="time" class="al-input" value="08:00" /><span style="font-size:12px;color:var(--grey-muted)">–</span><input type="time" class="al-input" value="15:00" /></div></div>
+            <div class="al-field">
+              <label class="al-label">Group capacity</label>
+              <input type="text" class="al-input" value="6" readonly style="background:#f9fafb;color:var(--grey-muted)" />
+              <span class="al-hint">From step 4</span>
+            </div>
+          </div>
+          <div class="al-field-row">
+            <div class="al-field">
+              <label class="al-label">Seats on GDT</label>
+              <div class="al-stepper">
+                <button class="al-stepper-btn" onclick="stepperChange('gdt_seats',-1)">−</button>
+                <span class="al-stepper-val" id="gdt_seats">6</span>
+                <button class="al-stepper-btn" onclick="stepperChange('gdt_seats',1)">+</button>
+              </div>
+              <span class="al-hint">Shown as seats left</span>
+            </div>
+            <div class="al-field">
+              <label class="al-label">Price this run <span class="al-label-hint">(optional)</span></label>
+              <div style="position:relative"><span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--grey-muted)">₹</span><input type="number" class="al-input" placeholder="28,000" style="padding-left:28px" /></div>
+            </div>
+          </div>
+          <div class="al-field">
+            <label class="al-label">Decide by</label>
+            <input type="date" class="al-input" value="2027-02-01" style="max-width:200px" />
+            <span class="al-hint">7 days before</span>
+          </div>
+          <div class="al-fee-notice">
+            All 6 seats on GDT · <strong>GDT fee 5% + GST</strong><br>
+            Fewer than 6 (you also sell through agents or others): fee is 10% + GST on this run. Put only the seats you intend to sell here.
+          </div>
+          <button class="al-add-btn" style="margin-top:16px;width:100%;justify-content:center;border-style:solid;border-color:var(--orange);color:var(--orange)">+ Add this run</button>
+        </div>
+
+        <div class="al-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <div class="al-card-title" style="margin:0">Your course runs</div>
+            <span style="font-size:12px;color:var(--grey-muted)">3 runs · 16 seats on GDT</span>
+          </div>
+          <div class="al-run-card">
+            <div class="al-run-head"><div><div class="al-run-dates">11–14 Jan 2027</div><div class="al-run-meta">4 of 6 seats on GDT · fee 5% + GST · free cancellation until 9 Jan<br><div class="al-run-sold">Sold out · 3 on waiting list</div><span class="al-run-waiting">Add seats to offer them to the waiting list in order.</span></div></div><button class="al-edit-btn">Edit</button></div>
+            <span style="font-size:11px;font-weight:600;color:#374151;margin-top:8px;display:block">Decide by 4 Jan</span>
+          </div>
+          <div class="al-run-card">
+            <div class="al-run-head"><div><div class="al-run-dates">25–28 Jan 2027</div><div class="al-run-meta">6 of 6 seats on GDT · fee 5% + GST · <strong>4 left</strong> · free cancellation until 6 Jan</div></div><button class="al-edit-btn">Edit</button></div>
+            <span style="font-size:11px;font-weight:600;color:#374151;margin-top:8px;display:block">Decide by 18 Jan</span>
+          </div>
+          <div class="al-run-card">
+            <div class="al-run-head"><div><div class="al-run-dates">8–11 Feb 2027</div><div class="al-run-meta">6 of 6 seats on GDT · fee 5% + GST · <strong>6 left</strong> · free cancellation until 6 Feb</div></div><button class="al-edit-btn">Edit</button></div>
+            <span style="font-size:11px;font-weight:600;color:#374151;margin-top:8px;display:block">Decide by 1 Feb</span>
+          </div>
+        </div>
+
+        <div class="al-card">
+          <div class="al-card-title">Stop bookings</div>
+          <div class="al-select-wrap">
+            <select class="al-select" style="max-width:280px">
+              <option>2 days before a run starts</option>
+              <option>1 day before</option>
+              <option>3 days before</option>
+              <option>1 week before</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ STEP 12: REVIEW & SUBMIT ══ -->
+      <div class="step-panel" id="step-12">
+
+        <div class="al-card">
+          <div class="al-card-title">Preview</div>
+          <div class="al-preview-card">
+            <div class="al-preview-img">Cover photo</div>
+            <div class="al-preview-body">
+              <div class="al-preview-title">Open Water scuba course at Netrani Island</div>
+              <div class="al-preview-meta">4 days · Beginner · Group size up to 6 · Murudeshwar, Karnataka</div>
+              <div style="margin-top:8px;font-size:16px;font-weight:700;color:var(--near-black)">₹26,000 <span style="font-size:12px;font-weight:400;color:var(--grey-muted)">per participant</span></div>
+              <div style="margin-top:4px;font-size:12px;color:var(--grey-muted)">Instant booking · Stay, meals and boat complimentary · Free cancellation up to 48 hrs</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="al-card">
+          <div class="al-card-title">Guest's receipt</div>
+          <span style="font-size:11px;color:var(--grey-muted);display:block;margin-bottom:12px">Names only what is paid for. No GDT lines.</span>
+          <div class="al-receipt-row"><span>Course fee: Open Water scuba</span><span>₹56,000</span></div>
+          <div class="al-receipt-row"><span>Early bird discount</span><span style="color:#16a34a">–₹5,600</span></div>
+          <div class="al-receipt-row"><span>Extra fun dive × 1</span><span>₹3,000</span></div>
+          <div class="al-receipt-row al-receipt-row--total"><span>Total paid</span><span>₹53,400</span></div>
+        </div>
+
+        <div class="al-card">
+          <div class="al-card-title">Your earnings</div>
+          <div class="al-receipt-row"><span>Per adult, run with all seats on GDT</span><span style="font-weight:700">₹26,348</span></div>
+          <div class="al-receipt-row"><span>Per adult, run with part seats on GDT (5%)</span><span style="font-weight:700">₹24,696</span></div>
+          <div class="al-receipt-row al-receipt-row--total"><span>All 16 GDT seats sell, no discounts</span><span>₹4,14,960</span></div>
+          <span class="al-hint" style="margin-top:8px;display:block">Paid in two parts: after free cancellation ends, and after attendance is marked.</span>
+        </div>
+
+        <div class="al-card">
+          <div class="al-card-title">Checklist</div>
+          <div class="al-checklist">
+            <div class="al-check-row"><div class="al-check-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="al-check-name">Set up</span><button class="al-check-edit" onclick="showStep(1)">Edit</button></div>
+            <div class="al-check-row"><div class="al-check-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="al-check-name">Basics</span><button class="al-check-edit" onclick="showStep(2)">Edit</button></div>
+            <div class="al-check-row"><div class="al-check-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="al-check-name">Photos &amp; video</span><button class="al-check-edit" onclick="showStep(3)">Edit</button></div>
+            <div class="al-check-row"><div class="al-check-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="al-check-name">Where</span><button class="al-check-edit" onclick="showStep(4)">Edit</button></div>
+            <div class="al-check-row"><div class="al-check-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="al-check-name">The program</span><button class="al-check-edit" onclick="showStep(5)">Edit</button></div>
+            <div class="al-check-row"><div class="al-check-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="al-check-name">Inclusions</span><button class="al-check-edit" onclick="showStep(6)">Edit</button></div>
+            <div class="al-check-row"><div class="al-check-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="al-check-name">Who can join</span><button class="al-check-edit" onclick="showStep(7)">Edit</button></div>
+            <div class="al-check-row"><div class="al-check-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="al-check-name">Screen guests</span><button class="al-check-edit" onclick="showStep(8)">Edit</button></div>
+            <div class="al-check-row"><div class="al-check-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="al-check-name">Package &amp; price</span><button class="al-check-edit" onclick="showStep(9)">Edit</button></div>
+            <div class="al-check-row"><div class="al-check-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="al-check-name">Booking &amp; cancellation</span><button class="al-check-edit" onclick="showStep(10)">Edit</button></div>
+            <div class="al-check-row"><div class="al-check-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="al-check-name">Program dates · 3 runs, 16 seats on GDT</span><button class="al-check-edit" onclick="showStep(11)">Edit</button></div>
+          </div>
+        </div>
+
+        <div class="al-card">
+          <div class="al-card-title">Go live</div>
+          <div class="al-toggle-pair" id="goLiveToggle">
+            <button class="al-toggle-opt al-toggle-opt--active" onclick="setToggle('goLiveToggle',this)">As soon as approved</button>
+            <button class="al-toggle-opt" onclick="setToggle('goLiveToggle',this)">From a date</button>
+          </div>
+          <span class="al-hint" style="margin-top:8px;display:block">GDT reviews every listing and sets the booking amount.</span>
+        </div>
+
+        <label style="display:flex;gap:12px;align-items:flex-start;padding:16px;background:#f9fafb;border-radius:10px;border:1px solid #e5e7eb;cursor:pointer;font-size:13px;color:var(--near-black);line-height:1.6">
+          <input type="checkbox" style="margin-top:2px;accent-color:var(--orange);flex-shrink:0" />
+          These details are accurate, and I accept the Host Agreement and the cancellation rules above.
+        </label>
+      </div>
+
+    </div><!-- /content-inner -->
+  </div><!-- /content -->
+
+  <!-- STICKY FOOTER -->
+  <div class="al-footer">
+    <div class="al-footer-inner">
+      <button class="al-btn-back" id="backBtn" onclick="goBack()">Back</button>
+      <button class="al-btn-continue" id="continueBtn" onclick="goNext()">
+        Continue
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+var TOTAL = 12;
+var currentStep = 1;
+
+var STEP_LABELS = ['Set up your listing','Basics','Photos & video','Where it happens','The program','Inclusions','Who can join','Screen guests','Package & price','Booking','Program dates','Review & submit'];
+var STEP_NEXT_LABELS = ['Basics','Photos & video','Where it happens','The program','Inclusions','Who can join','Screen guests','Package & price','Booking','Program dates','Review','Submit listing'];
+
+// ── PROGRESS BAR ──────────────────────────────────────────
+function buildProgress() {
+  document.getElementById('headerEyebrow').innerHTML = 'NEW LISTING &nbsp;&middot;&nbsp; STEP ' + currentStep + ' OF ' + TOTAL;
+  document.getElementById('headerTitle').textContent = STEP_LABELS[currentStep - 1];
+
+  // Segments
+  var track = document.getElementById('progressTrack');
+  var html = '';
+  for (var i = 1; i <= TOTAL; i++) {
+    var cls = i < currentStep ? 'al-seg al-seg--done' : (i === currentStep ? 'al-seg al-seg--active' : 'al-seg');
+    html += '<div class="' + cls + '"></div>';
+  }
+  track.innerHTML = html;
+}
+
+function updateFooter() {
+  var cont = document.getElementById('continueBtn');
+  var back = document.getElementById('backBtn');
+  if (currentStep === TOTAL) {
+    cont.innerHTML = 'Submit listing <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  } else {
+    cont.innerHTML = 'Next: ' + STEP_NEXT_LABELS[currentStep-1] + ' <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+  back.style.visibility = currentStep === 1 ? 'hidden' : 'visible';
+  document.getElementById('draftBadge').textContent = 'Draft';
+}
+
+function showStep(n) {
+  document.querySelectorAll('.step-panel').forEach(function(p){ p.classList.remove('step-panel--active'); });
+  document.getElementById('step-' + n).classList.add('step-panel--active');
+  currentStep = n;
+  buildProgress();
+  updateFooter();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function goNext() {
+  if (currentStep < TOTAL) {
+    showStep(currentStep + 1);
+  } else {
+    alert('Listing submitted! GDT will review it shortly.');
+  }
+}
+function goBack() {
+  if (currentStep > 1) showStep(currentStep - 1);
+}
+
+// ── FLOW TOGGLE (customers / volunteers) ──────────────────
+function setFlow(btn) {
+  document.querySelectorAll('.al-flow-opt').forEach(function(b){ b.classList.remove('al-flow-opt--active'); });
+  btn.classList.add('al-flow-opt--active');
+  var isVol = btn.dataset.flow === 'volunteers';
+  document.getElementById('customerCats').style.display = isVol ? 'none' : 'block';
+  document.getElementById('volunteerCats').style.display = isVol ? 'block' : 'none';
+}
+
+// ── TOGGLE PAIRS ───────────────────────────────────────────
+function setToggle(id, btn) {
+  var wrap = document.getElementById(id);
+  wrap.querySelectorAll('.al-toggle-opt').forEach(function(b){ b.classList.remove('al-toggle-opt--active','al-toggle-opt--active-orange'); });
+  btn.classList.add('al-toggle-opt--active');
+}
+
+// ── CHIPS ──────────────────────────────────────────────────
+function toggleChip(btn) {
+  btn.classList.toggle('al-chip--active');
+}
+
+// ── ACCORDION (categories — radio: one open at a time) ────
+function toggleAccordion(head) {
+  var container = head.closest('#customerCats, #volunteerCats');
+  var isOpen = head.classList.contains('is-open');
+
+  // Close + uncheck all in this container
+  container.querySelectorAll('.al-accordion-head').forEach(function(h) {
+    h.classList.remove('is-open');
+    h.nextElementSibling.classList.remove('is-open');
+    var cb = h.querySelector('.al-accordion-cb');
+    if (cb) cb.checked = false;
+  });
+
+  // Open the clicked one (unless it was already open — toggle off)
+  if (!isOpen) {
+    head.classList.add('is-open');
+    head.nextElementSibling.classList.add('is-open');
+    var cb = head.querySelector('.al-accordion-cb');
+    if (cb) cb.checked = true;
+  }
+}
+
+// ── STEPPERS ───────────────────────────────────────────────
+var stepperMins = {days:1, hours:1, nights:1, hoursDay:1, daysWeek:1, minStay:1, minRun:1, capacity:1, minBook:1, maxBook:1, gdt_seats:1, decideDays:1, tryParty:1, roomSleeps1:1, roomCount1:1, actCount1:1};
+function stepperChange(id, delta) {
+  var el = document.getElementById(id);
+  var val = parseInt(el.textContent, 10) + delta;
+  var min = stepperMins[id] || 0;
+  if (val < min) val = min;
+  el.textContent = val;
+  if (id === 'daysWeek') updateDaysOff();
+}
+
+// ── STEP 4 — PROGRAM LENGTH ────────────────────────────────
+function setDayType(btn, type) {
+  document.querySelectorAll('[data-daytype]').forEach(function(b) { b.classList.remove('al-flow-opt--active'); });
+  btn.classList.add('al-flow-opt--active');
+  document.getElementById('singleDayOpts').style.display = type === 'single' ? 'block' : 'none';
+  document.getElementById('multiDayOpts').style.display  = type === 'multi'  ? 'block' : 'none';
+}
+
+function setJoinType(btn, type) {
+  document.querySelectorAll('[data-jointype]').forEach(function(b) { b.classList.remove('al-flow-opt--active'); });
+  btn.classList.add('al-flow-opt--active');
+  document.getElementById('flexibleOpts').style.display = type === 'flexible' ? 'block' : 'none';
+  if (type === 'flexible') updateFlexNotice();
+}
+
+function updateFlexNotice() {
+  var nights = parseInt((document.getElementById('minStay') || {}).textContent, 10) || 2;
+  var startEl = document.querySelector('#startDateToggle .al-toggle-opt--active');
+  var startText = startEl ? startEl.textContent.trim() : 'Must start on day 1';
+  var el = document.getElementById('flexNotice');
+  if (!el) return;
+  el.textContent = 'Guests pick dates inside each period, at least ' + nights + ' night' + (nights !== 1 ? 's' : '') + '. No price (free).';
+}
+
+function setSkillsNeeded(show) {
+  var el = document.getElementById('skillsNeededOpts');
+  if (el) el.style.display = show ? 'block' : 'none';
+}
+
+function updateDaysOff() {
+  var dw = parseInt((document.getElementById('daysWeek') || {}).textContent, 10) || 5;
+  var off = 7 - dw;
+  var el = document.getElementById('daysOffCalc');
+  if (el) el.textContent = off + ' day' + (off !== 1 ? 's' : '') + ' off (7 − ' + dw + ')';
+}
+
+function addRespItem() {
+  var list = document.getElementById('respList');
+  var item = document.createElement('div');
+  item.className = 'al-resp-item';
+  item.innerHTML = '<input class="al-input" placeholder="Enter responsibility…" style="flex:1" /><button class="al-incl-remove" onclick="this.closest(\'.al-resp-item\').remove()">×</button>';
+  list.appendChild(item);
+  item.querySelector('input').focus();
+}
+
+function addTimelineItem() {
+  var list = document.getElementById('timelineList');
+  var item = document.createElement('div');
+  item.className = 'al-timeline-item';
+  item.innerHTML = '<input class="al-time-input" type="time" value="12:00" /><input class="al-input" placeholder="Activity…" style="flex:1" /><button class="al-incl-remove" onclick="this.closest(\'.al-timeline-item\').remove()">×</button>';
+  list.appendChild(item);
+  item.querySelector('.al-input').focus();
+}
+
+// ── CHAR COUNTERS ──────────────────────────────────────────
+
+// ── CHAR COUNTERS ──────────────────────────────────────────
+function updateCount(input, countId, max) {
+  document.getElementById(countId).textContent = input.value.length;
+}
+
+// ── YES/NO TOGGLES ─────────────────────────────────────────
+function ynToggle(btn) {
+  var pair = btn.closest('.al-yn-pair');
+  pair.querySelectorAll('.al-yn-btn').forEach(function(b){ b.classList.remove('al-yn-btn--active'); });
+  btn.classList.add('al-yn-btn--active');
+}
+
+// ── FORMAT SELECTOR ────────────────────────────────────────
+function selectFormat(btn) {
+  if (btn.classList.contains('al-format-opt--dim')) return;
+  btn.closest('.al-format-grid').querySelectorAll('.al-format-opt:not(.al-format-opt--dim)').forEach(function(b){
+    b.classList.remove('al-format-opt--active');
+  });
+  btn.classList.add('al-format-opt--active');
+}
+
+// ── PACKAGE OPTS ───────────────────────────────────────────
+function pkgSelect(btn) {
+  btn.closest('.al-pkg-opts').querySelectorAll('.al-pkg-opt').forEach(function(b){ b.classList.remove('al-pkg-opt--active'); });
+  btn.classList.add('al-pkg-opt--active');
+}
+
+// ── INCLUSIONS ─────────────────────────────────────────────
+function toggleMealChip(btn, meal) {
+  btn.classList.toggle('al-meal-chip--active');
+  updateMealsLabel();
+}
+function updateMealsLabel() {
+  var active = Array.from(document.querySelectorAll('.al-meal-chip--active')).map(function(b){ return b.textContent; });
+  var input = document.getElementById('mealsLabel');
+  if (!input) return;
+  input.value = active.length ? 'Meals: ' + active.join(', ') : 'Meals (none selected)';
+}
+function quickAddIncl(val) {
+  var list = document.getElementById('inclList');
+  var item = document.createElement('div');
+  item.className = 'al-incl-item';
+  item.innerHTML = '<input class="al-incl-text" value="' + val + '" placeholder="Enter inclusion…" /><label class="al-incl-show"><input type="checkbox" class="al-incl-cb" checked />Show</label><button class="al-incl-remove" onclick="this.closest(\'.al-incl-item\').remove()">×</button>';
+  list.appendChild(item);
+  item.querySelector('input.al-incl-text').focus();
+}
+function addNotIncl() {
+  var list = document.getElementById('notInclList');
+  var item = document.createElement('div');
+  item.className = 'al-incl-item';
+  item.innerHTML = '<input class="al-incl-text" placeholder="Enter item…" /><button class="al-incl-remove" onclick="this.closest(\'.al-incl-item\').remove()">×</button>';
+  list.appendChild(item);
+  item.querySelector('input').focus();
+}
+
+// ── STEP 7 — SCREEN GUESTS ─────────────────────────────────
+function toggleSgGroup(head) {
+  var body = head.nextElementSibling;
+  var open = head.classList.toggle('is-open');
+  body.classList.toggle('is-open', open);
+}
+
+function sgUpdateSummary() {
+  var yesno = document.querySelectorAll('#sgPanel-yn .al-sg-q-row input[type="checkbox"]:checked').length;
+  var oe    = document.querySelectorAll('#sgPanel-oe .al-sg-q-row input[type="checkbox"]:checked').length;
+  var ut    = document.querySelectorAll('#step-7 .al-sg-ut input[type="checkbox"]:checked').length;
+  var own   = document.querySelectorAll('#ownQList .al-sg-own-item').length;
+  var total = yesno + oe + own;
+  var mins  = Math.max(1, Math.round((total * 0.5) + (ut * 0.3)));
+
+  var countEl = document.getElementById('sgSummaryCount');
+  var subEl   = document.getElementById('sgSummarySub');
+  var timeEl  = document.getElementById('sgSummaryTime');
+
+  if (countEl) countEl.textContent = total + ' question' + (total !== 1 ? 's' : '') + ' · ' + ut + ' undertaking' + (ut !== 1 ? 's' : '');
+  if (subEl) {
+    var parts = [];
+    if (yesno) parts.push(yesno + ' yes/no');
+    if (oe)    parts.push(oe + ' open-ended');
+    if (own)   parts.push(own + ' your own');
+    subEl.textContent = parts.length ? parts.join(' · ') : '';
+  }
+  if (timeEl) timeEl.textContent = 'About ' + mins + ' min for guests';
+}
+
+function addOwnQuestion() {
+  var input = document.getElementById('ownQInput');
+  var text = (input.value || '').trim();
+  if (!text) return;
+  var typeBtn = document.querySelector('#ownQTypeToggle .al-toggle-opt--active');
+  var type = typeBtn ? typeBtn.textContent.trim() : 'Yes/no';
+  var isYesNo = type === 'Yes/no';
+  var list = document.getElementById('ownQList');
+  var item = document.createElement('div');
+  item.className = 'al-sg-own-item';
+  var cfgHtml = isYesNo
+    ? '<div class="al-sg-q-cfg" style="margin-top:6px"><div class="al-sg-cfg-item"><span class="al-sg-cfg-label">Passes if</span><select class="al-sg-select"><option>Yes</option><option>No</option><option>I\'ll decide</option></select></div><div class="al-sg-cfg-item"><span class="al-sg-cfg-label">Proof</span><select class="al-sg-select"><option>None</option><option>Optional</option><option>Required</option></select></div></div>'
+    : '';
+  item.innerHTML = '<div class="al-sg-own-item-body"><div class="al-sg-own-item-top"><span class="al-sg-own-item-text">' + text + '</span><small class="al-sg-own-item-type">' + type + '</small><button class="al-incl-remove" onclick="this.closest(\'.al-sg-own-item\').remove();sgUpdateSummary()">×</button></div>' + cfgHtml + '</div>';
+  list.appendChild(item);
+  input.value = '';
+  input.focus();
+  sgUpdateSummary();
+}
+
+function setSgTab(btn, panelId) {
+  var container = btn.closest('.al-sg-tabs').parentElement;
+  container.querySelectorAll('.al-sg-tab').forEach(function(t){ t.classList.remove('al-sg-tab--active'); });
+  btn.classList.add('al-sg-tab--active');
+  container.querySelectorAll('.al-sg-tab-panel').forEach(function(p){ p.classList.remove('al-sg-tab-panel--active'); });
+  var panel = document.getElementById('sgPanel-' + panelId);
+  if (panel) panel.classList.add('al-sg-tab-panel--active');
+}
+
+function sgToggleConfig(checkbox) {
+  var row = checkbox.closest('.al-sg-q-row');
+  var textSpan = row.querySelector('.al-sg-q-text');
+  if (checkbox.checked) {
+    row.classList.add('al-sg-q-row--checked');
+    if (!row.querySelector('.al-sg-q-main')) {
+      // Wrap text span in .al-sg-q-main and append config strip
+      var main = document.createElement('div');
+      main.className = 'al-sg-q-main';
+      row.insertBefore(main, textSpan);
+      main.appendChild(textSpan);
+      var cfg = document.createElement('div');
+      cfg.className = 'al-sg-q-cfg';
+      cfg.innerHTML = '<div class="al-sg-cfg-item"><span class="al-sg-cfg-label">Passes if</span><select class="al-sg-select"><option>Yes</option><option>No</option><option>I\'ll decide</option></select></div><div class="al-sg-cfg-item"><span class="al-sg-cfg-label">Proof</span><select class="al-sg-select"><option>None</option><option>Optional</option><option>Required</option></select></div>';
+      main.appendChild(cfg);
+    }
+  } else {
+    row.classList.remove('al-sg-q-row--checked');
+    var main = row.querySelector('.al-sg-q-main');
+    if (main) {
+      // Unwrap: move text span back directly into row, remove main
+      row.insertBefore(textSpan, main);
+      main.remove();
+    }
+  }
+  sgUpdateSummary();
+}
+
+// ── STEP 3 — PHOTOS ────────────────────────────────────────
+function setCoverPhoto(input) {
+  if (!input.files || !input.files[0]) return;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    document.getElementById('coverPhotoEmpty').style.display = 'none';
+    var preview = document.getElementById('coverPhotoPreview');
+    preview.src = e.target.result;
+    preview.style.display = 'block';
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+var photoCount = 0;
+function addPhotos(input) {
+  if (!input.files) return;
+  var grid = document.getElementById('photoGrid');
+  Array.from(input.files).forEach(function(file) {
+    if (photoCount >= 20) return;
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      photoCount++;
+      var thumb = document.createElement('div');
+      thumb.className = 'al-photo-thumb';
+      thumb.style.position = 'relative';
+      thumb.innerHTML = '<img src="' + e.target.result + '" alt="" /><button class="al-photo-thumb-remove" onclick="this.closest(\'.al-photo-thumb\').remove();photoCount--;updatePhotoCount()">×</button>';
+      // Insert before the first + Add slot
+      var addSlot = grid.querySelector('.al-photo-thumb--add');
+      grid.insertBefore(thumb, addSlot || null);
+      updatePhotoCount();
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function updatePhotoCount() {
+  var el = document.getElementById('photoCountLabel');
+  if (el) el.textContent = photoCount + ' of 5 minimum';
+}
+
+function addRule() {
+  var list = document.getElementById('rulesList');
+  var item = document.createElement('div');
+  item.className = 'al-incl-item';
+  item.innerHTML = '<input class="al-incl-text" placeholder="Enter rule…" /><button class="al-incl-remove" onclick="this.closest(\'.al-incl-item\').remove()">×</button>';
+  list.appendChild(item);
+  item.querySelector('input').focus();
+}
+function addLanguage() {
+  var lang = prompt('Add language:');
+  if (!lang) return;
+  var chips = document.querySelector('#step-2 .al-chips:last-of-type');
+  var addBtn = chips.querySelector('.al-chip-add');
+  var chip = document.createElement('span');
+  chip.className = 'al-chip al-chip--active al-chip--remove';
+  chip.innerHTML = lang + ' <button class="al-chip-x" onclick="this.closest(\'.al-chip\').remove()">×</button>';
+  chips.insertBefore(chip, addBtn);
+}
+
+// ── STEP 9 — PACKAGE & PRICE ───────────────────────────────
+var tryItBooked = 0;
+var tryItDormLeft = 6;
+var tryItSeatsLeft = 6;
+
+function pkgInclSelect(btn) {
+  btn.closest('.al-pkg-incl-row').querySelectorAll('.al-pkg-incl-btn').forEach(function(b){
+    b.classList.remove('al-pkg-incl-btn--active');
+  });
+  btn.classList.add('al-pkg-incl-btn--active');
+}
+
+function updateRoomSleeps() {
+  var sleeps = parseInt((document.getElementById('roomSleeps1') || {}).textContent, 10) || 0;
+  var count  = parseInt((document.getElementById('roomCount1')  || {}).textContent, 10) || 0;
+  var cap    = parseInt((document.getElementById('maxBook')      || {}).textContent, 10) || 6;
+  var total  = sleeps * count;
+  var status = document.getElementById('roomSleepStatus');
+  if (status) {
+    if (total >= cap) {
+      status.textContent = 'Rooms sleep ' + total + ' of ' + cap + ' ✓';
+      status.style.color = '#059669';
+    } else {
+      status.textContent = 'Rooms sleep ' + total + ' of ' + cap + ' — add more rooms or increase sleeps';
+      status.style.color = '#dc2626';
+    }
+  }
+  // Update try-it room chip
+  var chip = document.querySelector('.al-pkg-tryit-room-chip');
+  if (chip) chip.querySelector('span').textContent = total + ' beds left';
+  updateTryIt();
+}
+
+function addRoomType() {
+  var block = document.getElementById('accomSection');
+  var addBtn = block.querySelector('.al-add-btn');
+  var id = 'rt' + Date.now();
+  var sleepId = 'rs' + id;
+  var countId = 'rc' + id;
+  var div = document.createElement('div');
+  div.className = 'al-pkg-room-block';
+  div.id = id;
+  div.innerHTML = '<div class="al-pkg-room-row"><select class="al-pkg-room-select"><option>Dorm</option><option selected>Private room</option><option>Shared room</option><option>Tent</option></select><button class="al-pkg-row-remove" onclick="this.closest(\'.al-pkg-room-block\').remove();updateRoomSleeps()">×</button></div><div class="al-pkg-room-detail"><div class="al-pkg-room-detail-row"><span class="al-pkg-room-label">Sleeps</span><div class="al-stepper al-stepper--sm"><button class="al-stepper-btn" onclick="stepperChange(\'' + sleepId + '\',-1);updateRoomSleeps()">−</button><span class="al-stepper-val" id="' + sleepId + '">2</span><button class="al-stepper-btn" onclick="stepperChange(\'' + sleepId + '\',1);updateRoomSleeps()">+</button></div></div><div class="al-pkg-room-detail-row"><span class="al-pkg-room-label">How many for this experience</span><div class="al-stepper al-stepper--sm"><button class="al-stepper-btn" onclick="stepperChange(\'' + countId + '\',-1);updateRoomSleeps()">−</button><span class="al-stepper-val" id="' + countId + '">1</span><button class="al-stepper-btn" onclick="stepperChange(\'' + countId + '\',1);updateRoomSleeps()">+</button></div></div><div class="al-pkg-incl-row"><button class="al-pkg-incl-btn" onclick="pkgInclSelect(this)">Included</button><button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgInclSelect(this)">Extra +₹</button></div></div>';
+  stepperMins[sleepId] = 1;
+  stepperMins[countId] = 1;
+  block.insertBefore(div, addBtn);
+  updateRoomSleeps();
+}
+
+function removeVehicle(btn) {
+  btn.closest('.al-pkg-vehicle-chip').remove();
+}
+
+function addVehicle() {
+  var name = prompt('Vehicle name and seats (e.g. "Tempo traveller (12)"):');
+  if (!name || !name.trim()) return;
+  var chips = document.getElementById('vehicleChips');
+  var btn = document.createElement('button');
+  btn.className = 'al-pkg-vehicle-chip';
+  btn.textContent = '+ ' + name.trim() + ' ×';
+  btn.onclick = function(){ removeVehicle(btn); };
+  chips.appendChild(btn);
+}
+
+function updateTryIt() {
+  var base = parseInt((document.getElementById('basePrice') || {}).value, 10) || 18000;
+  var party = parseInt((document.getElementById('tryParty') || {}).textContent, 10) || 1;
+  var fee = base * party;
+  var gst = 0.05; // 5% rate
+  var gdt = Math.round(fee * (gst + 0.05 * gst)); // 5% + 18% GST on 5% = ~5.9%
+  var net = fee - Math.round(fee * 0.059);
+
+  var feeLabel = document.getElementById('tryFeeLabel');
+  var feeVal   = document.getElementById('tryFeeVal');
+  var guestPays = document.getElementById('tryGuestPays');
+  var youGet   = document.getElementById('tryYouGet');
+
+  if (feeLabel) feeLabel.textContent = 'Volunteer participation fee · ' + party + ' × ₹' + base.toLocaleString('en-IN');
+  if (feeVal)   feeVal.textContent   = '₹' + fee.toLocaleString('en-IN');
+  if (guestPays) guestPays.textContent = '₹' + fee.toLocaleString('en-IN');
+  if (youGet)   youGet.textContent   = '₹' + net.toLocaleString('en-IN');
+}
+
+function tryItBook() {
+  var party  = parseInt((document.getElementById('tryParty') || {}).textContent, 10) || 1;
+  var maxB   = parseInt((document.getElementById('maxBook')  || {}).textContent, 10) || 6;
+  var sleeps = parseInt((document.getElementById('roomSleeps1') || {}).textContent, 10) || 6;
+  var count  = parseInt((document.getElementById('roomCount1')  || {}).textContent, 10) || 1;
+
+  if (party > tryItSeatsLeft) {
+    alert('Not enough seats left on this batch (' + tryItSeatsLeft + ' remaining).');
+    return;
+  }
+
+  tryItBooked  += party;
+  tryItSeatsLeft = Math.max(0, tryItSeatsLeft - party);
+  tryItDormLeft  = Math.max(0, tryItDormLeft - party);
+
+  var dormEl  = document.getElementById('tryDormLeft');
+  var seatsEl = document.getElementById('trySeatsLeft');
+  var chip    = document.querySelector('.al-pkg-tryit-room-chip');
+
+  if (dormEl)  dormEl.textContent  = tryItDormLeft + ' beds · ' + Math.ceil(tryItDormLeft / (sleeps || 1)) + ' empty rooms';
+  if (seatsEl) seatsEl.textContent = tryItSeatsLeft;
+  if (chip)    chip.querySelector('span').textContent = tryItDormLeft + ' beds left';
+
+  var label = document.getElementById('tryBookLabel');
+  if (label) label.textContent = party + ' in Dorm';
+}
+
+function tryItReset() {
+  var cap    = parseInt((document.getElementById('maxBook') || {}).textContent, 10) || 6;
+  var sleeps = parseInt((document.getElementById('roomSleeps1') || {}).textContent, 10) || 6;
+  var count  = parseInt((document.getElementById('roomCount1')  || {}).textContent, 10) || 1;
+
+  tryItBooked = 0;
+  tryItSeatsLeft = cap;
+  tryItDormLeft  = sleeps * count;
+
+  var dormEl  = document.getElementById('tryDormLeft');
+  var seatsEl = document.getElementById('trySeatsLeft');
+  var chip    = document.querySelector('.al-pkg-tryit-room-chip');
+
+  if (dormEl)  dormEl.textContent  = tryItDormLeft + ' beds · ' + count + ' empty rooms';
+  if (seatsEl) seatsEl.textContent = tryItSeatsLeft;
+  if (chip)    chip.querySelector('span').textContent = tryItDormLeft + ' beds left';
+  updateTryIt();
+}
+
+// ── MOBILE SIDEBAR ─────────────────────────────────────────
+document.getElementById('hamburger').addEventListener('click', function(){
+  document.getElementById('sidebar').classList.toggle('is-open');
+  document.getElementById('sidebarOverlay').classList.toggle('is-open');
+});
+document.getElementById('sidebarOverlay').addEventListener('click', function(){
+  document.getElementById('sidebar').classList.remove('is-open');
+  document.getElementById('sidebarOverlay').classList.remove('is-open');
+});
+
+// ── DISTANCE AUTO-CALC (Nominatim geocoding) ───────────────
+var _distTimers = {};
+var _baseCoords = null; // set from "Search a place" field (step 3)
+
+// Haversine distance in km
+function haversine(lat1, lon1, lat2, lon2) {
+  var R = 6371;
+  var dLat = (lat2 - lat1) * Math.PI / 180;
+  var dLon = (lon2 - lon1) * Math.PI / 180;
+  var a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+          Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+          Math.sin(dLon/2) * Math.sin(dLon/2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function fmtDist(km) {
+  if (km < 1) return Math.round(km * 1000) + ' m';
+  if (km < 10) return km.toFixed(1) + ' km';
+  return Math.round(km) + ' km';
+}
+
+function geocode(query, cb) {
+  var url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(query);
+  fetch(url, { headers: { 'Accept-Language': 'en' } })
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if (data && data[0]) cb(parseFloat(data[0].lat), parseFloat(data[0].lon));
+      else cb(null, null);
+    })
+    .catch(function(){ cb(null, null); });
+}
+
+// Get base coords once from the base location field
+function ensureBaseCoords(cb) {
+  if (_baseCoords) { cb(_baseCoords); return; }
+  var baseInput = document.querySelector('#step-3 .al-input');
+  var baseVal = baseInput ? baseInput.value.trim() : 'Murudeshwar, Karnataka';
+  if (!baseVal) { cb(null); return; }
+  geocode(baseVal + ', India', function(lat, lon) {
+    if (lat) _baseCoords = { lat: lat, lon: lon };
+    cb(_baseCoords);
+  });
+}
+
+function calcDist(input, distId) {
+  var distEl = document.getElementById(distId);
+  var query = input.value.trim();
+  clearTimeout(_distTimers[distId]);
+  if (!query) { distEl.textContent = '—'; distEl.classList.remove('is-loading'); return; }
+  distEl.classList.add('is-loading');
+  distEl.textContent = '…';
+  _distTimers[distId] = setTimeout(function() {
+    ensureBaseCoords(function(base) {
+      geocode(query + ', India', function(lat, lon) {
+        distEl.classList.remove('is-loading');
+        if (!lat || !base) { distEl.textContent = '—'; return; }
+        distEl.textContent = fmtDist(haversine(base.lat, base.lon, lat, lon));
+      });
+    });
+  }, 700);
+}
+
+// ── INIT ───────────────────────────────────────────────────
+buildProgress();
+updateFooter();
+</script>
+</body>
+</html>
