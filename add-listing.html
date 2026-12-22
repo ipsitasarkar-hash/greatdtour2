@@ -1304,387 +1304,231 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
 .al-sg-select:focus { border-color: var(--near-black); }
 
 /* ── STEP 9 — PACKAGE & PRICE ────────────────────────────── */
-.al-pkg-section-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--near-black);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  flex-shrink: 0;
-  margin-bottom: 8px;
-}
-.al-pkg-fee-notice {
-  margin-top: 12px;
-  background: #f9fafb;
+/* Tax / location banner */
+.al-pkg-tax-banner {
+  background: #fff;
   border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  padding: 10px 14px;
-  font-size: 12px;
-  color: #6b7280;
-  line-height: 1.6;
-}
-.al-pkg-info-box {
-  background: #fffbea;
-  border: 1px solid #fde68a;
-  border-radius: 8px;
-  padding: 12px 14px;
-  font-size: 12px;
-  color: #92400e;
-  line-height: 1.65;
+  border-left: 3px solid var(--orange);
+  border-radius: 10px;
+  padding: 14px 16px;
   margin-bottom: 16px;
 }
-.al-pkg-comp-section {
-  padding: 14px 0;
-  border-bottom: 1px solid #f3f4f6;
-}
-.al-pkg-comp-section:last-child { border-bottom: none; }
-.al-pkg-comp-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 10px;
-}
-.al-pkg-comp-title {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--near-black);
-}
-.al-pkg-comp-meta {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--grey-muted);
-  letter-spacing: 0.04em;
-}
-/* Room block */
-.al-pkg-room-block {
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  padding: 12px 14px;
-  margin-bottom: 8px;
-}
-.al-pkg-room-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-.al-pkg-room-select {
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--near-black);
-  background: #fff;
-  border: 1.5px solid #d1d5db;
-  border-radius: 8px;
-  padding: 6px 28px 6px 10px;
-  appearance: none;
-  -webkit-appearance: none;
-  outline: none;
-  flex: 1;
-  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236b7280' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 10px center;
-  transition: border-color 0.15s;
-  cursor: pointer;
-}
-.al-pkg-room-select:focus { border-color: var(--orange); }
-.al-pkg-row-remove {
-  background: none;
-  border: none;
-  color: #9ca3af;
-  font-size: 16px;
-  cursor: pointer;
-  padding: 0 4px;
-  line-height: 1;
-  flex-shrink: 0;
-  transition: color 0.15s;
-}
-.al-pkg-row-remove:hover { color: #ef4444; }
-.al-pkg-room-detail {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.al-pkg-room-detail-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.al-pkg-room-label {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--near-black);
-}
-/* Included / Extra +₹ buttons */
-.al-pkg-incl-row {
-  display: flex;
-  gap: 6px;
-  margin-top: 4px;
-}
-.al-pkg-incl-btn {
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--grey-muted);
-  background: #fff;
-  border: 1.5px solid #e5e7eb;
-  border-radius: 100px;
-  padding: 4px 12px;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-.al-pkg-incl-btn:hover { border-color: var(--near-black); color: var(--near-black); }
-.al-pkg-incl-btn--active {
-  background: #101828;
-  color: #fff;
-  border-color: #101828;
-}
-/* Room sleep status */
-.al-pkg-sleep-status {
-  font-size: 12px;
-  font-weight: 600;
-  color: #059669;
-  margin-top: 8px;
-}
-/* Vehicle chips */
-.al-pkg-vehicle-chips {
+.al-pkg-tax-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 4px;
+  gap: 16px 32px;
+  margin-bottom: 10px;
 }
-.al-pkg-vehicle-chip {
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--near-black);
-  background: #f3f4f6;
-  border: 1.5px solid #e5e7eb;
-  border-radius: 100px;
-  padding: 5px 12px;
-  cursor: pointer;
-  transition: all 0.15s;
+.al-pkg-tax-item { display: flex; flex-direction: column; gap: 2px; }
+.al-pkg-tax-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: #9ca3af;
 }
-.al-pkg-vehicle-chip:hover { border-color: #ef4444; color: #ef4444; background: #fef2f2; }
-.al-pkg-vehicle-chip--add {
-  color: var(--orange);
-  border-color: var(--orange);
-  background: #fff7f4;
+.al-pkg-tax-val { font-size: 13px; font-weight: 600; color: var(--near-black); }
+.al-pkg-tax-val--yes { color: #059669; }
+.al-pkg-tax-link {
+  font-size: 12px; font-weight: 600; color: var(--orange);
+  text-decoration: none; transition: opacity 0.15s;
 }
-/* Location 2 notice */
-.al-pkg-location2-notice {
-  background: #f9fafb;
-  border: 1px dashed #d1d5db;
-  border-radius: 8px;
-  padding: 12px 14px;
-  margin: 14px 0;
+.al-pkg-tax-link:hover { opacity: 0.75; }
+/* Section number badge */
+.al-pkg-section-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--near-black); color: #fff;
+  font-size: 11px; font-weight: 700; flex-shrink: 0; margin-bottom: 8px;
 }
-/* Meals row */
+/* Fee notice */
+.al-pkg-fee-notice {
+  margin-top: 10px; background: #f9fafb;
+  border: 1px solid #e5e7eb; border-radius: 8px;
+  padding: 10px 14px; font-size: 12px; color: #6b7280; line-height: 1.6;
+}
+/* Section dividers inside a card */
+.al-pkg-section { padding: 14px 0; border-bottom: 1px solid #f3f4f6; }
+.al-pkg-section:first-child { padding-top: 0; }
+.al-pkg-section:last-child { border-bottom: none; padding-bottom: 0; }
+.al-pkg-section-title {
+  font-size: 13px; font-weight: 700; color: var(--near-black); margin-bottom: 10px;
+}
+.al-pkg-section-sub {
+  font-size: 11px; font-weight: 600; color: var(--grey-muted);
+  letter-spacing: 0.04em; float: right;
+}
+/* Room type block */
+.al-pkg-room-block {
+  background: #f9fafb; border: 1px solid #e5e7eb;
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 8px;
+}
+.al-pkg-room-block:last-of-type { margin-bottom: 0; }
+.al-pkg-room-top {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+}
+.al-pkg-room-name-input {
+  font-family: var(--font-sans); font-size: 13px; font-weight: 600;
+  color: var(--near-black); background: #fff;
+  border: 1.5px solid #d1d5db; border-radius: 8px;
+  padding: 6px 10px; flex: 1; outline: none; transition: border-color 0.15s;
+}
+.al-pkg-room-name-input:focus { border-color: var(--orange); }
+.al-pkg-room-kind {
+  font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+  color: var(--near-black); background: #fff;
+  border: 1.5px solid #d1d5db; border-radius: 8px;
+  padding: 6px 24px 6px 8px; outline: none; cursor: pointer;
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236b7280' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 7px center;
+  flex-shrink: 0; transition: border-color 0.15s;
+}
+.al-pkg-room-kind:focus { border-color: var(--orange); }
+.al-pkg-row-remove {
+  background: none; border: none; color: #9ca3af;
+  font-size: 16px; cursor: pointer; padding: 0 4px; line-height: 1;
+  flex-shrink: 0; transition: color 0.15s;
+}
+.al-pkg-row-remove:hover { color: #ef4444; }
+/* Detail rows within a room block */
+.al-pkg-room-detail { display: flex; flex-direction: column; gap: 8px; }
+.al-pkg-room-detail-row {
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 12px;
+}
+.al-pkg-room-label { font-size: 13px; font-weight: 500; color: var(--near-black); }
+.al-pkg-room-hint { font-size: 11px; color: var(--grey-muted); font-weight: 400; }
+/* Included / Extra price row */
+.al-pkg-pricing-row {
+  display: flex; align-items: center; gap: 8px; margin-top: 8px;
+  padding-top: 8px; border-top: 1px solid #f0f0f0; flex-wrap: wrap;
+}
+.al-pkg-incl-btn {
+  font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+  color: var(--grey-muted); background: #fff;
+  border: 1.5px solid #e5e7eb; border-radius: 100px;
+  padding: 4px 14px; cursor: pointer; transition: all 0.15s;
+}
+.al-pkg-incl-btn:hover { border-color: var(--near-black); color: var(--near-black); }
+.al-pkg-incl-btn--active { background: #101828; color: #fff; border-color: #101828; }
+.al-pkg-extra-input {
+  font-family: var(--font-sans); font-size: 13px; font-weight: 600;
+  color: var(--near-black); border: 1.5px solid #d1d5db;
+  border-radius: 8px; padding: 4px 8px 4px 22px;
+  width: 100px; outline: none; display: none;
+  transition: border-color 0.15s;
+  background: #fff;
+}
+.al-pkg-extra-input:focus { border-color: var(--orange); }
+.al-pkg-extra-wrap {
+  position: relative; display: none; align-items: center;
+}
+.al-pkg-extra-wrap::before {
+  content: '₹'; position: absolute; left: 8px;
+  font-size: 12px; color: var(--grey-muted); pointer-events: none;
+}
+.al-pkg-extra-wrap.is-visible { display: flex; }
+.al-pkg-extra-input { display: block; }
+/* Sleep capacity status */
+.al-pkg-sleep-status {
+  font-size: 12px; font-weight: 600; color: #059669; margin-top: 10px;
+}
+.al-pkg-sleep-status--warn { color: #dc2626; }
+/* Meal rows */
 .al-pkg-meal-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 6px 0;
-  border-bottom: 1px solid #f3f4f6;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 8px 0; border-bottom: 1px solid #f3f4f6;
 }
 .al-pkg-meal-row:last-child { border-bottom: none; }
-.al-pkg-meal-label {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--near-black);
+.al-pkg-meal-label { font-size: 13px; font-weight: 500; color: var(--near-black); }
+/* Transport row */
+.al-pkg-transport-row {
+  display: flex; align-items: center; gap: 8px; padding: 8px 0;
+  border-bottom: 1px solid #f3f4f6; flex-wrap: wrap;
 }
-/* Activity item */
-.al-pkg-activity-row { display: flex; flex-direction: column; gap: 8px; }
-.al-pkg-activity-item {
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  padding: 10px 12px;
-}
-.al-pkg-activity-name {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--near-black);
-  margin-bottom: 4px;
-}
-/* Add-on status */
-.al-pkg-addon-status {
-  font-size: 12px;
-  font-weight: 600;
-  color: #059669;
-  margin-bottom: 4px;
-}
+.al-pkg-transport-row:last-child { border-bottom: none; }
 /* Discount row */
 .al-pkg-discount-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid #f3f4f6;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 10px 0; border-bottom: 1px solid #f3f4f6;
 }
 .al-pkg-discount-row:last-child { border-bottom: none; }
 .al-pkg-discount-info { flex: 1; }
-.al-pkg-setup-btn {
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--orange);
-  background: #fff7f4;
-  border: 1.5px solid var(--orange);
-  border-radius: 100px;
-  padding: 5px 14px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background 0.15s;
-}
-.al-pkg-setup-btn:hover { background: #feece6; }
-/* Try it panel */
+/* Try it panel (dark) */
 .al-pkg-tryit {
-  background: var(--near-black);
-  border-radius: 12px;
-  padding: 20px 20px 16px;
-  color: #fff;
-  margin-top: 4px;
+  background: var(--near-black); border-radius: 12px;
+  padding: 20px 20px 16px; color: #fff; margin-top: 4px;
 }
 .al-pkg-tryit-eyebrow {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--orange);
-  margin-bottom: 4px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+  color: var(--orange); margin-bottom: 4px;
 }
-.al-pkg-tryit-title {
-  font-size: 15px;
-  font-weight: 700;
-  margin-bottom: 2px;
-}
+.al-pkg-tryit-title { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
 .al-pkg-tryit-sub {
-  font-size: 12px;
-  color: rgba(255,255,255,0.55);
-  margin-bottom: 14px;
-  line-height: 1.5;
+  font-size: 12px; color: rgba(255,255,255,0.55);
+  margin-bottom: 14px; line-height: 1.5;
 }
 .al-pkg-tryit-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 10px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; margin-bottom: 10px;
 }
-.al-pkg-tryit-label {
-  font-size: 13px;
-  color: rgba(255,255,255,0.7);
-}
-.al-pkg-tryit-val {
-  font-size: 13px;
-  font-weight: 600;
-  color: #fff;
-}
-/* Room chips row inside try-it */
-.al-pkg-room-chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
-}
+.al-pkg-tryit-label { font-size: 13px; color: rgba(255,255,255,0.7); }
+.al-pkg-tryit-val { font-size: 13px; font-weight: 600; color: #fff; }
+.al-pkg-room-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .al-pkg-tryit-room-chip {
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.3;
-  text-align: center;
-  background: rgba(255,255,255,0.1);
-  border: 1.5px solid rgba(255,255,255,0.2);
-  border-radius: 8px;
-  padding: 6px 12px;
-  cursor: pointer;
-  color: rgba(255,255,255,0.7);
-  transition: all 0.15s;
+  font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+  line-height: 1.3; text-align: center;
+  background: rgba(255,255,255,0.1); border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 8px; padding: 6px 12px; cursor: pointer;
+  color: rgba(255,255,255,0.7); transition: all 0.15s;
 }
-.al-pkg-tryit-room-chip span {
-  display: block;
-  font-size: 10px;
-  font-weight: 400;
-  color: rgba(255,255,255,0.45);
-  margin-top: 2px;
+.al-pkg-tryit-chip-name {
+  display: block; font-size: 12px; font-weight: 600;
+  color: rgba(255,255,255,0.85);
+}
+.al-pkg-tryit-chip-avail {
+  display: block; font-size: 10px; font-weight: 400;
+  color: rgba(255,255,255,0.45); margin-top: 2px;
 }
 .al-pkg-tryit-room-chip--active {
-  background: rgba(245,73,0,0.25);
-  border-color: var(--orange);
-  color: #fff;
+  background: rgba(245,73,0,0.25); border-color: var(--orange); color: #fff;
 }
-/* Price calc block */
+.al-pkg-tryit-room-chip--soldout {
+  opacity: 0.4; cursor: not-allowed;
+}
 .al-pkg-tryit-calc {
-  background: rgba(255,255,255,0.07);
-  border-radius: 8px;
-  padding: 10px 12px;
-  margin: 10px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  background: rgba(255,255,255,0.07); border-radius: 8px;
+  padding: 10px 12px; margin: 10px 0;
+  display: flex; flex-direction: column; gap: 4px;
 }
 .al-pkg-tryit-calc-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  color: rgba(255,255,255,0.65);
-  padding: 3px 0;
+  display: flex; justify-content: space-between;
+  font-size: 12px; color: rgba(255,255,255,0.65); padding: 3px 0;
 }
-.al-pkg-tryit-calc-row:last-child { color: #fff; font-weight: 700; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 7px; margin-top: 2px; }
+.al-pkg-tryit-calc-row--total {
+  color: #fff !important; font-weight: 700;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding-top: 7px; margin-top: 2px;
+}
 .al-pkg-tryit-calc-row--you { color: #4ade80 !important; font-weight: 600 !important; }
-/* Actions */
-.al-pkg-tryit-actions {
-  display: flex;
-  gap: 8px;
-  margin-top: 10px;
-}
+.al-pkg-tryit-actions { display: flex; gap: 8px; margin-top: 10px; }
 .al-pkg-tryit-reset {
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 600;
-  color: rgba(255,255,255,0.65);
-  background: none;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 600;
+  color: rgba(255,255,255,0.65); background: none;
   border: 1.5px solid rgba(255,255,255,0.2);
-  border-radius: 100px;
-  padding: 8px 16px;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: border-color 0.15s, color 0.15s;
+  border-radius: 100px; padding: 8px 16px; cursor: pointer;
+  flex-shrink: 0; transition: border-color 0.15s, color 0.15s;
 }
 .al-pkg-tryit-reset:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
-/* Inventory */
 .al-pkg-tryit-inventory {
-  margin-top: 10px;
-  padding-top: 10px;
+  margin-top: 10px; padding-top: 10px;
   border-top: 1px solid rgba(255,255,255,0.1);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display: flex; flex-direction: column; gap: 4px;
 }
 .al-pkg-tryit-inv-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  color: rgba(255,255,255,0.45);
+  display: flex; justify-content: space-between;
+  font-size: 11px; color: rgba(255,255,255,0.45);
 }
-/* Stepper inside try-it panel */
-.al-pkg-tryit .al-stepper-btn {
-  color: rgba(255,255,255,0.7);
-  border-color: rgba(255,255,255,0.2);
-}
-.al-pkg-tryit .al-stepper-val {
-  color: #fff;
-  min-width: 28px;
-}
+.al-pkg-tryit .al-stepper-btn { color: rgba(255,255,255,0.7); border-color: rgba(255,255,255,0.2); }
+.al-pkg-tryit .al-stepper-val { color: #fff; min-width: 28px; }
 </style>
 </head>
 <body>
@@ -2680,229 +2524,223 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
       <!-- ══ STEP 9: PACKAGE & PRICE ══ -->
       <div class="step-panel" id="step-9">
 
+        <!-- Tax / location context -->
+        <div class="al-pkg-tax-banner">
+          <div class="al-pkg-tax-row">
+            <div class="al-pkg-tax-item">
+              <span class="al-pkg-tax-label">GST registration</span>
+              <span class="al-pkg-tax-val al-pkg-tax-val--yes">Registered · 29ABCDE1234F1Z5</span>
+            </div>
+            <div class="al-pkg-tax-item">
+              <span class="al-pkg-tax-label">Experience location</span>
+              <span class="al-pkg-tax-val">Karnataka</span>
+            </div>
+            <div class="al-pkg-tax-item">
+              <span class="al-pkg-tax-label">Tax rule</span>
+              <span class="al-pkg-tax-val">18% GST on extras billed by GDT</span>
+            </div>
+          </div>
+          <a href="#" class="al-pkg-tax-link" onclick="return false">View or update business &amp; tax details →</a>
+        </div>
+
         <!-- 1. Base price -->
         <div class="al-card">
           <div class="al-pkg-section-num">1</div>
           <div class="al-card-title" style="margin-bottom:4px">Base price</div>
-          <p class="al-hint" style="margin-bottom:12px">Participation fee per volunteer, whole program</p>
-          <div style="position:relative;max-width:200px;margin-bottom:8px">
+          <p class="al-hint" style="margin-bottom:12px">Participation fee per volunteer · covers the whole program. Everything else is included in this or added on top.</p>
+          <div style="position:relative;max-width:200px">
             <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--grey-muted)">₹</span>
-            <input type="number" class="al-input" id="basePrice" value="18000" style="padding-left:28px" oninput="updateTryIt()" />
-          </div>
-          <p class="al-hint" style="margin-bottom:16px">Everything below sits inside this price or adds to it.</p>
-          <div class="al-field-row" style="max-width:340px">
-            <div class="al-field">
-              <label class="al-label">Min guests per booking</label>
-              <div class="al-stepper">
-                <button class="al-stepper-btn" onclick="stepperChange('minBook',-1);updateTryIt()">−</button>
-                <span class="al-stepper-val" id="minBook">1</span>
-                <button class="al-stepper-btn" onclick="stepperChange('minBook',1);updateTryIt()">+</button>
-              </div>
-            </div>
-            <div class="al-field">
-              <label class="al-label">Max guests per booking</label>
-              <div class="al-stepper">
-                <button class="al-stepper-btn" onclick="stepperChange('maxBook',-1);updateTryIt()">−</button>
-                <span class="al-stepper-val" id="maxBook">6</span>
-                <button class="al-stepper-btn" onclick="stepperChange('maxBook',1);updateTryIt()">+</button>
-              </div>
-              <span class="al-hint">= total capacity</span>
-            </div>
+            <input type="number" class="al-input" id="basePrice" value="18000" style="padding-left:28px" oninput="tryItRefresh()" />
           </div>
           <div class="al-pkg-fee-notice">
-            GDT fee: 5% + GST on a batch where all 6 seats are on GDT. 10% + GST where only some are. You set seats per batch in Dates.
+            GDT fee: 5% + GST when all seats are on GDT · 10% + GST when only some are. You set seats per batch in Step 11 (Dates).
           </div>
         </div>
 
-        <!-- 2. Package composition -->
+        <!-- 2. Accommodation -->
         <div class="al-card">
           <div class="al-pkg-section-num">2</div>
-          <div class="al-card-title" style="margin-bottom:4px">Package composition</div>
-          <p class="al-hint" style="margin-bottom:12px">Every option has a "how many for this experience" count that runs down with each booking. Mark the basic option "Included". Better options can cost extra, never less than the included one. In Karnataka, stay, meals and transport can cost extra, with GST added for the guest.</p>
-          <div class="al-pkg-info-box">
-            Guests see "Included" or "+₹". On receipts, GDT shows included stay, meals and transport as complimentary: not on the receipt, named in the booking confirmation. Extra stay, meals and transport are billed by GDT with GST (Karnataka only).
+          <div class="al-card-title" style="margin-bottom:4px">Accommodation
+            <span class="al-pkg-section-sub">Total capacity from Step 5: <strong id="pkgCapDisplay">6</strong></span>
           </div>
+          <p class="al-hint" style="margin-bottom:12px">List every room type. Shared rooms sell by the bed; private rooms sell whole. All rooms together must sleep exactly <strong id="pkgCapDisplay2">6</strong> guests.</p>
 
-          <!-- Accommodation -->
-          <div class="al-pkg-comp-section" id="accomSection">
-            <div class="al-pkg-comp-head">
-              <span class="al-pkg-comp-title">Accommodation · Location 1</span>
-              <span class="al-pkg-comp-meta">Sleeps per room</span>
-            </div>
-
-            <div class="al-pkg-room-block" id="roomBlock1">
-              <div class="al-pkg-room-row">
-                <select class="al-pkg-room-select">
-                  <option>Dorm</option><option>Private room</option><option>Shared room</option><option>Tent</option>
+          <div id="roomTypeList">
+            <!-- Room type 1 — Dorm (shared) -->
+            <div class="al-pkg-room-block" data-kind="shared" data-id="r1">
+              <div class="al-pkg-room-top">
+                <input class="al-pkg-room-name-input" value="Dorm" placeholder="Room name" oninput="tryItRebuildChips()" />
+                <select class="al-pkg-room-kind" onchange="pkgRoomKindChange(this)" title="Room kind">
+                  <option value="shared" selected>Shared · by bed</option>
+                  <option value="private">Private · whole room</option>
                 </select>
-                <button class="al-pkg-row-remove" onclick="this.closest('.al-pkg-room-block').remove();updateRoomSleeps()">×</button>
+                <button class="al-pkg-row-remove" onclick="pkgRemoveRoom(this)">×</button>
               </div>
               <div class="al-pkg-room-detail">
                 <div class="al-pkg-room-detail-row">
-                  <span class="al-pkg-room-label">Sleeps <span style="font-weight:400;color:var(--grey-muted)">· sold by the bed</span></span>
+                  <span class="al-pkg-room-label">Sleeps <span class="al-pkg-room-hint">(beds in one room)</span></span>
                   <div class="al-stepper al-stepper--sm">
-                    <button class="al-stepper-btn" onclick="stepperChange('roomSleeps1',-1);updateRoomSleeps()">−</button>
-                    <span class="al-stepper-val" id="roomSleeps1">6</span>
-                    <button class="al-stepper-btn" onclick="stepperChange('roomSleeps1',1);updateRoomSleeps()">+</button>
+                    <button class="al-stepper-btn" onclick="stepperChange('rSleeps_r1',-1);pkgRoomSleepsChange()">−</button>
+                    <span class="al-stepper-val" id="rSleeps_r1">6</span>
+                    <button class="al-stepper-btn" onclick="stepperChange('rSleeps_r1',1);pkgRoomSleepsChange()">+</button>
                   </div>
                 </div>
                 <div class="al-pkg-room-detail-row">
-                  <span class="al-pkg-room-label">How many for this experience</span>
+                  <span class="al-pkg-room-label">Number of rooms</span>
                   <div class="al-stepper al-stepper--sm">
-                    <button class="al-stepper-btn" onclick="stepperChange('roomCount1',-1);updateRoomSleeps()">−</button>
-                    <span class="al-stepper-val" id="roomCount1">1</span>
-                    <button class="al-stepper-btn" onclick="stepperChange('roomCount1',1);updateRoomSleeps()">+</button>
+                    <button class="al-stepper-btn" onclick="stepperChange('rCount_r1',-1);pkgRoomSleepsChange()">−</button>
+                    <span class="al-stepper-val" id="rCount_r1">1</span>
+                    <button class="al-stepper-btn" onclick="stepperChange('rCount_r1',1);pkgRoomSleepsChange()">+</button>
                   </div>
                 </div>
-                <div class="al-pkg-incl-row">
-                  <button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgInclSelect(this)">Included</button>
-                  <button class="al-pkg-incl-btn" onclick="pkgInclSelect(this)">Extra +₹</button>
-                </div>
-              </div>
-            </div>
-
-            <button class="al-add-btn" style="margin-top:8px" onclick="addRoomType()">+ Add room type</button>
-            <div class="al-pkg-sleep-status" id="roomSleepStatus">Rooms sleep 6 of 6 ✓</div>
-          </div>
-
-          <!-- Transport -->
-          <div class="al-pkg-comp-section">
-            <div class="al-pkg-comp-head">
-              <span class="al-pkg-comp-title">Transport · Location 1</span>
-              <span class="al-pkg-comp-meta">Seats per vehicle</span>
-            </div>
-            <div class="al-pkg-vehicle-chips" id="vehicleChips">
-              <button class="al-pkg-vehicle-chip" onclick="removeVehicle(this)">+ Shared jeep (6) ×</button>
-              <button class="al-pkg-vehicle-chip" onclick="removeVehicle(this)">+ Private SUV (6) ×</button>
-              <button class="al-pkg-vehicle-chip al-pkg-vehicle-chip--add" onclick="addVehicle()">+ Tempo traveller (12) ×</button>
-            </div>
-            <button class="al-add-btn" style="margin-top:8px" onclick="addVehicle()">+ Add vehicle</button>
-          </div>
-
-          <div class="al-pkg-location2-notice">
-            <div style="font-size:11px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:#9ca3af;margin-bottom:4px">Location 2 rooms and vehicles · Coming soon</div>
-            <div style="font-size:12px;color:var(--grey-muted)">Rooms, vehicles and their counts will be set per location. Prices and options stay shared.</div>
-          </div>
-
-          <!-- Meals -->
-          <div class="al-pkg-comp-section">
-            <div class="al-pkg-comp-head">
-              <span class="al-pkg-comp-title">Meals</span>
-              <span class="al-pkg-comp-meta">Each guest picks one</span>
-            </div>
-            <div class="al-pkg-meal-row">
-              <span class="al-pkg-meal-label">Veg</span>
-              <div class="al-pkg-incl-row">
-                <button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgInclSelect(this)">Included</button>
-                <button class="al-pkg-incl-btn" onclick="pkgInclSelect(this)">Extra +₹</button>
-              </div>
-            </div>
-            <div class="al-pkg-meal-row">
-              <span class="al-pkg-meal-label">Non-veg</span>
-              <div class="al-pkg-incl-row">
-                <button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgInclSelect(this)">Included</button>
-                <button class="al-pkg-incl-btn" onclick="pkgInclSelect(this)">Extra +₹</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Activities -->
-          <div class="al-pkg-comp-section">
-            <div class="al-pkg-comp-head">
-              <span class="al-pkg-comp-title">Activities</span>
-            </div>
-            <div class="al-pkg-activity-row" id="activityList">
-              <div class="al-pkg-activity-item">
-                <div class="al-pkg-activity-name">Weekend heritage walk</div>
-                <div class="al-pkg-room-detail-row" style="margin-top:6px">
-                  <span class="al-pkg-room-label">How many for this experience</span>
-                  <div class="al-stepper al-stepper--sm">
-                    <button class="al-stepper-btn" onclick="stepperChange('actCount1',-1)">−</button>
-                    <span class="al-stepper-val" id="actCount1">6</span>
-                    <button class="al-stepper-btn" onclick="stepperChange('actCount1',1)">+</button>
+                <div class="al-pkg-pricing-row">
+                  <button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgPricingSelect(this,'r1-accom')">Included in base price</button>
+                  <button class="al-pkg-incl-btn" onclick="pkgPricingSelect(this,'r1-accom')">Extra cost</button>
+                  <div class="al-pkg-extra-wrap" id="extraWrap_r1-accom">
+                    <input type="number" class="al-pkg-extra-input" id="extraAmt_r1-accom" placeholder="0" oninput="tryItRefresh()" />
+                    <span style="font-size:11px;color:rgba(255,255,255,0.5);margin-left:4px">per person + 18% GST</span>
                   </div>
                 </div>
-                <div class="al-pkg-incl-row" style="margin-top:6px">
-                  <button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgInclSelect(this)">Included</button>
-                  <button class="al-pkg-incl-btn" onclick="pkgInclSelect(this)">Extra +₹</button>
-                </div>
               </div>
             </div>
           </div>
 
-          <!-- Add-ons -->
-          <div class="al-pkg-comp-section" style="border-bottom:none">
-            <div class="al-pkg-comp-head">
-              <span class="al-pkg-comp-title">Add-ons</span>
-            </div>
-            <div class="al-pkg-addon-status" id="addonStatus">Base activities cover all 6 guests ✓</div>
-            <p class="al-hint" style="margin-top:4px">Services only, no goods.</p>
-          </div>
+          <button class="al-add-btn" style="margin-top:8px" onclick="pkgAddRoom()">+ Add room type</button>
+          <div class="al-pkg-sleep-status" id="roomSleepStatus">Rooms sleep 6 of 6 ✓</div>
         </div>
 
-        <!-- 3. Discounts -->
+        <!-- 3. Meals -->
         <div class="al-card">
           <div class="al-pkg-section-num">3</div>
-          <div class="al-card-title" style="margin-bottom:4px">Discounts</div>
-          <p class="al-hint" style="margin-bottom:12px">You fund them. They don't stack: the guest gets the best one. GDT coupons can apply on top, paid by GDT.</p>
-          <div class="al-pkg-discount-row">
-            <div class="al-pkg-discount-info">
-              <div class="al-inline-label">Early bird · 10% if booked 30+ days ahead</div>
+          <div class="al-card-title" style="margin-bottom:12px">Meals</div>
+          <div class="al-pkg-meal-row">
+            <span class="al-pkg-meal-label">Veg</span>
+            <div class="al-pkg-pricing-row" style="margin:0;padding:0;border:none">
+              <button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgPricingSelect(this,'meal-veg')">Included</button>
+              <button class="al-pkg-incl-btn" onclick="pkgPricingSelect(this,'meal-veg')">Extra cost</button>
+              <div class="al-pkg-extra-wrap" id="extraWrap_meal-veg">
+                <input type="number" class="al-pkg-extra-input" id="extraAmt_meal-veg" placeholder="0" oninput="tryItRefresh()" />
+                <span style="font-size:11px;color:var(--grey-muted);margin-left:4px">per person + 18% GST</span>
+              </div>
             </div>
-            <label class="al-switch"><input type="checkbox" checked /><span class="al-switch-track"></span></label>
           </div>
-          <div class="al-pkg-discount-row">
-            <div class="al-pkg-discount-info">
-              <div class="al-inline-label">Group · 5% for 4+ adults</div>
+          <div class="al-pkg-meal-row">
+            <span class="al-pkg-meal-label">Non-veg</span>
+            <div class="al-pkg-pricing-row" style="margin:0;padding:0;border:none">
+              <button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgPricingSelect(this,'meal-nonveg')">Included</button>
+              <button class="al-pkg-incl-btn" onclick="pkgPricingSelect(this,'meal-nonveg')">Extra cost</button>
+              <div class="al-pkg-extra-wrap" id="extraWrap_meal-nonveg">
+                <input type="number" class="al-pkg-extra-input" id="extraAmt_meal-nonveg" placeholder="0" oninput="tryItRefresh()" />
+                <span style="font-size:11px;color:var(--grey-muted);margin-left:4px">per person + 18% GST</span>
+              </div>
             </div>
-            <label class="al-switch"><input type="checkbox" checked /><span class="al-switch-track"></span></label>
-          </div>
-          <div class="al-pkg-discount-row">
-            <div class="al-pkg-discount-info">
-              <div class="al-inline-label">Flash sale</div>
-            </div>
-            <button class="al-pkg-setup-btn">Set up</button>
           </div>
         </div>
 
-        <!-- 4. Try it simulator -->
+        <!-- 4. Transport -->
+        <div class="al-card">
+          <div class="al-pkg-section-num">4</div>
+          <div class="al-card-title" style="margin-bottom:4px">Transport <span class="al-pkg-section-sub">optional</span></div>
+          <p class="al-hint" style="margin-bottom:12px">Shared vehicles sell by the seat; private vehicles sell whole. Leave empty if transport is not part of this experience.</p>
+          <div id="transportList">
+            <div class="al-pkg-room-block" data-kind="shared" data-id="t1">
+              <div class="al-pkg-room-top">
+                <input class="al-pkg-room-name-input" value="Shared jeep" placeholder="Vehicle name" />
+                <select class="al-pkg-room-kind" onchange="pkgRoomKindChange(this)" title="Vehicle kind">
+                  <option value="shared" selected>Shared · by seat</option>
+                  <option value="private">Private · whole vehicle</option>
+                </select>
+                <button class="al-pkg-row-remove" onclick="this.closest('.al-pkg-room-block').remove()">×</button>
+              </div>
+              <div class="al-pkg-room-detail">
+                <div class="al-pkg-room-detail-row">
+                  <span class="al-pkg-room-label">Seats per vehicle</span>
+                  <div class="al-stepper al-stepper--sm">
+                    <button class="al-stepper-btn" onclick="stepperChange('tSeats_t1',-1)">−</button>
+                    <span class="al-stepper-val" id="tSeats_t1">6</span>
+                    <button class="al-stepper-btn" onclick="stepperChange('tSeats_t1',1)">+</button>
+                  </div>
+                </div>
+                <div class="al-pkg-room-detail-row">
+                  <span class="al-pkg-room-label">Number of vehicles</span>
+                  <div class="al-stepper al-stepper--sm">
+                    <button class="al-stepper-btn" onclick="stepperChange('tCount_t1',-1)">−</button>
+                    <span class="al-stepper-val" id="tCount_t1">1</span>
+                    <button class="al-stepper-btn" onclick="stepperChange('tCount_t1',1)">+</button>
+                  </div>
+                </div>
+                <div class="al-pkg-pricing-row">
+                  <button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgPricingSelect(this,'t1-transport')">Included</button>
+                  <button class="al-pkg-incl-btn" onclick="pkgPricingSelect(this,'t1-transport')">Extra cost</button>
+                  <div class="al-pkg-extra-wrap" id="extraWrap_t1-transport">
+                    <input type="number" class="al-pkg-extra-input" id="extraAmt_t1-transport" placeholder="0" oninput="tryItRefresh()" />
+                    <span style="font-size:11px;color:var(--grey-muted);margin-left:4px">per person + 18% GST</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="al-add-btn" style="margin-top:8px" onclick="pkgAddTransport()">+ Add vehicle type</button>
+        </div>
+
+        <!-- 5. Discounts -->
+        <div class="al-card">
+          <div class="al-pkg-section-num">5</div>
+          <div class="al-card-title" style="margin-bottom:4px">Discounts</div>
+          <p class="al-hint" style="margin-bottom:12px">You fund these. They don't stack — the guest gets the best one. GDT coupons can apply on top, paid by GDT.</p>
+          <div class="al-pkg-discount-row">
+            <div class="al-pkg-discount-info">
+              <div class="al-inline-label">Early bird · 10% off if booked 30+ days ahead</div>
+            </div>
+            <label class="al-switch"><input type="checkbox" checked /><span class="al-switch-track"></span></label>
+          </div>
+          <div class="al-pkg-discount-row">
+            <div class="al-pkg-discount-info">
+              <div class="al-inline-label">Group · 5% off for 4+ guests</div>
+            </div>
+            <label class="al-switch"><input type="checkbox" checked /><span class="al-switch-track"></span></label>
+          </div>
+        </div>
+
+        <!-- Try it simulator -->
         <div class="al-pkg-tryit" id="tryItPanel">
           <div class="al-pkg-tryit-eyebrow">TRY IT</div>
-          <div class="al-pkg-tryit-title">Test bookings on batch 1</div>
-          <p class="al-pkg-tryit-sub">See how rooms and seats count down. Nothing here is saved.</p>
+          <div class="al-pkg-tryit-title">Simulate a booking</div>
+          <p class="al-pkg-tryit-sub">Test how rooms count down and what guests pay. Nothing here is saved.</p>
 
           <div class="al-pkg-tryit-row">
             <span class="al-pkg-tryit-label">Party size</span>
             <div class="al-stepper al-stepper--sm">
-              <button class="al-stepper-btn" onclick="stepperChange('tryParty',-1);updateTryIt()">−</button>
+              <button class="al-stepper-btn" onclick="stepperChange('tryParty',-1);tryItRefresh()">−</button>
               <span class="al-stepper-val" id="tryParty">2</span>
-              <button class="al-stepper-btn" onclick="stepperChange('tryParty',1);updateTryIt()">+</button>
+              <button class="al-stepper-btn" onclick="stepperChange('tryParty',1);tryItRefresh()">+</button>
             </div>
           </div>
 
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:6px">Choose room</div>
           <div class="al-pkg-room-chip-row" id="tryRoomChips">
-            <div class="al-pkg-tryit-room-chip al-pkg-tryit-room-chip--active">Dorm<br><span>6 beds left</span></div>
+            <!-- rebuilt by JS -->
           </div>
 
-          <div class="al-pkg-tryit-row" style="margin-top:8px">
+          <div class="al-pkg-tryit-row" id="tryRoomToSelfRow" style="display:none">
             <span class="al-pkg-tryit-label">Room to themselves</span>
-            <span class="al-pkg-tryit-val" id="tryRoomSelf">No</span>
+            <label class="al-switch" style="transform:scale(0.85)">
+              <input type="checkbox" id="tryRoomToSelf" onchange="tryItRefresh()" />
+              <span class="al-switch-track"></span>
+            </label>
           </div>
 
           <div class="al-pkg-tryit-calc" id="tryCalc">
-            <div class="al-pkg-tryit-calc-row"><span id="tryFeeLabel">Volunteer participation fee · 2 × ₹18,000</span><span id="tryFeeVal">₹36,000</span></div>
-            <div class="al-pkg-tryit-calc-row"><span>Guest pays</span><span id="tryGuestPays">₹36,000</span></div>
-            <div class="al-pkg-tryit-calc-row al-pkg-tryit-calc-row--you"><span>You receive at 5% + GST</span><span id="tryYouGet">₹33,878</span></div>
+            <!-- rebuilt by JS -->
           </div>
 
           <div class="al-pkg-tryit-actions">
-            <button class="al-btn al-btn--orange" style="flex:1" onclick="tryItBook()">Book <span id="tryBookLabel">2 in Dorm</span></button>
+            <button class="al-btn al-btn--orange" style="flex:1" id="tryBookBtn" onclick="tryItBook()">Book</button>
             <button class="al-pkg-tryit-reset" onclick="tryItReset()">Reset</button>
           </div>
 
           <div class="al-pkg-tryit-inventory" id="tryInventory">
-            <div class="al-pkg-tryit-inv-row"><span>Dorm (by bed)</span><span id="tryDormLeft">6 beds · 1 empty rooms</span></div>
-            <div class="al-pkg-tryit-inv-row"><span>Seats left on batch 1</span><span id="trySeatsLeft">6</span></div>
+            <!-- rebuilt by JS -->
           </div>
         </div>
 
@@ -3221,7 +3059,7 @@ function toggleAccordion(head) {
 }
 
 // ── STEPPERS ───────────────────────────────────────────────
-var stepperMins = {days:1, hours:1, nights:1, hoursDay:1, daysWeek:1, minStay:1, minRun:1, capacity:1, minBook:1, maxBook:1, gdt_seats:1, decideDays:1, tryParty:1, roomSleeps1:1, roomCount1:1, actCount1:1};
+var stepperMins = {days:1, hours:1, nights:1, hoursDay:1, daysWeek:1, minStay:1, minRun:1, capacity:1, minBook:1, maxBook:1, gdt_seats:1, decideDays:1, tryParty:1, roomSleeps1:1, roomCount1:1, actCount1:1, rSleeps_r1:1, rCount_r1:1, tSeats_t1:1, tCount_t1:1};
 function stepperChange(id, delta) {
   var el = document.getElementById(id);
   var val = parseInt(el.textContent, 10) + delta;
@@ -3489,132 +3327,437 @@ function addLanguage() {
 }
 
 // ── STEP 9 — PACKAGE & PRICE ───────────────────────────────
-var tryItBooked = 0;
-var tryItDormLeft = 6;
-var tryItSeatsLeft = 6;
 
-function pkgInclSelect(btn) {
-  btn.closest('.al-pkg-incl-row').querySelectorAll('.al-pkg-incl-btn').forEach(function(b){
+// ── Included / Extra cost toggle ──────────────────────────
+function pkgPricingSelect(btn, key) {
+  var row = btn.closest('.al-pkg-pricing-row');
+  row.querySelectorAll('.al-pkg-incl-btn').forEach(function(b) {
     b.classList.remove('al-pkg-incl-btn--active');
   });
   btn.classList.add('al-pkg-incl-btn--active');
-}
-
-function updateRoomSleeps() {
-  var sleeps = parseInt((document.getElementById('roomSleeps1') || {}).textContent, 10) || 0;
-  var count  = parseInt((document.getElementById('roomCount1')  || {}).textContent, 10) || 0;
-  var cap    = parseInt((document.getElementById('maxBook')      || {}).textContent, 10) || 6;
-  var total  = sleeps * count;
-  var status = document.getElementById('roomSleepStatus');
-  if (status) {
-    if (total >= cap) {
-      status.textContent = 'Rooms sleep ' + total + ' of ' + cap + ' ✓';
-      status.style.color = '#059669';
+  var wrap = document.getElementById('extraWrap_' + key);
+  if (wrap) {
+    if (btn.textContent.trim().startsWith('Extra')) {
+      wrap.classList.add('is-visible');
     } else {
-      status.textContent = 'Rooms sleep ' + total + ' of ' + cap + ' — add more rooms or increase sleeps';
-      status.style.color = '#dc2626';
+      wrap.classList.remove('is-visible');
     }
   }
-  // Update try-it room chip
-  var chip = document.querySelector('.al-pkg-tryit-room-chip');
-  if (chip) chip.querySelector('span').textContent = total + ' beds left';
-  updateTryIt();
+  tryItRefresh();
 }
 
-function addRoomType() {
-  var block = document.getElementById('accomSection');
-  var addBtn = block.querySelector('.al-add-btn');
-  var id = 'rt' + Date.now();
-  var sleepId = 'rs' + id;
-  var countId = 'rc' + id;
+// ── Room kind change (shared ↔ private) ───────────────────
+function pkgRoomKindChange(select) {
+  var block = select.closest('.al-pkg-room-block');
+  block.dataset.kind = select.value;
+  tryItRebuildChips();
+  tryItRefresh();
+}
+
+// ── Capacity validation ────────────────────────────────────
+function pkgRoomSleepsChange() {
+  var cap = parseInt((document.getElementById('pkgCapDisplay') || {}).textContent, 10) || 6;
+  var total = 0;
+  document.querySelectorAll('#roomTypeList .al-pkg-room-block').forEach(function(block) {
+    var rid = block.dataset.id;
+    var sleeps = parseInt((document.getElementById('rSleeps_' + rid) || {}).textContent, 10) || 0;
+    var count  = parseInt((document.getElementById('rCount_'  + rid) || {}).textContent, 10) || 0;
+    total += sleeps * count;
+  });
+  var status = document.getElementById('roomSleepStatus');
+  if (status) {
+    if (total === cap) {
+      status.textContent = 'Rooms sleep ' + total + ' of ' + cap + ' ✓';
+      status.className = 'al-pkg-sleep-status';
+    } else {
+      status.textContent = 'Rooms sleep ' + total + ' of ' + cap + (total < cap ? ' — add more or increase sleeps' : ' — too many, reduce rooms or sleeps');
+      status.className = 'al-pkg-sleep-status al-pkg-sleep-status--warn';
+    }
+  }
+  tryItRebuildChips();
+  tryItRefresh();
+}
+
+// ── Add / remove room type ─────────────────────────────────
+var _roomIdSeq = 2;
+function pkgAddRoom() {
+  var rid = 'r' + (_roomIdSeq++);
+  var sleepId = 'rSleeps_' + rid;
+  var countId = 'rCount_'  + rid;
+  var extraKey = rid + '-accom';
   var div = document.createElement('div');
   div.className = 'al-pkg-room-block';
-  div.id = id;
-  div.innerHTML = '<div class="al-pkg-room-row"><select class="al-pkg-room-select"><option>Dorm</option><option selected>Private room</option><option>Shared room</option><option>Tent</option></select><button class="al-pkg-row-remove" onclick="this.closest(\'.al-pkg-room-block\').remove();updateRoomSleeps()">×</button></div><div class="al-pkg-room-detail"><div class="al-pkg-room-detail-row"><span class="al-pkg-room-label">Sleeps</span><div class="al-stepper al-stepper--sm"><button class="al-stepper-btn" onclick="stepperChange(\'' + sleepId + '\',-1);updateRoomSleeps()">−</button><span class="al-stepper-val" id="' + sleepId + '">2</span><button class="al-stepper-btn" onclick="stepperChange(\'' + sleepId + '\',1);updateRoomSleeps()">+</button></div></div><div class="al-pkg-room-detail-row"><span class="al-pkg-room-label">How many for this experience</span><div class="al-stepper al-stepper--sm"><button class="al-stepper-btn" onclick="stepperChange(\'' + countId + '\',-1);updateRoomSleeps()">−</button><span class="al-stepper-val" id="' + countId + '">1</span><button class="al-stepper-btn" onclick="stepperChange(\'' + countId + '\',1);updateRoomSleeps()">+</button></div></div><div class="al-pkg-incl-row"><button class="al-pkg-incl-btn" onclick="pkgInclSelect(this)">Included</button><button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgInclSelect(this)">Extra +₹</button></div></div>';
+  div.dataset.kind = 'shared';
+  div.dataset.id   = rid;
+  div.innerHTML =
+    '<div class="al-pkg-room-top">' +
+      '<input class="al-pkg-room-name-input" value="Room ' + rid + '" placeholder="Room name" oninput="tryItRebuildChips()" />' +
+      '<select class="al-pkg-room-kind" onchange="pkgRoomKindChange(this)" title="Room kind">' +
+        '<option value="shared" selected>Shared \u00b7 by bed</option>' +
+        '<option value="private">Private \u00b7 whole room</option>' +
+      '</select>' +
+      '<button class="al-pkg-row-remove" onclick="pkgRemoveRoom(this)">\u00d7</button>' +
+    '</div>' +
+    '<div class="al-pkg-room-detail">' +
+      '<div class="al-pkg-room-detail-row">' +
+        '<span class="al-pkg-room-label">Sleeps <span class="al-pkg-room-hint">(beds in one room)</span></span>' +
+        '<div class="al-stepper al-stepper--sm">' +
+          '<button class="al-stepper-btn" onclick="stepperChange(\'' + sleepId + '\',-1);pkgRoomSleepsChange()">−</button>' +
+          '<span class="al-stepper-val" id="' + sleepId + '">2</span>' +
+          '<button class="al-stepper-btn" onclick="stepperChange(\'' + sleepId + '\',1);pkgRoomSleepsChange()">+</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="al-pkg-room-detail-row">' +
+        '<span class="al-pkg-room-label">Number of rooms</span>' +
+        '<div class="al-stepper al-stepper--sm">' +
+          '<button class="al-stepper-btn" onclick="stepperChange(\'' + countId + '\',-1);pkgRoomSleepsChange()">−</button>' +
+          '<span class="al-stepper-val" id="' + countId + '">1</span>' +
+          '<button class="al-stepper-btn" onclick="stepperChange(\'' + countId + '\',1);pkgRoomSleepsChange()">+</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="al-pkg-pricing-row">' +
+        '<button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgPricingSelect(this,\'' + extraKey + '\')">Included in base price</button>' +
+        '<button class="al-pkg-incl-btn" onclick="pkgPricingSelect(this,\'' + extraKey + '\')">Extra cost</button>' +
+        '<div class="al-pkg-extra-wrap" id="extraWrap_' + extraKey + '">' +
+          '<input type="number" class="al-pkg-extra-input" id="extraAmt_' + extraKey + '" placeholder="0" oninput="tryItRefresh()" />' +
+          '<span style="font-size:11px;color:rgba(255,255,255,0.5);margin-left:4px">per person + 18% GST</span>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
   stepperMins[sleepId] = 1;
   stepperMins[countId] = 1;
-  block.insertBefore(div, addBtn);
-  updateRoomSleeps();
+  document.getElementById('roomTypeList').appendChild(div);
+  pkgRoomSleepsChange();
 }
 
-function removeVehicle(btn) {
-  btn.closest('.al-pkg-vehicle-chip').remove();
+function pkgRemoveRoom(btn) {
+  var block = btn.closest('.al-pkg-room-block');
+  var list = document.getElementById('roomTypeList');
+  if (list.querySelectorAll('.al-pkg-room-block').length <= 1) {
+    alert('You need at least one room type.');
+    return;
+  }
+  block.remove();
+  pkgRoomSleepsChange();
 }
 
-function addVehicle() {
-  var name = prompt('Vehicle name and seats (e.g. "Tempo traveller (12)"):');
-  if (!name || !name.trim()) return;
-  var chips = document.getElementById('vehicleChips');
-  var btn = document.createElement('button');
-  btn.className = 'al-pkg-vehicle-chip';
-  btn.textContent = '+ ' + name.trim() + ' ×';
-  btn.onclick = function(){ removeVehicle(btn); };
-  chips.appendChild(btn);
+// ── Add transport vehicle ──────────────────────────────────
+var _transIdSeq = 2;
+function pkgAddTransport() {
+  var tid = 't' + (_transIdSeq++);
+  var seatsId = 'tSeats_' + tid;
+  var countId = 'tCount_' + tid;
+  var extraKey = tid + '-transport';
+  var div = document.createElement('div');
+  div.className = 'al-pkg-room-block';
+  div.dataset.kind = 'shared';
+  div.dataset.id   = tid;
+  div.innerHTML =
+    '<div class="al-pkg-room-top">' +
+      '<input class="al-pkg-room-name-input" value="Vehicle ' + tid + '" placeholder="Vehicle name" />' +
+      '<select class="al-pkg-room-kind" onchange="pkgRoomKindChange(this)" title="Vehicle kind">' +
+        '<option value="shared" selected>Shared \u00b7 by seat</option>' +
+        '<option value="private">Private \u00b7 whole vehicle</option>' +
+      '</select>' +
+      '<button class="al-pkg-row-remove" onclick="this.closest(\'.al-pkg-room-block\').remove()">\u00d7</button>' +
+    '</div>' +
+    '<div class="al-pkg-room-detail">' +
+      '<div class="al-pkg-room-detail-row">' +
+        '<span class="al-pkg-room-label">Seats per vehicle</span>' +
+        '<div class="al-stepper al-stepper--sm">' +
+          '<button class="al-stepper-btn" onclick="stepperChange(\'' + seatsId + '\',-1)">−</button>' +
+          '<span class="al-stepper-val" id="' + seatsId + '">6</span>' +
+          '<button class="al-stepper-btn" onclick="stepperChange(\'' + seatsId + '\',1)">+</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="al-pkg-room-detail-row">' +
+        '<span class="al-pkg-room-label">Number of vehicles</span>' +
+        '<div class="al-stepper al-stepper--sm">' +
+          '<button class="al-stepper-btn" onclick="stepperChange(\'' + countId + '\',-1)">−</button>' +
+          '<span class="al-stepper-val" id="' + countId + '">1</span>' +
+          '<button class="al-stepper-btn" onclick="stepperChange(\'' + countId + '\',1)">+</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="al-pkg-pricing-row">' +
+        '<button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgPricingSelect(this,\'' + extraKey + '\')">Included</button>' +
+        '<button class="al-pkg-incl-btn" onclick="pkgPricingSelect(this,\'' + extraKey + '\')">Extra cost</button>' +
+        '<div class="al-pkg-extra-wrap" id="extraWrap_' + extraKey + '">' +
+          '<input type="number" class="al-pkg-extra-input" id="extraAmt_' + extraKey + '" placeholder="0" oninput="tryItRefresh()" />' +
+          '<span style="font-size:11px;color:var(--grey-muted);margin-left:4px">per person + 18% GST</span>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  stepperMins[seatsId] = 1;
+  stepperMins[countId] = 1;
+  document.getElementById('transportList').appendChild(div);
 }
 
-function updateTryIt() {
-  var base = parseInt((document.getElementById('basePrice') || {}).value, 10) || 18000;
-  var party = parseInt((document.getElementById('tryParty') || {}).textContent, 10) || 1;
-  var fee = base * party;
-  var gst = 0.05; // 5% rate
-  var gdt = Math.round(fee * (gst + 0.05 * gst)); // 5% + 18% GST on 5% = ~5.9%
-  var net = fee - Math.round(fee * 0.059);
+// ── Try-it simulator ───────────────────────────────────────
+// inventory: keyed by room data-id; .bedsLeft / .roomsLeft / .emptyRooms
+var _tryItInventory = {};
+var _tryItSelectedRoom = null;
 
-  var feeLabel = document.getElementById('tryFeeLabel');
-  var feeVal   = document.getElementById('tryFeeVal');
-  var guestPays = document.getElementById('tryGuestPays');
-  var youGet   = document.getElementById('tryYouGet');
+function _tryItGetRooms() {
+  // Returns array of room objects from the host's input
+  var rooms = [];
+  document.querySelectorAll('#roomTypeList .al-pkg-room-block').forEach(function(block) {
+    var rid = block.dataset.id;
+    var sleeps = parseInt((document.getElementById('rSleeps_' + rid) || {}).textContent, 10) || 1;
+    var count  = parseInt((document.getElementById('rCount_'  + rid) || {}).textContent, 10) || 0;
+    var kind   = block.dataset.kind || 'shared'; // 'shared' | 'private'
+    var nameEl = block.querySelector('.al-pkg-room-name-input');
+    var name   = nameEl ? nameEl.value.trim() : rid;
+    var extraKey = rid + '-accom';
+    var extraWrap = document.getElementById('extraWrap_' + extraKey);
+    var extraAmt = 0;
+    if (extraWrap && extraWrap.classList.contains('is-visible')) {
+      extraAmt = parseFloat((document.getElementById('extraAmt_' + extraKey) || {}).value) || 0;
+    }
+    rooms.push({ id: rid, name: name, kind: kind, sleeps: sleeps, count: count, extraAmt: extraAmt });
+  });
+  return rooms;
+}
 
-  if (feeLabel) feeLabel.textContent = 'Volunteer participation fee · ' + party + ' × ₹' + base.toLocaleString('en-IN');
-  if (feeVal)   feeVal.textContent   = '₹' + fee.toLocaleString('en-IN');
-  if (guestPays) guestPays.textContent = '₹' + fee.toLocaleString('en-IN');
-  if (youGet)   youGet.textContent   = '₹' + net.toLocaleString('en-IN');
+function tryItRebuildChips() {
+  var rooms = _tryItGetRooms();
+  var chipsEl = document.getElementById('tryRoomChips');
+  if (!chipsEl) return;
+  chipsEl.innerHTML = '';
+
+  // Reset inventory from scratch
+  _tryItInventory = {};
+  rooms.forEach(function(r) {
+    _tryItInventory[r.id] = {
+      bedsLeft:   r.kind === 'shared' ? r.sleeps * r.count : 0,
+      roomsLeft:  r.count,
+      emptyRooms: r.count,
+      sleeps:     r.sleeps,
+      count:      r.count,
+      kind:       r.kind,
+      name:       r.name,
+      extraAmt:   r.extraAmt
+    };
+  });
+
+  // Build chip buttons
+  rooms.forEach(function(r) {
+    var btn = document.createElement('button');
+    btn.className = 'al-pkg-tryit-room-chip';
+    btn.dataset.rid = r.id;
+    var inv = _tryItInventory[r.id];
+    var avail = r.kind === 'shared'
+      ? inv.bedsLeft + ' beds left'
+      : inv.roomsLeft + ' rooms left';
+    btn.innerHTML = '<span class="al-pkg-tryit-chip-name">' + r.name + '</span><span class="al-pkg-tryit-chip-avail">' + avail + '</span>';
+    btn.onclick = function() { _tryItSelectRoom(r.id); };
+    chipsEl.appendChild(btn);
+  });
+
+  // Auto-select first
+  if (rooms.length > 0) {
+    _tryItSelectRoom(rooms[0].id);
+  } else {
+    _tryItSelectedRoom = null;
+    _tryItRenderCalc();
+  }
+}
+
+function _tryItSelectRoom(rid) {
+  _tryItSelectedRoom = rid;
+  document.querySelectorAll('.al-pkg-tryit-room-chip').forEach(function(btn) {
+    btn.classList.toggle('al-pkg-tryit-room-chip--active', btn.dataset.rid === rid);
+  });
+  // Show "room to themselves" toggle only for shared rooms
+  var inv = _tryItInventory[rid] || {};
+  var toSelfRow = document.getElementById('tryRoomToSelfRow');
+  if (toSelfRow) toSelfRow.style.display = inv.kind === 'shared' ? '' : 'none';
+  if (inv.kind !== 'shared') {
+    var cb = document.getElementById('tryRoomToSelf');
+    if (cb) cb.checked = false;
+  }
+  tryItRefresh();
+}
+
+function tryItRefresh() {
+  if (!_tryItSelectedRoom) { _tryItRenderCalc(null); return; }
+  var inv = _tryItInventory[_tryItSelectedRoom];
+  if (!inv) return;
+
+  var base   = parseFloat((document.getElementById('basePrice') || {}).value) || 18000;
+  var party  = parseInt((document.getElementById('tryParty')   || {}).textContent, 10) || 1;
+  var toSelf = !!(document.getElementById('tryRoomToSelf') || {}).checked;
+
+  // ── Can-book check per The Logic ──────────────────────────
+  var canBook = false;
+  var reason  = '';
+  var roomsNeeded = Math.ceil(party / inv.sleeps);
+
+  if (inv.kind === 'private') {
+    // Private: sell whole room, need rooms_left ≥ ⌈p ÷ si⌉
+    if (inv.roomsLeft >= roomsNeeded) {
+      canBook = true;
+    } else {
+      reason = 'Sold out for ' + party + ' — only ' + inv.roomsLeft + ' room' + (inv.roomsLeft !== 1 ? 's' : '') + ' left';
+    }
+  } else {
+    // Shared: sell by bed
+    if (toSelf) {
+      // Want room to themselves: need empty_shared_rooms ≥ ⌈p ÷ si⌉
+      if (inv.emptyRooms >= roomsNeeded) {
+        canBook = true;
+      } else {
+        reason = 'Sold out — only ' + inv.emptyRooms + ' empty room' + (inv.emptyRooms !== 1 ? 's' : '') + ' left';
+      }
+    } else {
+      // Happy to share: need beds_left ≥ p
+      if (inv.bedsLeft >= party) {
+        canBook = true;
+      } else {
+        reason = 'Sold out — only ' + inv.bedsLeft + ' bed' + (inv.bedsLeft !== 1 ? 's' : '') + ' left';
+      }
+    }
+  }
+
+  // ── Price breakdown ────────────────────────────────────────
+  var accomExtra = inv.extraAmt || 0;
+  var accomExtraGst = Math.round(accomExtra * party * 0.18);
+  var mealVegExtra = 0, mealNvExtra = 0;
+  var mealVegWrap = document.getElementById('extraWrap_meal-veg');
+  if (mealVegWrap && mealVegWrap.classList.contains('is-visible'))
+    mealVegExtra = parseFloat((document.getElementById('extraAmt_meal-veg') || {}).value) || 0;
+  var mealNvWrap = document.getElementById('extraWrap_meal-nonveg');
+  if (mealNvWrap && mealNvWrap.classList.contains('is-visible'))
+    mealNvExtra = parseFloat((document.getElementById('extraAmt_meal-nonveg') || {}).value) || 0;
+
+  var baseTotal   = base * party;
+  var accomLine   = accomExtra > 0 ? accomExtra * party : 0;
+  var mealLine    = (mealVegExtra + mealNvExtra) * party;
+  var gstOnExtras = Math.round((accomLine + mealLine) * 0.18);
+  var guestPays   = baseTotal + accomLine + mealLine + gstOnExtras;
+  var gdtFee      = Math.round(baseTotal * 0.05);
+  var gdtFeeGst   = Math.round(gdtFee * 0.18);
+  var youGet      = guestPays - gdtFee - gdtFeeGst;
+
+  _tryItRenderCalc({ canBook: canBook, reason: reason, party: party, base: base,
+    baseTotal: baseTotal, accomLine: accomLine, mealLine: mealLine,
+    gstOnExtras: gstOnExtras, guestPays: guestPays,
+    gdtFee: gdtFee, gdtFeeGst: gdtFeeGst, youGet: youGet });
+
+  var bookBtn = document.getElementById('tryBookBtn');
+  if (bookBtn) {
+    bookBtn.disabled = !canBook;
+    bookBtn.style.opacity = canBook ? '1' : '0.4';
+  }
+}
+
+function _tryItRenderCalc(d) {
+  var el = document.getElementById('tryCalc');
+  if (!el) return;
+  if (!d) { el.innerHTML = '<p style="font-size:12px;color:rgba(255,255,255,0.4);text-align:center;padding:12px 0">Select a room type above</p>'; return; }
+
+  function row(label, val, cls) {
+    return '<div class="al-pkg-tryit-calc-row' + (cls ? ' ' + cls : '') + '"><span>' + label + '</span><span>' + val + '</span></div>';
+  }
+  var html = '';
+  if (!d.canBook) {
+    html += '<div style="font-size:12px;font-weight:600;color:#f87171;padding:8px 0 4px">' + d.reason + '</div>';
+  }
+  html += row('Base · ' + d.party + ' × ₹' + d.base.toLocaleString('en-IN'), '₹' + d.baseTotal.toLocaleString('en-IN'));
+  if (d.accomLine > 0) html += row('Accom extra', '₹' + d.accomLine.toLocaleString('en-IN'));
+  if (d.mealLine  > 0) html += row('Meal extra',  '₹' + d.mealLine.toLocaleString('en-IN'));
+  if (d.gstOnExtras > 0) html += row('18% GST on extras', '₹' + d.gstOnExtras.toLocaleString('en-IN'));
+  html += row('Guest pays', '₹' + d.guestPays.toLocaleString('en-IN'), 'al-pkg-tryit-calc-row--total');
+  html += row('GDT fee (5% + 18% GST)', '−₹' + (d.gdtFee + d.gdtFeeGst).toLocaleString('en-IN'));
+  html += row('You receive', '₹' + d.youGet.toLocaleString('en-IN'), 'al-pkg-tryit-calc-row--you');
+  el.innerHTML = html;
+}
+
+function _tryItRenderInventory() {
+  var el = document.getElementById('tryInventory');
+  if (!el) return;
+  var html = '<div style="font-size:11px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:8px">Inventory after bookings</div>';
+  var seatsLeft = 0;
+  Object.keys(_tryItInventory).forEach(function(rid) {
+    var inv = _tryItInventory[rid];
+    var avail, detail;
+    if (inv.kind === 'shared') {
+      avail  = inv.bedsLeft + ' beds';
+      detail = inv.emptyRooms + ' empty rooms';
+      seatsLeft += inv.bedsLeft;
+    } else {
+      avail  = inv.roomsLeft + ' rooms';
+      detail = '';
+      seatsLeft += inv.roomsLeft * inv.sleeps;
+    }
+    html += '<div class="al-pkg-tryit-inv-row">' +
+      '<span style="color:rgba(255,255,255,0.7)">' + inv.name + '</span>' +
+      '<span style="color:#fff;font-weight:600">' + avail + (detail ? ' · ' + detail : '') + '</span>' +
+      '</div>';
+  });
+  html += '<div class="al-pkg-tryit-inv-row" style="border-top:1px solid rgba(255,255,255,0.1);margin-top:8px;padding-top:8px">' +
+    '<span style="color:rgba(255,255,255,0.7)">Seats left on departure</span>' +
+    '<span style="color:#4ade80;font-weight:700">' + seatsLeft + '</span>' +
+    '</div>';
+  el.innerHTML = html;
 }
 
 function tryItBook() {
-  var party  = parseInt((document.getElementById('tryParty') || {}).textContent, 10) || 1;
-  var maxB   = parseInt((document.getElementById('maxBook')  || {}).textContent, 10) || 6;
-  var sleeps = parseInt((document.getElementById('roomSleeps1') || {}).textContent, 10) || 6;
-  var count  = parseInt((document.getElementById('roomCount1')  || {}).textContent, 10) || 1;
+  if (!_tryItSelectedRoom) return;
+  var inv   = _tryItInventory[_tryItSelectedRoom];
+  if (!inv) return;
+  var party = parseInt((document.getElementById('tryParty') || {}).textContent, 10) || 1;
+  var toSelf = !!(document.getElementById('tryRoomToSelf') || {}).checked;
+  var roomsNeeded = Math.ceil(party / inv.sleeps);
 
-  if (party > tryItSeatsLeft) {
-    alert('Not enough seats left on this batch (' + tryItSeatsLeft + ' remaining).');
-    return;
+  if (inv.kind === 'private') {
+    if (inv.roomsLeft < roomsNeeded) return;
+    inv.roomsLeft  -= roomsNeeded;
+    inv.emptyRooms -= roomsNeeded;
+    // Update chip
+  } else {
+    if (toSelf) {
+      if (inv.emptyRooms < roomsNeeded) return;
+      // Book roomsNeeded whole rooms for the party
+      inv.bedsLeft  -= roomsNeeded * inv.sleeps;
+      inv.roomsLeft -= roomsNeeded;
+      inv.emptyRooms -= roomsNeeded;
+    } else {
+      if (inv.bedsLeft < party) return;
+      var bedsWas = inv.bedsLeft;
+      inv.bedsLeft -= party;
+      // A room goes from empty to occupied if we start filling it
+      var occupiedBefore = (inv.count * inv.sleeps - bedsWas);
+      var occupiedAfter  = (inv.count * inv.sleeps - inv.bedsLeft);
+      var roomsWereEmpty = Math.ceil((inv.count * inv.sleeps - bedsWas) / inv.sleeps) < inv.count
+        ? inv.count - Math.floor(occupiedBefore / inv.sleeps)
+        : 0;
+      // Recount empty rooms properly
+      inv.emptyRooms = 0;
+      var totalBeds = inv.count * inv.sleeps;
+      var usedBeds  = totalBeds - inv.bedsLeft;
+      var fullRooms = Math.floor(usedBeds / inv.sleeps);
+      var partialRoom = (usedBeds % inv.sleeps > 0) ? 1 : 0;
+      inv.emptyRooms = Math.max(0, inv.count - fullRooms - partialRoom);
+    }
   }
 
-  tryItBooked  += party;
-  tryItSeatsLeft = Math.max(0, tryItSeatsLeft - party);
-  tryItDormLeft  = Math.max(0, tryItDormLeft - party);
+  // Update chip label
+  document.querySelectorAll('.al-pkg-tryit-room-chip').forEach(function(btn) {
+    if (btn.dataset.rid !== _tryItSelectedRoom) return;
+    var avail = inv.kind === 'shared'
+      ? inv.bedsLeft + ' beds left'
+      : inv.roomsLeft + ' rooms left';
+    var availEl = btn.querySelector('.al-pkg-tryit-chip-avail');
+    if (availEl) availEl.textContent = avail;
+  });
 
-  var dormEl  = document.getElementById('tryDormLeft');
-  var seatsEl = document.getElementById('trySeatsLeft');
-  var chip    = document.querySelector('.al-pkg-tryit-room-chip');
-
-  if (dormEl)  dormEl.textContent  = tryItDormLeft + ' beds · ' + Math.ceil(tryItDormLeft / (sleeps || 1)) + ' empty rooms';
-  if (seatsEl) seatsEl.textContent = tryItSeatsLeft;
-  if (chip)    chip.querySelector('span').textContent = tryItDormLeft + ' beds left';
-
-  var label = document.getElementById('tryBookLabel');
-  if (label) label.textContent = party + ' in Dorm';
+  _tryItRenderInventory();
+  tryItRefresh();
 }
 
 function tryItReset() {
-  var cap    = parseInt((document.getElementById('maxBook') || {}).textContent, 10) || 6;
-  var sleeps = parseInt((document.getElementById('roomSleeps1') || {}).textContent, 10) || 6;
-  var count  = parseInt((document.getElementById('roomCount1')  || {}).textContent, 10) || 1;
-
-  tryItBooked = 0;
-  tryItSeatsLeft = cap;
-  tryItDormLeft  = sleeps * count;
-
-  var dormEl  = document.getElementById('tryDormLeft');
-  var seatsEl = document.getElementById('trySeatsLeft');
-  var chip    = document.querySelector('.al-pkg-tryit-room-chip');
-
-  if (dormEl)  dormEl.textContent  = tryItDormLeft + ' beds · ' + count + ' empty rooms';
-  if (seatsEl) seatsEl.textContent = tryItSeatsLeft;
-  if (chip)    chip.querySelector('span').textContent = tryItDormLeft + ' beds left';
-  updateTryIt();
+  tryItRebuildChips();
+  _tryItRenderInventory();
 }
 
 // ── MOBILE SIDEBAR ─────────────────────────────────────────
@@ -3692,6 +3835,8 @@ function calcDist(input, distId) {
 // ── INIT ───────────────────────────────────────────────────
 buildProgress();
 updateFooter();
+tryItRebuildChips();
+_tryItRenderInventory();
 </script>
 </body>
 </html>
