@@ -1920,47 +1920,8 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
         </div>
       </div>
 
-      <!-- ══ STEP 3: PHOTOS & VIDEO ══ -->
+      <!-- ══ STEP 3: WHERE ══ -->
       <div class="step-panel" id="step-3">
-
-        <!-- Cover photo -->
-        <div class="al-card">
-          <div class="al-card-title">Cover photo</div>
-          <label class="al-photo-cover" id="coverPhotoLabel">
-            <input type="file" accept="image/*" style="display:none" onchange="setCoverPhoto(this)" />
-            <div class="al-photo-cover-empty" id="coverPhotoEmpty">
-              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1" y="4" width="20" height="14" rx="3" stroke="#9ca3af" stroke-width="1.5"/><circle cx="7.5" cy="9.5" r="1.5" stroke="#9ca3af" stroke-width="1.5"/><path d="M1 15l5-4 4 3 3-2.5 7 5.5" stroke="#9ca3af" stroke-width="1.5" stroke-linejoin="round"/></svg>
-              <span>+ Upload cover photo</span>
-            </div>
-            <img class="al-photo-cover-preview" id="coverPhotoPreview" src="" alt="" style="display:none" />
-          </label>
-          <p class="al-hint" style="margin-top:8px">Landscape, at least 1,600 px wide</p>
-        </div>
-
-        <!-- More photos -->
-        <div class="al-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-            <div class="al-card-title" style="margin:0">More photos</div>
-            <span class="al-hint" id="photoCountLabel">0 of 5 minimum</span>
-          </div>
-          <div class="al-photo-grid" id="photoGrid">
-            <label class="al-photo-thumb al-photo-thumb--add"><input type="file" accept="image/*" multiple style="display:none" onchange="addPhotos(this)" /><span>+ Add</span></label>
-            <label class="al-photo-thumb al-photo-thumb--add"><input type="file" accept="image/*" multiple style="display:none" onchange="addPhotos(this)" /><span>+ Add</span></label>
-            <label class="al-photo-thumb al-photo-thumb--add"><input type="file" accept="image/*" multiple style="display:none" onchange="addPhotos(this)" /><span>+ Add</span></label>
-          </div>
-          <p class="al-hint" style="margin-top:10px">Select many at once · drag to reorder · up to 20</p>
-        </div>
-
-        <!-- YouTube video -->
-        <div class="al-card">
-          <div class="al-card-title">YouTube video <span style="font-weight:400;color:var(--grey-muted)">(optional)</span></div>
-          <input class="al-input" type="url" placeholder="https://youtube.com/..." style="width:100%;box-sizing:border-box" />
-        </div>
-
-      </div>
-
-      <!-- ══ STEP 4: WHERE ══ -->
-      <div class="step-panel" id="step-4">
 
         <div class="al-card">
           <div class="al-card-title">Your base</div>
@@ -2059,6 +2020,45 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
             <button class="al-toggle-opt" onclick="setToggle('backToggle',this)">Different</button>
           </div>
         </div>
+      </div>
+
+      <!-- ══ STEP 4: PHOTOS & VIDEO ══ -->
+      <div class="step-panel" id="step-4">
+
+        <!-- Cover photo -->
+        <div class="al-card">
+          <div class="al-card-title">Cover photo</div>
+          <label class="al-photo-cover" id="coverPhotoLabel">
+            <input type="file" accept="image/*" style="display:none" onchange="setCoverPhoto(this)" />
+            <div class="al-photo-cover-empty" id="coverPhotoEmpty">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1" y="4" width="20" height="14" rx="3" stroke="#9ca3af" stroke-width="1.5"/><circle cx="7.5" cy="9.5" r="1.5" stroke="#9ca3af" stroke-width="1.5"/><path d="M1 15l5-4 4 3 3-2.5 7 5.5" stroke="#9ca3af" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              <span>+ Upload cover photo</span>
+            </div>
+            <img class="al-photo-cover-preview" id="coverPhotoPreview" src="" alt="" style="display:none" />
+          </label>
+          <p class="al-hint" style="margin-top:8px">Landscape, at least 1,600 px wide</p>
+        </div>
+
+        <!-- More photos -->
+        <div class="al-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <div class="al-card-title" style="margin:0">More photos</div>
+            <span class="al-hint" id="photoCountLabel">0 of 5 minimum</span>
+          </div>
+          <div class="al-photo-grid" id="photoGrid">
+            <label class="al-photo-thumb al-photo-thumb--add"><input type="file" accept="image/*" multiple style="display:none" onchange="addPhotos(this)" /><span>+ Add</span></label>
+            <label class="al-photo-thumb al-photo-thumb--add"><input type="file" accept="image/*" multiple style="display:none" onchange="addPhotos(this)" /><span>+ Add</span></label>
+            <label class="al-photo-thumb al-photo-thumb--add"><input type="file" accept="image/*" multiple style="display:none" onchange="addPhotos(this)" /><span>+ Add</span></label>
+          </div>
+          <p class="al-hint" style="margin-top:10px">Select many at once · drag to reorder · up to 20</p>
+        </div>
+
+        <!-- YouTube video -->
+        <div class="al-card">
+          <div class="al-card-title">YouTube video <span style="font-weight:400;color:var(--grey-muted)">(optional)</span></div>
+          <input class="al-input" type="url" placeholder="https://youtube.com/..." style="width:100%;box-sizing:border-box" />
+        </div>
+
       </div>
 
       <!-- ══ STEP 5: THE PROGRAM ══ -->
@@ -3227,8 +3227,8 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
           <div class="al-checklist">
             <div class="al-check-row"><div class="al-check-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="al-check-name">Set up</span><button class="al-check-edit" onclick="showStep(1)">Edit</button></div>
             <div class="al-check-row"><div class="al-check-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="al-check-name">Basics</span><button class="al-check-edit" onclick="showStep(2)">Edit</button></div>
-            <div class="al-check-row"><div class="al-check-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="al-check-name">Photos &amp; video</span><button class="al-check-edit" onclick="showStep(3)">Edit</button></div>
-            <div class="al-check-row"><div class="al-check-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="al-check-name">Where</span><button class="al-check-edit" onclick="showStep(4)">Edit</button></div>
+            <div class="al-check-row"><div class="al-check-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="al-check-name">Photos &amp; video</span><button class="al-check-edit" onclick="showStep(4)">Edit</button></div>
+            <div class="al-check-row"><div class="al-check-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="al-check-name">Where</span><button class="al-check-edit" onclick="showStep(3)">Edit</button></div>
             <div class="al-check-row"><div class="al-check-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="al-check-name">The program</span><button class="al-check-edit" onclick="showStep(5)">Edit</button></div>
             <div class="al-check-row"><div class="al-check-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="al-check-name">Inclusions</span><button class="al-check-edit" onclick="showStep(6)">Edit</button></div>
             <div class="al-check-row"><div class="al-check-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="al-check-name">Who can join</span><button class="al-check-edit" onclick="showStep(7)">Edit</button></div>
@@ -3274,8 +3274,8 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
 var TOTAL = 12;
 var currentStep = 1;
 
-var STEP_LABELS = ['Set up your listing','Basics','Photos & video','Where it happens','The program','Inclusions','Who can join','Screen guests','Package & price','Booking','Program dates','Review & submit'];
-var STEP_NEXT_LABELS = ['Basics','Photos & video','Where it happens','The program','Inclusions','Who can join','Screen guests','Package & price','Booking','Program dates','Review','Submit listing'];
+var STEP_LABELS = ['Set up your listing','Basics','Where it happens','Photos & video','The program','Inclusions','Who can join','Screen guests','Package & price','Booking','Program dates','Review & submit'];
+var STEP_NEXT_LABELS = ['Basics','Where it happens','Photos & video','The program','Inclusions','Who can join','Screen guests','Package & price','Booking','Program dates','Review','Submit listing'];
 
 // ── PROGRESS BAR ──────────────────────────────────────────
 function buildProgress() {
