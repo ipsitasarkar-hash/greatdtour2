@@ -678,6 +678,72 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
 .al-run-waiting { color: var(--grey-muted); font-size: 11px; }
 .al-run-head { display: flex; align-items: flex-start; justify-content: space-between; }
 
+/* ── BOOKING & PAYMENT STEP ───────────────────────────────── */
+/* Radio option cards */
+.al-bk-option-list { display: flex; flex-direction: column; gap: 8px; }
+.al-bk-option {
+  display: flex; align-items: flex-start; gap: 12px;
+  border: 1.5px solid #e5e7eb; border-radius: 10px;
+  padding: 14px 16px; cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.al-bk-option input[type="radio"] { margin-top: 3px; flex-shrink: 0; accent-color: var(--orange); }
+.al-bk-option--active {
+  border-color: var(--orange);
+  background: #fff7ed;
+}
+.al-bk-option-body { flex: 1; min-width: 0; }
+.al-bk-option-title { font-size: 14px; font-weight: 700; color: var(--near-black); margin-bottom: 4px; }
+.al-bk-option-desc { font-size: 13px; color: #4a5565; line-height: 1.6; }
+/* Checkbox acknowledgement */
+.al-bk-checkbox {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13px; color: var(--orange); font-weight: 500;
+  line-height: 1.6; cursor: pointer;
+}
+.al-bk-checkbox input[type="checkbox"] { margin-top: 3px; flex-shrink: 0; accent-color: var(--orange); width:16px; height:16px; }
+/* Chip group (pill selectors) */
+.al-bk-chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.al-bk-chip {
+  font-family: var(--font-sans); font-size: 13px; font-weight: 500;
+  color: var(--near-black); background: #fff;
+  border: 1.5px solid #d1d5db; border-radius: 100px;
+  padding: 6px 16px; cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.al-bk-chip:hover { border-color: #9ca3af; }
+.al-bk-chip--active {
+  background: var(--near-black); color: #fff; border-color: var(--near-black);
+}
+/* Numbered flow list */
+.al-bk-steps {
+  margin: 0; padding: 0;
+  list-style: none;
+  display: flex; flex-direction: column; gap: 0;
+  counter-reset: bkstep;
+}
+.al-bk-steps li {
+  counter-increment: bkstep;
+  display: flex; gap: 12px; align-items: flex-start;
+  font-size: 13px; color: #374151; line-height: 1.65;
+  padding: 10px 0; border-bottom: 1px solid #f3f4f6;
+}
+.al-bk-steps li:last-child { border-bottom: none; }
+.al-bk-steps li::before {
+  content: counter(bkstep);
+  display: flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; flex-shrink: 0;
+  background: #f3f4f6; border-radius: 50%;
+  font-size: 11px; font-weight: 700; color: #6b7280; margin-top: 1px;
+}
+/* "SET BY GDT" badge */
+.al-bk-set-by-gdt {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--orange);
+  border: 1px solid var(--orange); border-radius: 4px;
+  padding: 2px 7px; white-space: nowrap;
+}
+
 /* ── REVIEW STEP ──────────────────────────────────────────── */
 .al-preview-card {
   border: 1.5px solid #e5e7eb;
@@ -2928,58 +2994,119 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
 
       </div>
 
-      <!-- ══ STEP 10: BOOKING & CANCELLATION ══ -->
+      <!-- ══ STEP 10: BOOKING & PAYMENT ══ -->
       <div class="step-panel" id="step-10">
 
+        <!-- How guests book -->
         <div class="al-card">
-          <div class="al-card-title">How guests book</div>
-          <div class="al-toggle-pair" id="bookToggle" style="margin-bottom:12px">
-            <button class="al-toggle-opt al-toggle-opt--active" onclick="setToggle('bookToggle',this)">Instant booking</button>
-            <button class="al-toggle-opt" onclick="setToggle('bookToggle',this)">Through GDT Tour</button>
+          <div class="al-card-title" style="margin-bottom:16px">How guests book</div>
+
+          <div class="al-bk-option-list" id="bookTypeGroup">
+
+            <label class="al-bk-option" id="bkOpt_instant">
+              <input type="radio" name="bookType" value="instant" onchange="bkTypeChange()" />
+              <div class="al-bk-option-body">
+                <div class="al-bk-option-title">Instant booking</div>
+                <div class="al-bk-option-desc">Guest pays and is confirmed at once. For hosts with a signed exclusive agreement with GDT.</div>
+              </div>
+            </label>
+
+            <label class="al-bk-option" id="bkOpt_twostep">
+              <input type="radio" name="bookType" value="twostep" onchange="bkTypeChange()" />
+              <div class="al-bk-option-body">
+                <div class="al-bk-option-title">Two-step booking</div>
+                <div class="al-bk-option-desc">Guest pays to request a place. No seat is held, so you can get more requests than seats and pick. Accept or decline within 36 hours; unanswered requests are declined automatically and refunded. You don't see contact details until the guest pays in full.</div>
+              </div>
+            </label>
+
+            <label class="al-bk-option al-bk-option--active" id="bkOpt_approval">
+              <input type="radio" name="bookType" value="approval" checked onchange="bkTypeChange()" />
+              <div class="al-bk-option-body">
+                <div class="al-bk-option-title">Approval-based booking</div>
+                <div class="al-bk-option-desc">Guests apply and answer your screening questions. You review, call if you like, and approve. The guest then has 72 hours to pay and confirm. Comes with screening.</div>
+              </div>
+            </label>
+
           </div>
-          <span class="al-hint">Instant: guest pays and is auto-confirmed. You still get notified.</span>
+
+          <p class="al-hint" style="margin-top:12px">Volunteering and work exchange always screen applicants, so approval-based is the only option.</p>
+
+          <label class="al-bk-checkbox" style="margin-top:14px">
+            <input type="checkbox" checked />
+            <span>I understand the seats I set per batch show as seats left and drop with each confirmed booking. I won't oversell; if unsure I'll set fewer. When they sell out, guests see "Join waiting list".</span>
+          </label>
         </div>
 
+        <!-- Applications close -->
         <div class="al-card">
-          <div class="al-card-title">Going directly to you</div>
+          <div class="al-card-title" style="margin-bottom:12px">Applications close</div>
+          <div class="al-bk-chip-group" id="appCloseGroup">
+            <button class="al-bk-chip al-bk-chip--active" onclick="bkChipSelect('appCloseGroup',this)">On the start date</button>
+            <button class="al-bk-chip" onclick="bkChipSelect('appCloseGroup',this)">3 days before</button>
+            <button class="al-bk-chip" onclick="bkChipSelect('appCloseGroup',this)">7 days before</button>
+            <button class="al-bk-chip" onclick="bkChipSelect('appCloseGroup',this)">14 days before</button>
+            <button class="al-bk-chip" onclick="bkChipSelect('appCloseGroup',this)">30 days before</button>
+          </div>
+          <p class="al-hint" style="margin-top:10px">New applications stop at midnight on the closing day. It can't be later than the start date. You can change it for any batch in Dates.</p>
+        </div>
+
+        <!-- How applications move -->
+        <div class="al-card">
+          <div class="al-card-title" style="margin-bottom:14px">How applications move</div>
+          <ol class="al-bk-steps">
+            <li>Review and accept applications at any time until they expire. There is no limit on how many wait for review.</li>
+            <li>No seat is held when you accept. Seats left drop only when an accepted guest pays. They have 72 hours, never past the end of the start day.</li>
+            <li>When confirmed guests fill every seat, the listing shows "Join waiting list". Accepted guests who haven't paid move to Accepted – waitlist and their clock stops. Anyone you accept while it's full goes there too.</li>
+            <li>If a confirmed guest cancels, the waiting list turns off. Everyone in Accepted – waitlist goes back to Accepted, is emailed, and gets a fresh 72 hours at once. The first to pay takes the seat.</li>
+            <li>Applications that fail your screening are Not eligible. You can read them, but can't accept or decline them.</li>
+            <li>Anything not confirmed expires at the end of the start day.</li>
+            <li>You see applicants' phone and email, so you can call before deciding.</li>
+          </ol>
+        </div>
+
+        <!-- How guests pay -->
+        <div class="al-card">
+          <div class="al-card-title" style="margin-bottom:12px">How guests pay</div>
+          <div class="al-bk-chip-group" id="payRouteGroup">
+            <button class="al-bk-chip al-bk-chip--active" onclick="bkChipSelect('payRouteGroup',this)">Through GDT (Cashfree)</button>
+            <button class="al-bk-chip" onclick="bkChipSelect('payRouteGroup',this)">Directly to you · phasing out</button>
+          </div>
+        </div>
+
+        <!-- Decide whether each batch runs -->
+        <div class="al-card">
           <div class="al-inline-row">
-            <div>
-              <div class="al-inline-label">Going directly to you</div>
-              <div class="al-inline-hint">GDT will share contact info to coordinate logistics.</div>
-            </div>
-            <label class="al-switch"><input type="checkbox" /><span class="al-switch-track"></span></label>
+            <div class="al-card-title" style="margin:0">Decide whether each batch runs</div>
+            <label class="al-switch"><input type="checkbox" id="batchDecideToggle" /><span class="al-switch-track"></span></label>
           </div>
         </div>
 
+        <!-- Free cancellation -->
         <div class="al-card">
-          <div class="al-card-title">Decide by — booking cut-off</div>
-          <p class="al-hint" style="margin-bottom:12px">For runs you haven't confirmed yet, guests wait for you to decide by this many days before the run starts.</p>
-          <div class="al-stepper">
-            <button class="al-stepper-btn" onclick="stepperChange('decideDays',-1)">−</button>
-            <span class="al-stepper-val" id="decideDays">7</span>
-            <button class="al-stepper-btn" onclick="stepperChange('decideDays',1)">+</button>
+          <div class="al-card-title" style="margin-bottom:12px">Free cancellation for guests</div>
+          <div class="al-bk-chip-group" id="cancelGroup">
+            <button class="al-bk-chip" onclick="bkChipSelect('cancelGroup',this);bkCancelChange()">48 hours</button>
+            <button class="al-bk-chip" onclick="bkChipSelect('cancelGroup',this);bkCancelChange()">5 days</button>
+            <button class="al-bk-chip" onclick="bkChipSelect('cancelGroup',this);bkCancelChange()">10 days</button>
+            <button class="al-bk-chip al-bk-chip--active" onclick="bkChipSelect('cancelGroup',this);bkCancelChange()">15 days</button>
+            <button class="al-bk-chip" onclick="bkChipSelect('cancelGroup',this);bkCancelChange()">30 days</button>
+            <button class="al-bk-chip" onclick="bkChipSelect('cancelGroup',this);bkCancelChange()">45 days</button>
+            <button class="al-bk-chip" onclick="bkChipSelect('cancelGroup',this);bkCancelChange()">60 days</button>
+            <button class="al-bk-chip" onclick="bkChipSelect('cancelGroup',this);bkCancelChange()">90 days</button>
           </div>
-          <span class="al-hint" style="margin-left:12px">days before</span>
+          <p class="al-hint" style="margin-top:8px">Default for this format: 15 days.</p>
+          <p class="al-hint" id="cancelPreview" style="margin-top:6px">Guests read: "Free cancellation until 15 days before the start. After that, no refund."</p>
         </div>
 
+        <!-- Booking amount -->
         <div class="al-card">
-          <div class="al-card-title">Free cancellation for guests</div>
-          <div class="al-toggle-pair" id="cancelToggle">
-            <button class="al-toggle-opt al-toggle-opt--active" onclick="setToggle('cancelToggle',this)">48 hours</button>
-            <button class="al-toggle-opt" onclick="setToggle('cancelToggle',this)">72 hours</button>
-            <button class="al-toggle-opt" onclick="setToggle('cancelToggle',this)">7 days</button>
-            <button class="al-toggle-opt" onclick="setToggle('cancelToggle',this)">No free cancel</button>
+          <div class="al-inline-row" style="margin-bottom:4px">
+            <div class="al-card-title" style="margin:0">Booking amount</div>
+            <span class="al-bk-set-by-gdt">SET BY GDT</span>
           </div>
-          <span class="al-hint" style="margin-top:8px;display:block">After this, GDT's 5% commission is non-refundable. After it, 10%.</span>
+          <p class="al-hint">Guests booking before free cancellation ends can pay it now; the balance is due when it ends, plus 24 hours' grace.</p>
         </div>
 
-        <div class="al-card">
-          <div class="al-card-title">Booking amount</div>
-          <div class="al-toggle-pair" id="depositToggle">
-            <button class="al-toggle-opt al-toggle-opt--active" onclick="setToggle('depositToggle',this)">Guests booking earlier than the free-cancellation window pay in full</button>
-            <button class="al-toggle-opt" onclick="setToggle('depositToggle',this)">Set an amount</button>
-          </div>
-        </div>
       </div>
 
       <!-- ══ STEP 11: PROGRAM DATES ══ -->
@@ -3211,6 +3338,27 @@ function setToggle(id, btn) {
   var wrap = document.getElementById(id);
   wrap.querySelectorAll('.al-toggle-opt').forEach(function(b){ b.classList.remove('al-toggle-opt--active','al-toggle-opt--active-orange'); });
   btn.classList.add('al-toggle-opt--active');
+}
+
+// ── BOOKING STEP HELPERS ───────────────────────────────────
+function bkChipSelect(groupId, btn) {
+  var group = document.getElementById(groupId);
+  group.querySelectorAll('.al-bk-chip').forEach(function(b){ b.classList.remove('al-bk-chip--active'); });
+  btn.classList.add('al-bk-chip--active');
+}
+
+function bkTypeChange() {
+  document.querySelectorAll('.al-bk-option').forEach(function(opt) {
+    var radio = opt.querySelector('input[type="radio"]');
+    opt.classList.toggle('al-bk-option--active', radio && radio.checked);
+  });
+}
+
+function bkCancelChange() {
+  var active = document.querySelector('#cancelGroup .al-bk-chip--active');
+  var preview = document.getElementById('cancelPreview');
+  if (!active || !preview) return;
+  preview.textContent = 'Guests read: "Free cancellation until ' + active.textContent.trim() + ' before the start. After that, no refund."';
 }
 
 // ── CHIPS ──────────────────────────────────────────────────
