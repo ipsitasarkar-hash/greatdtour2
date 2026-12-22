@@ -1264,200 +1264,6 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
   border-bottom: 1px solid #f3f4f6;
 }
 
-/* ── SGv2: REDESIGNED QUESTION LIBRARY ──────────────────────── */
-.al-card--nop { padding: 0; overflow: hidden; }
-
-/* Top bar: type segmented control + section scroll pills */
-.al-sgv2-topbar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 20px;
-  border-top: 1px solid #f3f4f6;
-  border-bottom: 1px solid #f3f4f6;
-  background: #f9fafb;
-  overflow: hidden;
-}
-.al-sgv2-type-seg {
-  display: flex;
-  background: #e5e7eb;
-  border-radius: 8px;
-  padding: 3px;
-  flex-shrink: 0;
-  gap: 2px;
-}
-.al-sgv2-type-btn {
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 600;
-  color: #6b7280;
-  background: transparent;
-  border: none;
-  border-radius: 6px;
-  padding: 5px 12px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background 0.15s, color 0.15s;
-}
-.al-sgv2-type-btn--active {
-  background: #fff;
-  color: var(--near-black);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-}
-.al-sgv2-section-pills {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  flex: 1;
-}
-.al-sgv2-section-pills::-webkit-scrollbar { display: none; }
-.al-sgv2-sec-pill {
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 600;
-  color: #6b7280;
-  background: #fff;
-  border: 1.5px solid #e5e7eb;
-  border-radius: 100px;
-  padding: 4px 12px;
-  cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: border-color 0.15s, color 0.15s, background 0.15s;
-}
-.al-sgv2-sec-pill:hover { border-color: #9ca3af; color: var(--near-black); }
-.al-sgv2-sec-pill--active { border-color: var(--orange); color: var(--orange); background: #fff7ed; }
-
-/* Scrollable question list */
-.al-sgv2-list {
-  padding: 8px 0 16px;
-}
-
-/* Section label (sticky-ish divider) */
-.al-sgv2-sec-label {
-  font-family: var(--font-sans);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #9ca3af;
-  padding: 10px 20px 6px;
-  scroll-margin-top: 160px;
-}
-.al-sgv2-sec-label:first-child { padding-top: 4px; }
-
-/* Question card */
-.al-sgv2-qcard {
-  margin: 0 12px 4px;
-  border: 1.5px solid #e5e7eb;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
-  overflow: hidden;
-  background: #fff;
-}
-.al-sgv2-qcard:hover { border-color: #9ca3af; background: #fafafa; }
-.al-sgv2-qcard--added {
-  border-color: var(--orange);
-  background: #fff7ed;
-}
-.al-sgv2-qcard-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 12px 14px;
-}
-
-/* Custom check circle */
-.al-sgv2-check-wrap {
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-.al-sgv2-check {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  border: 1.5px solid #d1d5db;
-  background: #fff;
-  position: relative;
-  transition: border-color 0.15s, background 0.15s;
-}
-.al-sgv2-check--on {
-  background: var(--orange);
-  border-color: var(--orange);
-}
-.al-sgv2-check--on::after {
-  content: '';
-  position: absolute;
-  left: 4px;
-  top: 2px;
-  width: 8px;
-  height: 5px;
-  border-left: 2px solid #fff;
-  border-bottom: 2px solid #fff;
-  transform: rotate(-45deg);
-}
-.al-sgv2-qtext {
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--near-black);
-  line-height: 1.5;
-}
-.al-sgv2-qcard--added .al-sgv2-qtext { font-weight: 600; }
-
-/* Config chips panel (shown when added) */
-.al-sgv2-cfg {
-  display: none;
-  flex-direction: column;
-  gap: 10px;
-  padding: 0 14px 14px 42px;
-  border-top: 1px solid #fed7aa;
-}
-.al-sgv2-qcard--added .al-sgv2-cfg { display: flex; }
-.al-sgv2-cfg-block { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.al-sgv2-cfg-label {
-  font-family: var(--font-sans);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: #9ca3af;
-  min-width: 60px;
-  flex-shrink: 0;
-}
-.al-sgv2-cfg-chips { display: flex; gap: 6px; flex-wrap: wrap; }
-.al-sgv2-cfg-chip {
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 600;
-  color: #6b7280;
-  background: #fff;
-  border: 1.5px solid #e5e7eb;
-  border-radius: 100px;
-  padding: 4px 12px;
-  cursor: pointer;
-  transition: border-color 0.15s, color 0.15s, background 0.15s;
-  white-space: nowrap;
-}
-.al-sgv2-cfg-chip:hover { border-color: #9ca3af; color: var(--near-black); }
-.al-sgv2-cfg-chip--active {
-  background: #101828;
-  color: #fff;
-  border-color: #101828;
-}
-
-/* Open-ended notice */
-.al-sgv2-oe-notice {
-  font-size: 12px;
-  color: var(--grey-muted);
-  font-style: italic;
-  margin: 8px 20px 4px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #f3f4f6;
-}
-
 /* Review badge */
 .al-sg-review-badge {
   font-size: 9px;
@@ -2682,161 +2488,97 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
         </div>
 
         <!-- Section 1: GDT question library -->
-        <div class="al-card al-card--nop">
-          <div style="padding:20px 20px 0">
-            <div class="al-card-title" style="margin:0 0 2px">Questions from GDT's library</div>
-            <div class="al-hint">Tap a question to add it. When added, set the passing answer and proof level.</div>
-          </div>
-
-          <!-- Type filter + section pills in one scroll row -->
-          <div class="al-sgv2-topbar">
-            <div class="al-sgv2-type-seg" id="sgv2TypeSeg">
-              <button class="al-sgv2-type-btn al-sgv2-type-btn--active" onclick="sgv2SetType(this,'yn')">Yes / No</button>
-              <button class="al-sgv2-type-btn" onclick="sgv2SetType(this,'oe')">Open-ended</button>
-            </div>
-            <div class="al-sgv2-section-pills" id="sgv2SectionPills">
-              <button class="al-sgv2-sec-pill al-sgv2-sec-pill--active" onclick="sgv2ScrollSection('sec-skills',this)">Skills</button>
-              <button class="al-sgv2-sec-pill" onclick="sgv2ScrollSection('sec-practical',this)">Practical</button>
-              <button class="al-sgv2-sec-pill" onclick="sgv2ScrollSection('sec-cultural',this)">Cultural</button>
-              <button class="al-sgv2-sec-pill" onclick="sgv2ScrollSection('sec-behaviour',this)">Behaviour</button>
-              <button class="al-sgv2-sec-pill" onclick="sgv2ScrollSection('sec-health',this)">Health</button>
+        <div class="al-card">
+          <div class="al-sg-section-head">
+            <div>
+              <div class="al-card-title" style="margin:0">Questions from GDT's library</div>
+              <div class="al-hint" style="margin-top:4px">Tick to add. Configure the passing answer and proof requirement.</div>
             </div>
           </div>
 
-          <!-- YES/NO question list -->
-          <div class="al-sgv2-list" id="sgv2Panel-yn">
+          <!-- Tab bar -->
+          <div class="al-sg-tabs" id="sgTabs">
+            <button class="al-sg-tab al-sg-tab--active" onclick="setSgTab(this,'yn')">Yes / No</button>
+            <button class="al-sg-tab" onclick="setSgTab(this,'oe')">Open-ended</button>
+          </div>
 
-            <div class="al-sgv2-sec-label" id="sec-skills">Skills &amp; education</div>
-            <div class="al-sgv2-qcard" onclick="sgv2Toggle(this)" data-type="yn">
-              <div class="al-sgv2-qcard-row">
-                <div class="al-sgv2-check-wrap"><div class="al-sgv2-check"></div></div>
-                <span class="al-sgv2-qtext">Do you have prior experience relevant to this program?</span>
+          <!-- YES/NO panel -->
+          <div class="al-sg-tab-panel al-sg-tab-panel--active" id="sgPanel-yn">
+            <div class="al-sg-group">
+              <button class="al-sg-group-head" onclick="toggleSgGroup(this)">
+                <span>Skills &amp; education</span>
+                <svg class="al-sg-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="al-sg-group-body">
+                <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgToggleConfig(this)" /></label><span class="al-sg-q-text">Do you have prior experience relevant to this program?</span></div>
+                <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgToggleConfig(this)" /></label><span class="al-sg-q-text">Have you completed any relevant training or certification?</span></div>
               </div>
             </div>
-            <div class="al-sgv2-qcard" onclick="sgv2Toggle(this)" data-type="yn">
-              <div class="al-sgv2-qcard-row">
-                <div class="al-sgv2-check-wrap"><div class="al-sgv2-check"></div></div>
-                <span class="al-sgv2-qtext">Have you completed any relevant training or certification?</span>
-              </div>
-            </div>
 
-            <div class="al-sgv2-sec-label" id="sec-practical">Practical</div>
-            <div class="al-sgv2-qcard al-sgv2-qcard--added" onclick="sgv2Toggle(this)" data-type="yn">
-              <div class="al-sgv2-qcard-row">
-                <div class="al-sgv2-check-wrap"><div class="al-sgv2-check al-sgv2-check--on"></div></div>
-                <span class="al-sgv2-qtext">Can you work the stated hours and days each week?</span>
-              </div>
-              <div class="al-sgv2-cfg" onclick="event.stopPropagation()">
-                <div class="al-sgv2-cfg-block">
-                  <div class="al-sgv2-cfg-label">Passes if</div>
-                  <div class="al-sgv2-cfg-chips" data-key="passes">
-                    <button class="al-sgv2-cfg-chip al-sgv2-cfg-chip--active" onclick="sgv2CfgChip(this)">Yes</button>
-                    <button class="al-sgv2-cfg-chip" onclick="sgv2CfgChip(this)">No</button>
-                    <button class="al-sgv2-cfg-chip" onclick="sgv2CfgChip(this)">I'll decide</button>
+            <div class="al-sg-group">
+              <button class="al-sg-group-head is-open" onclick="toggleSgGroup(this)">
+                <span>Practical</span>
+                <svg class="al-sg-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="al-sg-group-body is-open">
+                <div class="al-sg-q-row al-sg-q-row--checked">
+                  <label class="al-sg-q-check"><input type="checkbox" checked onchange="sgToggleConfig(this)" /></label>
+                  <div class="al-sg-q-main">
+                    <span class="al-sg-q-text">Can you work the stated hours and days each week?</span>
+                    <div class="al-sg-q-cfg">
+                      <div class="al-sg-cfg-item"><span class="al-sg-cfg-label">Passes if</span><select class="al-sg-select"><option>Yes</option><option>No</option><option>I'll decide</option></select></div>
+                      <div class="al-sg-cfg-item"><span class="al-sg-cfg-label">Proof</span><select class="al-sg-select"><option>None</option><option>Optional</option><option>Required</option></select></div>
+                    </div>
                   </div>
                 </div>
-                <div class="al-sgv2-cfg-block">
-                  <div class="al-sgv2-cfg-label">Proof</div>
-                  <div class="al-sgv2-cfg-chips" data-key="proof">
-                    <button class="al-sgv2-cfg-chip al-sgv2-cfg-chip--active" onclick="sgv2CfgChip(this)">None</button>
-                    <button class="al-sgv2-cfg-chip" onclick="sgv2CfgChip(this)">Optional</button>
-                    <button class="al-sgv2-cfg-chip" onclick="sgv2CfgChip(this)">Required</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="al-sgv2-qcard" onclick="sgv2Toggle(this)" data-type="yn">
-              <div class="al-sgv2-qcard-row">
-                <div class="al-sgv2-check-wrap"><div class="al-sgv2-check"></div></div>
-                <span class="al-sgv2-qtext">Are you comfortable with shared, basic accommodation?</span>
-              </div>
-            </div>
-            <div class="al-sgv2-qcard" onclick="sgv2Toggle(this)" data-type="yn">
-              <div class="al-sgv2-qcard-row">
-                <div class="al-sgv2-check-wrap"><div class="al-sgv2-check"></div></div>
-                <span class="al-sgv2-qtext">Are you comfortable with limited phone signal and internet?</span>
-              </div>
-            </div>
-            <div class="al-sgv2-qcard" onclick="sgv2Toggle(this)" data-type="yn">
-              <div class="al-sgv2-qcard-row">
-                <div class="al-sgv2-check-wrap"><div class="al-sgv2-check"></div></div>
-                <span class="al-sgv2-qtext">Will you carry valid ID (and a valid visa, if you are a foreign national)?</span>
+                <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgToggleConfig(this)" /></label><span class="al-sg-q-text">Are you comfortable with shared, basic accommodation?</span></div>
+                <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgToggleConfig(this)" /></label><span class="al-sg-q-text">Are you comfortable with limited phone signal and internet?</span></div>
+                <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgToggleConfig(this)" /></label><span class="al-sg-q-text">Will you carry valid ID (and a valid visa, if you are a foreign national)?</span></div>
               </div>
             </div>
 
-            <div class="al-sgv2-sec-label" id="sec-cultural">Cultural</div>
-            <div class="al-sgv2-qcard" onclick="sgv2Toggle(this)" data-type="yn">
-              <div class="al-sgv2-qcard-row">
-                <div class="al-sgv2-check-wrap"><div class="al-sgv2-check"></div></div>
-                <span class="al-sgv2-qtext">Are you comfortable with local customs and modest dress codes?</span>
-              </div>
-            </div>
-            <div class="al-sgv2-qcard" onclick="sgv2Toggle(this)" data-type="yn">
-              <div class="al-sgv2-qcard-row">
-                <div class="al-sgv2-check-wrap"><div class="al-sgv2-check"></div></div>
-                <span class="al-sgv2-qtext">Can you follow a vegetarian or vegan diet during the program?</span>
+            <div class="al-sg-group">
+              <button class="al-sg-group-head" onclick="toggleSgGroup(this)">
+                <span>Cultural</span>
+                <svg class="al-sg-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="al-sg-group-body">
+                <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgToggleConfig(this)" /></label><span class="al-sg-q-text">Are you comfortable with local customs and modest dress codes?</span></div>
+                <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgToggleConfig(this)" /></label><span class="al-sg-q-text">Can you follow a vegetarian or vegan diet during the program?</span></div>
               </div>
             </div>
 
-            <div class="al-sgv2-sec-label" id="sec-behaviour">Behaviour</div>
-            <div class="al-sgv2-qcard" onclick="sgv2Toggle(this)" data-type="yn">
-              <div class="al-sgv2-qcard-row">
-                <div class="al-sgv2-check-wrap"><div class="al-sgv2-check"></div></div>
-                <span class="al-sgv2-qtext">Are you comfortable working independently without close supervision?</span>
-              </div>
-            </div>
-            <div class="al-sgv2-qcard" onclick="sgv2Toggle(this)" data-type="yn">
-              <div class="al-sgv2-qcard-row">
-                <div class="al-sgv2-check-wrap"><div class="al-sgv2-check"></div></div>
-                <span class="al-sgv2-qtext">Can you work respectfully in a multicultural team?</span>
+            <div class="al-sg-group">
+              <button class="al-sg-group-head" onclick="toggleSgGroup(this)">
+                <span>Behavioural</span>
+                <svg class="al-sg-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="al-sg-group-body">
+                <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgToggleConfig(this)" /></label><span class="al-sg-q-text">Are you comfortable working independently without close supervision?</span></div>
+                <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgToggleConfig(this)" /></label><span class="al-sg-q-text">Can you work respectfully in a multicultural team?</span></div>
               </div>
             </div>
 
-            <div class="al-sgv2-sec-label" id="sec-health">Health &amp; safety</div>
-            <div class="al-sgv2-qcard" onclick="sgv2Toggle(this)" data-type="yn">
-              <div class="al-sgv2-qcard-row">
-                <div class="al-sgv2-check-wrap"><div class="al-sgv2-check"></div></div>
-                <span class="al-sgv2-qtext">Do you have any medical conditions that may affect your participation?</span>
-              </div>
-            </div>
-            <div class="al-sgv2-qcard" onclick="sgv2Toggle(this)" data-type="yn">
-              <div class="al-sgv2-qcard-row">
-                <div class="al-sgv2-check-wrap"><div class="al-sgv2-check"></div></div>
-                <span class="al-sgv2-qtext">Are you comfortable with outdoor physical activity in varying weather?</span>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- OPEN-ENDED question list -->
-          <div class="al-sgv2-list" id="sgv2Panel-oe" style="display:none">
-            <div class="al-sgv2-oe-notice">You read these answers yourself — they don't auto-filter applicants.</div>
-            <div class="al-sgv2-qcard" onclick="sgv2Toggle(this)" data-type="oe">
-              <div class="al-sgv2-qcard-row">
-                <div class="al-sgv2-check-wrap"><div class="al-sgv2-check"></div></div>
-                <span class="al-sgv2-qtext">Tell us about experience or skills relevant to this program.</span>
-              </div>
-            </div>
-            <div class="al-sgv2-qcard" onclick="sgv2Toggle(this)" data-type="oe">
-              <div class="al-sgv2-qcard-row">
-                <div class="al-sgv2-check-wrap"><div class="al-sgv2-check"></div></div>
-                <span class="al-sgv2-qtext">What do you hope to learn or contribute?</span>
-              </div>
-            </div>
-            <div class="al-sgv2-qcard" onclick="sgv2Toggle(this)" data-type="oe">
-              <div class="al-sgv2-qcard-row">
-                <div class="al-sgv2-check-wrap"><div class="al-sgv2-check"></div></div>
-                <span class="al-sgv2-qtext">Any dietary needs or anything else the host should know?</span>
-              </div>
-            </div>
-            <div class="al-sgv2-qcard" onclick="sgv2Toggle(this)" data-type="oe">
-              <div class="al-sgv2-qcard-row">
-                <div class="al-sgv2-check-wrap"><div class="al-sgv2-check"></div></div>
-                <span class="al-sgv2-qtext">Share a link to your work, portfolio or social profile.</span>
+            <div class="al-sg-group">
+              <button class="al-sg-group-head" onclick="toggleSgGroup(this)">
+                <span>Health &amp; safety</span>
+                <svg class="al-sg-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="al-sg-group-body">
+                <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgToggleConfig(this)" /></label><span class="al-sg-q-text">Do you have any medical conditions that may affect your participation?</span></div>
+                <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgToggleConfig(this)" /></label><span class="al-sg-q-text">Are you comfortable with outdoor physical activity in varying weather?</span></div>
               </div>
             </div>
           </div>
 
+          <!-- OPEN-ENDED panel -->
+          <div class="al-sg-tab-panel" id="sgPanel-oe">
+            <div class="al-sg-oe-hint">You read the answers and decide — these don't auto-filter.</div>
+            <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgUpdateSummary()" /></label><span class="al-sg-q-text">Tell us about experience or skills relevant to this program.</span></div>
+            <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgUpdateSummary()" /></label><span class="al-sg-q-text">What do you hope to learn or contribute?</span></div>
+            <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgUpdateSummary()" /></label><span class="al-sg-q-text">Any dietary needs or anything else the host should know?</span></div>
+            <div class="al-sg-q-row"><label class="al-sg-q-check"><input type="checkbox" onchange="sgUpdateSummary()" /></label><span class="al-sg-q-text">Share a link to your work, portfolio or social profile.</span></div>
+          </div>
         </div>
 
         <!-- Section 2: Your own questions -->
@@ -3825,57 +3567,6 @@ function setSgTab(btn, panelId) {
   container.querySelectorAll('.al-sg-tab-panel').forEach(function(p){ p.classList.remove('al-sg-tab-panel--active'); });
   var panel = document.getElementById('sgPanel-' + panelId);
   if (panel) panel.classList.add('al-sg-tab-panel--active');
-}
-
-// ── SGv2 REDESIGNED LIBRARY FUNCTIONS ──────────────────────────
-function sgv2SetType(btn, type) {
-  document.getElementById('sgv2TypeSeg').querySelectorAll('.al-sgv2-type-btn').forEach(function(b){
-    b.classList.remove('al-sgv2-type-btn--active');
-  });
-  btn.classList.add('al-sgv2-type-btn--active');
-  var yn = document.getElementById('sgv2Panel-yn');
-  var oe = document.getElementById('sgv2Panel-oe');
-  var pills = document.getElementById('sgv2SectionPills');
-  if (type === 'yn') {
-    yn.style.display = '';
-    oe.style.display = 'none';
-    pills.style.display = '';
-  } else {
-    yn.style.display = 'none';
-    oe.style.display = '';
-    pills.style.display = 'none';
-  }
-}
-
-function sgv2ScrollSection(sectionId, pill) {
-  document.querySelectorAll('.al-sgv2-sec-pill').forEach(function(p){
-    p.classList.remove('al-sgv2-sec-pill--active');
-  });
-  pill.classList.add('al-sgv2-sec-pill--active');
-  var el = document.getElementById(sectionId);
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-}
-
-function sgv2Toggle(card) {
-  var isAdded = card.classList.contains('al-sgv2-qcard--added');
-  if (isAdded) {
-    card.classList.remove('al-sgv2-qcard--added');
-    var check = card.querySelector('.al-sgv2-check');
-    if (check) check.classList.remove('al-sgv2-check--on');
-  } else {
-    card.classList.add('al-sgv2-qcard--added');
-    var check = card.querySelector('.al-sgv2-check');
-    if (check) check.classList.add('al-sgv2-check--on');
-  }
-  sgUpdateSummary();
-}
-
-function sgv2CfgChip(btn) {
-  var group = btn.closest('.al-sgv2-cfg-chips');
-  group.querySelectorAll('.al-sgv2-cfg-chip').forEach(function(b){
-    b.classList.remove('al-sgv2-cfg-chip--active');
-  });
-  btn.classList.add('al-sgv2-cfg-chip--active');
 }
 
 function sgToggleConfig(checkbox) {
