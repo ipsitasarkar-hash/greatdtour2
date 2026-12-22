@@ -2304,7 +2304,7 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
           </div>
           <label style="display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:13px;color:var(--near-black);cursor:pointer">
             <input type="checkbox" checked style="margin-top:2px;accent-color:var(--orange);flex-shrink:0" />
-            I confirm 6 is the real total group size for every run, including people booked through other channels. I won't run larger groups than this.
+            I confirm the total capacity is the real maximum group size for every run, including people booked through other channels. I won't run larger groups than this.
           </label>
         </div>
       </div>
@@ -2313,18 +2313,16 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
       <div class="step-panel" id="step-6">
 
         <div class="al-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+          <div style="margin-bottom:16px">
             <div class="al-card-title" style="margin:0">Included</div>
-            <span style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--grey-muted)">Show on listing</span>
           </div>
           <div class="al-incl-list" id="inclList">
-            <div class="al-incl-item"><input class="al-incl-text" value="Stay (accommodation on-site)" /><label class="al-incl-show"><input type="checkbox" class="al-incl-cb" checked />Show</label><button class="al-incl-remove" onclick="this.closest('.al-incl-item').remove()">×</button></div>
+            <div class="al-incl-item"><input class="al-incl-text" value="Stay (accommodation on-site)" /><button class="al-incl-remove" onclick="this.closest('.al-incl-item').remove()">×</button></div>
             <!-- Meals row with meal selector -->
             <div class="al-incl-item al-incl-item--meals">
               <div style="flex:1;min-width:0">
                 <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
                   <input class="al-incl-text" id="mealsLabel" value="Meals included" style="flex:1" oninput="updateMealsLabel()" />
-                  <label class="al-incl-show"><input type="checkbox" class="al-incl-cb" checked />Show</label>
                   <button class="al-incl-remove" onclick="this.closest('.al-incl-item').remove()">×</button>
                 </div>
                 <div class="al-meal-chips" id="mealChips">
@@ -2335,9 +2333,9 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
                 </div>
               </div>
             </div>
-            <div class="al-incl-item"><input class="al-incl-text" value="Certified instructor, 1 per 4 volunteers" /><label class="al-incl-show"><input type="checkbox" class="al-incl-cb" checked />Show</label><button class="al-incl-remove" onclick="this.closest('.al-incl-item').remove()">×</button></div>
-            <div class="al-incl-item"><input class="al-incl-text" value="Full scuba gear for all dives" /><label class="al-incl-show"><input type="checkbox" class="al-incl-cb" checked />Show</label><button class="al-incl-remove" onclick="this.closest('.al-incl-item').remove()">×</button></div>
-            <div class="al-incl-item"><input class="al-incl-text" value="Certification on passing" /><label class="al-incl-show"><input type="checkbox" class="al-incl-cb" checked />Show</label><button class="al-incl-remove" onclick="this.closest('.al-incl-item').remove()">×</button></div>
+            <div class="al-incl-item"><input class="al-incl-text" value="Certified instructor, 1 per 4 volunteers" /><button class="al-incl-remove" onclick="this.closest('.al-incl-item').remove()">×</button></div>
+            <div class="al-incl-item"><input class="al-incl-text" value="Full scuba gear for all dives" /><button class="al-incl-remove" onclick="this.closest('.al-incl-item').remove()">×</button></div>
+            <div class="al-incl-item"><input class="al-incl-text" value="Certification on passing" /><button class="al-incl-remove" onclick="this.closest('.al-incl-item').remove()">×</button></div>
           </div>
           <div style="margin-bottom:12px">
             <span style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--grey-muted);display:block;margin-bottom:8px">Quick add</span>
@@ -3497,7 +3495,7 @@ function quickAddIncl(val) {
   var list = document.getElementById('inclList');
   var item = document.createElement('div');
   item.className = 'al-incl-item';
-  item.innerHTML = '<input class="al-incl-text" value="' + val + '" placeholder="Enter inclusion…" /><label class="al-incl-show"><input type="checkbox" class="al-incl-cb" checked />Show</label><button class="al-incl-remove" onclick="this.closest(\'.al-incl-item\').remove()">×</button>';
+  item.innerHTML = '<input class="al-incl-text" value="' + val + '" placeholder="Enter inclusion…" /><button class="al-incl-remove" onclick="this.closest(\'.al-incl-item\').remove()">×</button>';
   list.appendChild(item);
   item.querySelector('input.al-incl-text').focus();
 }
