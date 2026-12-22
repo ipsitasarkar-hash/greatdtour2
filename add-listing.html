@@ -1439,6 +1439,41 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
 }
 .al-pkg-meal-row:last-child { border-bottom: none; }
 .al-pkg-meal-label { font-size: 13px; font-weight: 500; color: var(--near-black); }
+/* Meal blocks (Breakfast / Lunch / Dinner) */
+.al-pkg-meal-block {
+  border: 1px solid #f0f0f0; border-radius: 8px; overflow: hidden; margin-bottom: 10px;
+}
+.al-pkg-meal-block:last-child { margin-bottom: 0; }
+.al-pkg-meal-block-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px; background: #f9fafb;
+}
+.al-pkg-meal-title {
+  font-family: var(--font-sans); font-size: 14px; font-weight: 700; color: var(--near-black);
+}
+.al-pkg-meal-block-body {
+  padding: 8px 14px 12px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.al-pkg-meal-subrow {
+  display: flex; align-items: center; gap: 10px; padding: 5px 0;
+}
+.al-pkg-meal-diet-label {
+  font-size: 12px; font-weight: 600; color: #6b7280;
+  min-width: 56px; flex-shrink: 0;
+}
+/* Activity blocks */
+.al-pkg-activity-block {
+  background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px;
+  padding: 12px 14px; margin-bottom: 10px;
+}
+.al-pkg-activity-block:last-child { margin-bottom: 0; }
+/* Add-on blocks */
+.al-pkg-addon-block {
+  background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px;
+  padding: 12px 14px; margin-bottom: 10px;
+}
+.al-pkg-addon-block:last-child { margin-bottom: 0; }
 /* Transport row */
 .al-pkg-transport-row {
   display: flex; align-items: center; gap: 8px; padding: 8px 0;
@@ -2577,6 +2612,16 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
                 <button class="al-pkg-row-remove" onclick="pkgRemoveRoom(this)">×</button>
               </div>
               <div class="al-pkg-room-detail">
+                <!-- Pricing first -->
+                <div class="al-pkg-pricing-row">
+                  <button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgPricingSelect(this,'r1-accom')">Included in base price</button>
+                  <button class="al-pkg-incl-btn" onclick="pkgPricingSelect(this,'r1-accom')">Extra cost</button>
+                  <div class="al-pkg-extra-wrap" id="extraWrap_r1-accom">
+                    <input type="number" class="al-pkg-extra-input" id="extraAmt_r1-accom" placeholder="0" oninput="tryItRefresh()" />
+                    <span style="font-size:11px;color:var(--grey-muted);margin-left:4px">per person + 18% GST</span>
+                  </div>
+                </div>
+                <!-- Then sleeps / count -->
                 <div class="al-pkg-room-detail-row">
                   <span class="al-pkg-room-label">Sleeps <span class="al-pkg-room-hint">(beds in one room)</span></span>
                   <div class="al-stepper al-stepper--sm">
@@ -2593,14 +2638,6 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
                     <button class="al-stepper-btn" onclick="stepperChange('rCount_r1',1);pkgRoomSleepsChange()">+</button>
                   </div>
                 </div>
-                <div class="al-pkg-pricing-row">
-                  <button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgPricingSelect(this,'r1-accom')">Included in base price</button>
-                  <button class="al-pkg-incl-btn" onclick="pkgPricingSelect(this,'r1-accom')">Extra cost</button>
-                  <div class="al-pkg-extra-wrap" id="extraWrap_r1-accom">
-                    <input type="number" class="al-pkg-extra-input" id="extraAmt_r1-accom" placeholder="0" oninput="tryItRefresh()" />
-                    <span style="font-size:11px;color:rgba(255,255,255,0.5);margin-left:4px">per person + 18% GST</span>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
@@ -2612,26 +2649,101 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
         <!-- 3. Meals -->
         <div class="al-card">
           <div class="al-pkg-section-num">3</div>
-          <div class="al-card-title" style="margin-bottom:12px">Meals</div>
-          <div class="al-pkg-meal-row">
-            <span class="al-pkg-meal-label">Veg</span>
-            <div class="al-pkg-pricing-row" style="margin:0;padding:0;border:none">
-              <button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgPricingSelect(this,'meal-veg')">Included</button>
-              <button class="al-pkg-incl-btn" onclick="pkgPricingSelect(this,'meal-veg')">Extra cost</button>
-              <div class="al-pkg-extra-wrap" id="extraWrap_meal-veg">
-                <input type="number" class="al-pkg-extra-input" id="extraAmt_meal-veg" placeholder="0" oninput="tryItRefresh()" />
-                <span style="font-size:11px;color:var(--grey-muted);margin-left:4px">per person + 18% GST</span>
+          <div class="al-card-title" style="margin-bottom:4px">Meals <span class="al-pkg-section-sub">optional</span></div>
+          <p class="al-hint" style="margin-bottom:16px">Set each meal type you offer. For each one, choose Veg and / or Non-veg and whether it's included or costs extra.</p>
+
+          <!-- Breakfast -->
+          <div class="al-pkg-meal-block">
+            <div class="al-pkg-meal-block-head">
+              <span class="al-pkg-meal-title">Breakfast</span>
+              <label class="al-switch" style="transform:scale(0.8)"><input type="checkbox" id="mealBreakfastOn" checked onchange="pkgMealToggle('breakfast',this.checked)" /><span class="al-switch-track"></span></label>
+            </div>
+            <div class="al-pkg-meal-block-body" id="mealBreakfastBody">
+              <div class="al-pkg-meal-subrow">
+                <span class="al-pkg-meal-diet-label">Veg</span>
+                <div class="al-pkg-pricing-row" style="margin:0;padding:0;border:none;flex:1">
+                  <button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgPricingSelect(this,'meal-breakfast-veg')">Included</button>
+                  <button class="al-pkg-incl-btn" onclick="pkgPricingSelect(this,'meal-breakfast-veg')">Extra cost</button>
+                  <div class="al-pkg-extra-wrap" id="extraWrap_meal-breakfast-veg">
+                    <input type="number" class="al-pkg-extra-input" id="extraAmt_meal-breakfast-veg" placeholder="0" oninput="tryItRefresh()" />
+                    <span style="font-size:11px;color:var(--grey-muted);margin-left:4px">per person</span>
+                  </div>
+                </div>
+              </div>
+              <div class="al-pkg-meal-subrow">
+                <span class="al-pkg-meal-diet-label">Non-veg</span>
+                <div class="al-pkg-pricing-row" style="margin:0;padding:0;border:none;flex:1">
+                  <button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgPricingSelect(this,'meal-breakfast-nv')">Included</button>
+                  <button class="al-pkg-incl-btn" onclick="pkgPricingSelect(this,'meal-breakfast-nv')">Extra cost</button>
+                  <div class="al-pkg-extra-wrap" id="extraWrap_meal-breakfast-nv">
+                    <input type="number" class="al-pkg-extra-input" id="extraAmt_meal-breakfast-nv" placeholder="0" oninput="tryItRefresh()" />
+                    <span style="font-size:11px;color:var(--grey-muted);margin-left:4px">per person</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-          <div class="al-pkg-meal-row">
-            <span class="al-pkg-meal-label">Non-veg</span>
-            <div class="al-pkg-pricing-row" style="margin:0;padding:0;border:none">
-              <button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgPricingSelect(this,'meal-nonveg')">Included</button>
-              <button class="al-pkg-incl-btn" onclick="pkgPricingSelect(this,'meal-nonveg')">Extra cost</button>
-              <div class="al-pkg-extra-wrap" id="extraWrap_meal-nonveg">
-                <input type="number" class="al-pkg-extra-input" id="extraAmt_meal-nonveg" placeholder="0" oninput="tryItRefresh()" />
-                <span style="font-size:11px;color:var(--grey-muted);margin-left:4px">per person + 18% GST</span>
+
+          <!-- Lunch -->
+          <div class="al-pkg-meal-block">
+            <div class="al-pkg-meal-block-head">
+              <span class="al-pkg-meal-title">Lunch</span>
+              <label class="al-switch" style="transform:scale(0.8)"><input type="checkbox" id="mealLunchOn" checked onchange="pkgMealToggle('lunch',this.checked)" /><span class="al-switch-track"></span></label>
+            </div>
+            <div class="al-pkg-meal-block-body" id="mealLunchBody">
+              <div class="al-pkg-meal-subrow">
+                <span class="al-pkg-meal-diet-label">Veg</span>
+                <div class="al-pkg-pricing-row" style="margin:0;padding:0;border:none;flex:1">
+                  <button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgPricingSelect(this,'meal-lunch-veg')">Included</button>
+                  <button class="al-pkg-incl-btn" onclick="pkgPricingSelect(this,'meal-lunch-veg')">Extra cost</button>
+                  <div class="al-pkg-extra-wrap" id="extraWrap_meal-lunch-veg">
+                    <input type="number" class="al-pkg-extra-input" id="extraAmt_meal-lunch-veg" placeholder="0" oninput="tryItRefresh()" />
+                    <span style="font-size:11px;color:var(--grey-muted);margin-left:4px">per person</span>
+                  </div>
+                </div>
+              </div>
+              <div class="al-pkg-meal-subrow">
+                <span class="al-pkg-meal-diet-label">Non-veg</span>
+                <div class="al-pkg-pricing-row" style="margin:0;padding:0;border:none;flex:1">
+                  <button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgPricingSelect(this,'meal-lunch-nv')">Included</button>
+                  <button class="al-pkg-incl-btn" onclick="pkgPricingSelect(this,'meal-lunch-nv')">Extra cost</button>
+                  <div class="al-pkg-extra-wrap" id="extraWrap_meal-lunch-nv">
+                    <input type="number" class="al-pkg-extra-input" id="extraAmt_meal-lunch-nv" placeholder="0" oninput="tryItRefresh()" />
+                    <span style="font-size:11px;color:var(--grey-muted);margin-left:4px">per person</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dinner -->
+          <div class="al-pkg-meal-block">
+            <div class="al-pkg-meal-block-head">
+              <span class="al-pkg-meal-title">Dinner</span>
+              <label class="al-switch" style="transform:scale(0.8)"><input type="checkbox" id="mealDinnerOn" checked onchange="pkgMealToggle('dinner',this.checked)" /><span class="al-switch-track"></span></label>
+            </div>
+            <div class="al-pkg-meal-block-body" id="mealDinnerBody">
+              <div class="al-pkg-meal-subrow">
+                <span class="al-pkg-meal-diet-label">Veg</span>
+                <div class="al-pkg-pricing-row" style="margin:0;padding:0;border:none;flex:1">
+                  <button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgPricingSelect(this,'meal-dinner-veg')">Included</button>
+                  <button class="al-pkg-incl-btn" onclick="pkgPricingSelect(this,'meal-dinner-veg')">Extra cost</button>
+                  <div class="al-pkg-extra-wrap" id="extraWrap_meal-dinner-veg">
+                    <input type="number" class="al-pkg-extra-input" id="extraAmt_meal-dinner-veg" placeholder="0" oninput="tryItRefresh()" />
+                    <span style="font-size:11px;color:var(--grey-muted);margin-left:4px">per person</span>
+                  </div>
+                </div>
+              </div>
+              <div class="al-pkg-meal-subrow">
+                <span class="al-pkg-meal-diet-label">Non-veg</span>
+                <div class="al-pkg-pricing-row" style="margin:0;padding:0;border:none;flex:1">
+                  <button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgPricingSelect(this,'meal-dinner-nv')">Included</button>
+                  <button class="al-pkg-incl-btn" onclick="pkgPricingSelect(this,'meal-dinner-nv')">Extra cost</button>
+                  <div class="al-pkg-extra-wrap" id="extraWrap_meal-dinner-nv">
+                    <input type="number" class="al-pkg-extra-input" id="extraAmt_meal-dinner-nv" placeholder="0" oninput="tryItRefresh()" />
+                    <span style="font-size:11px;color:var(--grey-muted);margin-left:4px">per person</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -2653,6 +2765,16 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
                 <button class="al-pkg-row-remove" onclick="this.closest('.al-pkg-room-block').remove()">×</button>
               </div>
               <div class="al-pkg-room-detail">
+                <!-- Pricing first -->
+                <div class="al-pkg-pricing-row">
+                  <button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgPricingSelect(this,'t1-transport')">Included</button>
+                  <button class="al-pkg-incl-btn" onclick="pkgPricingSelect(this,'t1-transport')">Extra cost</button>
+                  <div class="al-pkg-extra-wrap" id="extraWrap_t1-transport">
+                    <input type="number" class="al-pkg-extra-input" id="extraAmt_t1-transport" placeholder="0" oninput="tryItRefresh()" />
+                    <span style="font-size:11px;color:var(--grey-muted);margin-left:4px">per person + 18% GST</span>
+                  </div>
+                </div>
+                <!-- Then seats / count -->
                 <div class="al-pkg-room-detail-row">
                   <span class="al-pkg-room-label">Seats per vehicle</span>
                   <div class="al-stepper al-stepper--sm">
@@ -2669,23 +2791,83 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
                     <button class="al-stepper-btn" onclick="stepperChange('tCount_t1',1)">+</button>
                   </div>
                 </div>
-                <div class="al-pkg-pricing-row">
-                  <button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgPricingSelect(this,'t1-transport')">Included</button>
-                  <button class="al-pkg-incl-btn" onclick="pkgPricingSelect(this,'t1-transport')">Extra cost</button>
-                  <div class="al-pkg-extra-wrap" id="extraWrap_t1-transport">
-                    <input type="number" class="al-pkg-extra-input" id="extraAmt_t1-transport" placeholder="0" oninput="tryItRefresh()" />
-                    <span style="font-size:11px;color:var(--grey-muted);margin-left:4px">per person + 18% GST</span>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
           <button class="al-add-btn" style="margin-top:8px" onclick="pkgAddTransport()">+ Add vehicle type</button>
         </div>
 
-        <!-- 5. Discounts -->
+        <!-- 5. Activities -->
         <div class="al-card">
           <div class="al-pkg-section-num">5</div>
+          <div class="al-card-title" style="margin-bottom:4px">Activities <span class="al-pkg-section-sub">optional</span></div>
+          <p class="al-hint" style="margin-bottom:12px">Activities that happen on a fixed schedule as part of the experience. Each activity has limited slots — set how many are available per run.</p>
+          <div id="activityList">
+            <div class="al-pkg-activity-block" data-id="a1">
+              <div class="al-pkg-room-top">
+                <input class="al-pkg-room-name-input" value="Kayaking session" placeholder="Activity name" />
+                <button class="al-pkg-row-remove" onclick="this.closest('.al-pkg-activity-block').remove()">×</button>
+              </div>
+              <div class="al-pkg-room-detail">
+                <div class="al-pkg-pricing-row">
+                  <button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgPricingSelect(this,'a1-act')">Included</button>
+                  <button class="al-pkg-incl-btn" onclick="pkgPricingSelect(this,'a1-act')">Extra cost</button>
+                  <div class="al-pkg-extra-wrap" id="extraWrap_a1-act">
+                    <input type="number" class="al-pkg-extra-input" id="extraAmt_a1-act" placeholder="0" oninput="tryItRefresh()" />
+                    <span style="font-size:11px;color:var(--grey-muted);margin-left:4px">per person + 18% GST</span>
+                  </div>
+                </div>
+                <div class="al-pkg-room-detail-row">
+                  <span class="al-pkg-room-label">Slots available per run</span>
+                  <div class="al-stepper al-stepper--sm">
+                    <button class="al-stepper-btn" onclick="stepperChange('aSlots_a1',-1)">−</button>
+                    <span class="al-stepper-val" id="aSlots_a1">6</span>
+                    <button class="al-stepper-btn" onclick="stepperChange('aSlots_a1',1)">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="al-add-btn" style="margin-top:8px" onclick="pkgAddActivity()">+ Add activity</button>
+        </div>
+
+        <!-- 6. Add-ons -->
+        <div class="al-card">
+          <div class="al-pkg-section-num">6</div>
+          <div class="al-card-title" style="margin-bottom:4px">Add-ons <span class="al-pkg-section-sub">optional</span></div>
+          <p class="al-hint" style="margin-bottom:12px">Extras guests can choose to purchase at booking — gear rental, upgrades, special experiences. These are always at extra cost.</p>
+          <div id="addonList">
+            <div class="al-pkg-addon-block" data-id="ad1">
+              <div class="al-pkg-room-top">
+                <input class="al-pkg-room-name-input" value="Equipment rental" placeholder="Add-on name" />
+                <button class="al-pkg-row-remove" onclick="this.closest('.al-pkg-addon-block').remove()">×</button>
+              </div>
+              <div class="al-pkg-room-detail">
+                <div class="al-pkg-room-detail-row">
+                  <span class="al-pkg-room-label">Price per person</span>
+                  <div style="position:relative;display:flex;align-items:center;gap:8px">
+                    <span style="font-size:13px;color:var(--grey-muted)">₹</span>
+                    <input type="number" class="al-pkg-extra-input" id="addonAmt_ad1" placeholder="0" style="width:90px;display:inline-block" oninput="tryItRefresh()" />
+                    <span style="font-size:11px;color:var(--grey-muted)">+ 18% GST</span>
+                  </div>
+                </div>
+                <div class="al-pkg-room-detail-row">
+                  <span class="al-pkg-room-label">Units available per run</span>
+                  <div class="al-stepper al-stepper--sm">
+                    <button class="al-stepper-btn" onclick="stepperChange('adUnits_ad1',-1)">−</button>
+                    <span class="al-stepper-val" id="adUnits_ad1">6</span>
+                    <button class="al-stepper-btn" onclick="stepperChange('adUnits_ad1',1)">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="al-add-btn" style="margin-top:8px" onclick="pkgAddAddon()">+ Add add-on</button>
+        </div>
+
+        <!-- 7. Discounts -->
+        <div class="al-card">
+          <div class="al-pkg-section-num">7</div>
           <div class="al-card-title" style="margin-bottom:4px">Discounts</div>
           <p class="al-hint" style="margin-bottom:12px">You fund these. They don't stack — the guest gets the best one. GDT coupons can apply on top, paid by GDT.</p>
           <div class="al-pkg-discount-row">
@@ -3059,7 +3241,7 @@ function toggleAccordion(head) {
 }
 
 // ── STEPPERS ───────────────────────────────────────────────
-var stepperMins = {days:1, hours:1, nights:1, hoursDay:1, daysWeek:1, minStay:1, minRun:1, capacity:1, minBook:1, maxBook:1, gdt_seats:1, decideDays:1, tryParty:1, roomSleeps1:1, roomCount1:1, actCount1:1, rSleeps_r1:1, rCount_r1:1, tSeats_t1:1, tCount_t1:1};
+var stepperMins = {days:1, hours:1, nights:1, hoursDay:1, daysWeek:1, minStay:1, minRun:1, capacity:1, minBook:1, maxBook:1, gdt_seats:1, decideDays:1, tryParty:1, roomSleeps1:1, roomCount1:1, actCount1:1, rSleeps_r1:1, rCount_r1:1, tSeats_t1:1, tCount_t1:1, aSlots_a1:1, adUnits_ad1:1};
 function stepperChange(id, delta) {
   var el = document.getElementById(id);
   var val = parseInt(el.textContent, 10) + delta;
@@ -3399,6 +3581,14 @@ function pkgAddRoom() {
       '<button class="al-pkg-row-remove" onclick="pkgRemoveRoom(this)">\u00d7</button>' +
     '</div>' +
     '<div class="al-pkg-room-detail">' +
+      '<div class="al-pkg-pricing-row">' +
+        '<button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgPricingSelect(this,\'' + extraKey + '\')">Included in base price</button>' +
+        '<button class="al-pkg-incl-btn" onclick="pkgPricingSelect(this,\'' + extraKey + '\')">Extra cost</button>' +
+        '<div class="al-pkg-extra-wrap" id="extraWrap_' + extraKey + '">' +
+          '<input type="number" class="al-pkg-extra-input" id="extraAmt_' + extraKey + '" placeholder="0" oninput="tryItRefresh()" />' +
+          '<span style="font-size:11px;color:var(--grey-muted);margin-left:4px">per person + 18% GST</span>' +
+        '</div>' +
+      '</div>' +
       '<div class="al-pkg-room-detail-row">' +
         '<span class="al-pkg-room-label">Sleeps <span class="al-pkg-room-hint">(beds in one room)</span></span>' +
         '<div class="al-stepper al-stepper--sm">' +
@@ -3413,14 +3603,6 @@ function pkgAddRoom() {
           '<button class="al-stepper-btn" onclick="stepperChange(\'' + countId + '\',-1);pkgRoomSleepsChange()">−</button>' +
           '<span class="al-stepper-val" id="' + countId + '">1</span>' +
           '<button class="al-stepper-btn" onclick="stepperChange(\'' + countId + '\',1);pkgRoomSleepsChange()">+</button>' +
-        '</div>' +
-      '</div>' +
-      '<div class="al-pkg-pricing-row">' +
-        '<button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgPricingSelect(this,\'' + extraKey + '\')">Included in base price</button>' +
-        '<button class="al-pkg-incl-btn" onclick="pkgPricingSelect(this,\'' + extraKey + '\')">Extra cost</button>' +
-        '<div class="al-pkg-extra-wrap" id="extraWrap_' + extraKey + '">' +
-          '<input type="number" class="al-pkg-extra-input" id="extraAmt_' + extraKey + '" placeholder="0" oninput="tryItRefresh()" />' +
-          '<span style="font-size:11px;color:rgba(255,255,255,0.5);margin-left:4px">per person + 18% GST</span>' +
         '</div>' +
       '</div>' +
     '</div>';
@@ -3462,6 +3644,14 @@ function pkgAddTransport() {
       '<button class="al-pkg-row-remove" onclick="this.closest(\'.al-pkg-room-block\').remove()">\u00d7</button>' +
     '</div>' +
     '<div class="al-pkg-room-detail">' +
+      '<div class="al-pkg-pricing-row">' +
+        '<button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgPricingSelect(this,\'' + extraKey + '\')">Included</button>' +
+        '<button class="al-pkg-incl-btn" onclick="pkgPricingSelect(this,\'' + extraKey + '\')">Extra cost</button>' +
+        '<div class="al-pkg-extra-wrap" id="extraWrap_' + extraKey + '">' +
+          '<input type="number" class="al-pkg-extra-input" id="extraAmt_' + extraKey + '" placeholder="0" oninput="tryItRefresh()" />' +
+          '<span style="font-size:11px;color:var(--grey-muted);margin-left:4px">per person + 18% GST</span>' +
+        '</div>' +
+      '</div>' +
       '<div class="al-pkg-room-detail-row">' +
         '<span class="al-pkg-room-label">Seats per vehicle</span>' +
         '<div class="al-stepper al-stepper--sm">' +
@@ -3478,6 +3668,33 @@ function pkgAddTransport() {
           '<button class="al-stepper-btn" onclick="stepperChange(\'' + countId + '\',1)">+</button>' +
         '</div>' +
       '</div>' +
+    '</div>';
+  stepperMins[seatsId] = 1;
+  stepperMins[countId] = 1;
+  document.getElementById('transportList').appendChild(div);
+}
+
+// ── Meal toggle (show/hide body) ──────────────────────────
+function pkgMealToggle(meal, on) {
+  var body = document.getElementById('meal' + meal.charAt(0).toUpperCase() + meal.slice(1) + 'Body');
+  if (body) body.style.display = on ? '' : 'none';
+}
+
+// ── Add Activity ───────────────────────────────────────────
+var _actIdSeq = 2;
+function pkgAddActivity() {
+  var aid = 'a' + (_actIdSeq++);
+  var slotsId = 'aSlots_' + aid;
+  var extraKey = aid + '-act';
+  var div = document.createElement('div');
+  div.className = 'al-pkg-activity-block';
+  div.dataset.id = aid;
+  div.innerHTML =
+    '<div class="al-pkg-room-top">' +
+      '<input class="al-pkg-room-name-input" value="Activity ' + aid + '" placeholder="Activity name" />' +
+      '<button class="al-pkg-row-remove" onclick="this.closest(\'.al-pkg-activity-block\').remove()">\u00d7</button>' +
+    '</div>' +
+    '<div class="al-pkg-room-detail">' +
       '<div class="al-pkg-pricing-row">' +
         '<button class="al-pkg-incl-btn al-pkg-incl-btn--active" onclick="pkgPricingSelect(this,\'' + extraKey + '\')">Included</button>' +
         '<button class="al-pkg-incl-btn" onclick="pkgPricingSelect(this,\'' + extraKey + '\')">Extra cost</button>' +
@@ -3486,10 +3703,52 @@ function pkgAddTransport() {
           '<span style="font-size:11px;color:var(--grey-muted);margin-left:4px">per person + 18% GST</span>' +
         '</div>' +
       '</div>' +
+      '<div class="al-pkg-room-detail-row">' +
+        '<span class="al-pkg-room-label">Slots available per run</span>' +
+        '<div class="al-stepper al-stepper--sm">' +
+          '<button class="al-stepper-btn" onclick="stepperChange(\'' + slotsId + '\',-1)">−</button>' +
+          '<span class="al-stepper-val" id="' + slotsId + '">6</span>' +
+          '<button class="al-stepper-btn" onclick="stepperChange(\'' + slotsId + '\',1)">+</button>' +
+        '</div>' +
+      '</div>' +
     '</div>';
-  stepperMins[seatsId] = 1;
-  stepperMins[countId] = 1;
-  document.getElementById('transportList').appendChild(div);
+  stepperMins[slotsId] = 1;
+  document.getElementById('activityList').appendChild(div);
+}
+
+// ── Add Add-on ─────────────────────────────────────────────
+var _addonIdSeq = 2;
+function pkgAddAddon() {
+  var adid = 'ad' + (_addonIdSeq++);
+  var unitsId = 'adUnits_' + adid;
+  var div = document.createElement('div');
+  div.className = 'al-pkg-addon-block';
+  div.dataset.id = adid;
+  div.innerHTML =
+    '<div class="al-pkg-room-top">' +
+      '<input class="al-pkg-room-name-input" value="Add-on ' + adid + '" placeholder="Add-on name" />' +
+      '<button class="al-pkg-row-remove" onclick="this.closest(\'.al-pkg-addon-block\').remove()">\u00d7</button>' +
+    '</div>' +
+    '<div class="al-pkg-room-detail">' +
+      '<div class="al-pkg-room-detail-row">' +
+        '<span class="al-pkg-room-label">Price per person</span>' +
+        '<div style="display:flex;align-items:center;gap:8px">' +
+          '<span style="font-size:13px;color:var(--grey-muted)">₹</span>' +
+          '<input type="number" class="al-pkg-extra-input" id="addonAmt_' + adid + '" placeholder="0" style="width:90px;display:inline-block" oninput="tryItRefresh()" />' +
+          '<span style="font-size:11px;color:var(--grey-muted)">+ 18% GST</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="al-pkg-room-detail-row">' +
+        '<span class="al-pkg-room-label">Units available per run</span>' +
+        '<div class="al-stepper al-stepper--sm">' +
+          '<button class="al-stepper-btn" onclick="stepperChange(\'' + unitsId + '\',-1)">−</button>' +
+          '<span class="al-stepper-val" id="' + unitsId + '">6</span>' +
+          '<button class="al-stepper-btn" onclick="stepperChange(\'' + unitsId + '\',1)">+</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  stepperMins[unitsId] = 1;
+  document.getElementById('addonList').appendChild(div);
 }
 
 // ── Try-it simulator ───────────────────────────────────────
