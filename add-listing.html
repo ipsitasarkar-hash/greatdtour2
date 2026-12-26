@@ -3638,66 +3638,56 @@ function catDdFilter(which) {
   var query = inp.value.trim().toLowerCase();
   clr.style.display = query ? '' : 'none';
 
-  // Build deduped tag list
-  var tagMap = _getTagMap(); // { label: [cats...] }
+  var groups = _getTags();
+  var tagMap = _getTagMap();
   var html = '';
   var anyItem = false;
 
-  // When no query, group by first category for organised display
-  if (!query) {
-    var groups = _getTags();
+  if (isPrimary) {
+    // PRIMARY: show every tag×group combination — host must pick the specific context.
+    // Group by category heading. Within each group, each tag is a distinct row.
+    groups.forEach(function(g) {
+      var groupItems = '';
+      g.tags.forEach(function(t) {
+        if (query && !t.toLowerCase().includes(query)) return;
+        var isSelected = catPrimary && catPrimary.label === t && catPrimary.cat === g.cat;
+        var cls = 'al-cat-dd-item' + (isSelected ? ' al-cat-dd-item--selected' : '');
+        var checkmark = isSelected ? ' ✓' : '';
+        var onclick = 'catDdSelectPrimary(this, \'' + t.replace(/'/g, "\\'") + '\', \'' + g.cat.replace(/'/g, "\\'") + '\')';
+        groupItems += '<button class="' + cls + '" onclick="' + onclick + '">'
+          + t + checkmark
+          + '<span class="al-cat-dd-item-cat">' + g.cat + '</span>'
+          + '</button>';
+        anyItem = true;
+      });
+      if (groupItems) html += '<div class="al-cat-dd-group-label">' + g.cat + '</div>' + groupItems;
+    });
+  } else {
+    // SECONDARY: deduplicated — host just wants to add a tag, not assign a context.
     var seen = {};
     groups.forEach(function(g) {
       var groupItems = '';
       g.tags.forEach(function(t) {
+        if (query && !t.toLowerCase().includes(query)) return;
+        if (catPrimary && catPrimary.label === t) return; // exclude primary tag
         if (seen[t]) return;
-        // For secondary, exclude the current primary
-        if (!isPrimary && catPrimary && catPrimary.label === t) return;
         seen[t] = true;
         var allCats = tagMap[t] || [g.cat];
-        var isSelected = isPrimary
-          ? (catPrimary && catPrimary.label === t)
-          : catSecondary.some(function(s){ return s.label === t; });
+        var isSelected = catSecondary.some(function(s){ return s.label === t; });
         var cls = 'al-cat-dd-item' + (isSelected ? ' al-cat-dd-item--selected' : '');
         var checkmark = isSelected ? ' ✓' : '';
-        var catHint = allCats.length > 1 ? allCats.slice(0,2).join(', ') + (allCats.length > 2 ? '…' : '') : allCats[0];
-        var onclick = isPrimary
-          ? 'catDdSelectPrimary(this, \'' + t.replace(/'/g, "\\'") + '\', \'' + g.cat.replace(/'/g, "\\'") + '\')'
-          : 'catDdSelectSec(this, \'' + t.replace(/'/g, "\\'") + '\', \'' + g.cat.replace(/'/g, "\\'") + '\')';
+        var catHint = allCats.length > 1
+          ? allCats.slice(0, 2).join(', ') + (allCats.length > 2 ? '…' : '')
+          : allCats[0];
+        var onclick = 'catDdSelectSec(this, \'' + t.replace(/'/g, "\\'") + '\', \'' + g.cat.replace(/'/g, "\\'") + '\')';
         groupItems += '<button class="' + cls + '" onclick="' + onclick + '">'
           + t + checkmark
           + '<span class="al-cat-dd-item-cat">' + catHint + '</span>'
           + '</button>';
         anyItem = true;
       });
-      if (groupItems) {
-        html += '<div class="al-cat-dd-group-label">' + g.cat + '</div>' + groupItems;
-      }
-    });
-  } else {
-    // Search: match any tag by name, deduplicated
-    var seen2 = {};
-    Object.keys(tagMap).forEach(function(t) {
-      if (!t.toLowerCase().includes(query)) return;
-      if (seen2[t]) return;
-      if (!isPrimary && catPrimary && catPrimary.label === t) return;
-      seen2[t] = true;
-      var allCats = tagMap[t];
-      var isSelected = isPrimary
-        ? (catPrimary && catPrimary.label === t)
-        : catSecondary.some(function(s){ return s.label === t; });
-      var cls = 'al-cat-dd-item' + (isSelected ? ' al-cat-dd-item--selected' : '');
-      var checkmark = isSelected ? ' ✓' : '';
-      var catHint = allCats.length > 1 ? allCats.slice(0,2).join(', ') + (allCats.length > 2 ? '…' : '') : allCats[0];
-      var firstCat = allCats[0];
-      var onclick = isPrimary
-        ? 'catDdSelectPrimary(this, \'' + t.replace(/'/g, "\\'") + '\', \'' + firstCat.replace(/'/g, "\\'") + '\')'
-        : 'catDdSelectSec(this, \'' + t.replace(/'/g, "\\'") + '\', \'' + firstCat.replace(/'/g, "\\'") + '\')';
-      html += '<button class="' + cls + '" onclick="' + onclick + '">'
-        + t + checkmark
-        + '<span class="al-cat-dd-item-cat">' + catHint + '</span>'
-        + '</button>';
-      anyItem = true;
+      if (groupItems && !query) html += '<div class="al-cat-dd-group-label">' + g.cat + '</div>' + groupItems;
+      else if (groupItems) html += groupItems; // flat list when searching
     });
   }
 
@@ -3733,8 +3723,8 @@ document.addEventListener('click', function(e) {
 
 // Select primary from dropdown
 function catDdSelectPrimary(btn, label, cat) {
-  if (catPrimary && catPrimary.label === label) {
-    // Deselect
+  if (catPrimary && catPrimary.label === label && catPrimary.cat === cat) {
+    // Deselect if same tag+group clicked again
     catPrimary = null;
     _renderPrimaryDisplay();
     catDdClear('primary');
@@ -3817,18 +3807,20 @@ function catOpenModal(which) {
   var title = isPrimary ? 'Choose a primary experience' : 'Add secondary experiences';
 
   var groups = _getTags();
+  var tagMap = _getTagMap();
   var bodyHtml = '';
+
   groups.forEach(function(g) {
     var chipsHtml = '';
     g.tags.forEach(function(t) {
-      if (!isPrimary && catPrimary && catPrimary.label === t) return; // skip primary in secondary modal
+      if (!isPrimary && catPrimary && catPrimary.label === t) return;
       var cls = 'al-cat-modal-chip';
-      if (isPrimary && catPrimary && catPrimary.label === t) {
-        cls += ' al-cat-modal-chip--primary';
-      } else if (!isPrimary && catSecondary.some(function(s){ return s.label === t; })) {
-        cls += ' al-cat-modal-chip--selected';
-      } else if (!isPrimary && catSecondary.length >= SEC_MAX && !catSecondary.some(function(s){ return s.label === t; })) {
-        cls += ' al-cat-modal-chip--disabled';
+      if (isPrimary) {
+        // Each tag×group is a unique selectable option
+        if (catPrimary && catPrimary.label === t && catPrimary.cat === g.cat) cls += ' al-cat-modal-chip--primary';
+      } else {
+        if (catSecondary.some(function(s){ return s.label === t; })) cls += ' al-cat-modal-chip--selected';
+        else if (catSecondary.length >= SEC_MAX) cls += ' al-cat-modal-chip--disabled';
       }
       var onclick = isPrimary
         ? 'catModalSelectPrimary(\'' + t.replace(/'/g, "\\'") + '\', \'' + g.cat.replace(/'/g, "\\'") + '\')'
@@ -3869,14 +3861,16 @@ function catCloseModal() {
 }
 
 function catModalSelectPrimary(label, cat) {
-  catPrimary = (catPrimary && catPrimary.label === label) ? null : { label: label, cat: cat };
-  catSecondary = catSecondary.filter(function(s){ return s.label !== label; });
+  if (catPrimary && catPrimary.label === label && catPrimary.cat === cat) {
+    catPrimary = null;
+  } else {
+    catPrimary = { label: label, cat: cat };
+    catSecondary = catSecondary.filter(function(s){ return s.label !== label; });
+  }
   _renderPrimaryDisplay();
   _renderSecDisplay();
   catSecUpdateCounter();
-  // Re-render modal chips
   catCloseModal();
-  if (catPrimary) catOpenModal('primary'); // reopen to show checkmark (optional) — skip for simplicity
 }
 
 function catModalToggleSec(label, cat) {
