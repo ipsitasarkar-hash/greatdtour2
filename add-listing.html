@@ -2081,24 +2081,36 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
         </div>
 
         <!-- Hidden tag data store (not rendered) -->
+        <!-- Each tag is listed under every group it belongs to. JS deduplicates by label in the dropdown. -->
         <div id="catDataPaid" style="display:none">
-          <div data-cat="Adventure">Trekking,Rafting,Paragliding,Rock climbing,Camping,Scuba &amp; snorkelling,Surfing,Kayaking</div>
-          <div data-cat="Overland expeditions">Road trip,Motorcycle tour,Cycling tour,Camel safari,Jeep safari</div>
-          <div data-cat="Nature &amp; wildlife">Birding,Jungle safari,Marine wildlife,Stargazing,Nature walk,Wildlife photography</div>
-          <div data-cat="Wellness &amp; retreat">Yoga retreat,Meditation,Ayurveda,Digital detox,Sound healing,Silent retreat</div>
-          <div data-cat="Immersion &amp; culture">Farm stay,Cultural homestay,Language immersion,Craft apprenticeship,Culinary tour,Heritage walk</div>
-          <div data-cat="Learning &amp; skills">Scuba certification,Yoga teacher training,Cooking classes,Photography,Riding lessons,Arts &amp; crafts,Pottery,Music</div>
-          <div data-cat="Arts &amp; media">Filmmaking,Writing workshop,Dance,Theatre,Street art</div>
+          <div data-cat="Adventure">Trekking,Rafting,Paragliding,Rock climbing,Camping,Scuba &amp; snorkelling,Surfing,Kayaking,Motorcycle tour,Cycling tour,Camel safari,Jeep safari,Zip-lining,Skydiving</div>
+          <div data-cat="Wellness">Yoga retreat,Meditation,Ayurveda,Digital detox,Sound healing,Silent retreat,Breathwork,Reiki,Spa &amp; wellness,Nutritional coaching</div>
+          <div data-cat="Retreat">Yoga retreat,Silent retreat,Digital detox,Meditation,Ayurveda,Sound healing,Breathwork,Leadership retreat,Creative retreat,Spiritual retreat</div>
+          <div data-cat="Culture">Cultural homestay,Language immersion,Heritage walk,Village walk,Tribal experience,Local festival,Folk arts,Storytelling,Cultural cooking</div>
+          <div data-cat="Food">Cooking classes,Culinary tour,Farm-to-table,Food tasting,Fermentation,Bread making,Chocolate making,Cultural cooking,Street food tour</div>
+          <div data-cat="Heritage">Heritage walk,Colonial tour,Temple trail,Cave exploration,Museum &amp; archives,Archaeology,Historical reenactment,Cultural homestay</div>
+          <div data-cat="Art &amp; Craft">Pottery,Painting,Sculpture,Jewellery making,Weaving &amp; textiles,Leather craft,Woodworking,Block printing,Batik,Tie &amp; dye,Candle making,Glass art,Mosaic,Photography,Filmmaking,Dance,Theatre,Street art</div>
+          <div data-cat="Wildlife">Jungle safari,Birding,Marine wildlife,Wildlife photography,Animal encounters,Coral reef,Whale watching,Big cat trail,Night safari,Elephant experience</div>
+          <div data-cat="Nature">Stargazing,Nature walk,Forest bathing,Camping,Kayaking,Surfing,Birding,Marine wildlife,Farm stay,River walk,Waterfall trek,Mangrove tour</div>
+          <div data-cat="Learning">Scuba certification,Yoga teacher training,Cooking classes,Photography,Language immersion,Riding lessons,Pottery,Music,Writing workshop,Filmmaking,Dance,First aid,Astronomy,Permaculture</div>
+          <div data-cat="Education">Scuba certification,Yoga teacher training,Language immersion,Astronomy,Permaculture,Archaeology,First aid,Leadership retreat,Research &amp; field study</div>
+          <div data-cat="Course">Scuba certification,Yoga teacher training,Cooking classes,Photography,Riding lessons,Music,Writing workshop,Dance,Pottery,Filmmaking,First aid,Language immersion,Astronomy</div>
+          <div data-cat="Workshop">Pottery,Painting,Sculpture,Jewellery making,Weaving &amp; textiles,Woodworking,Block printing,Batik,Candle making,Cooking classes,Writing workshop,Filmmaking,Photography,Music,Dance,Fermentation,Bread making</div>
         </div>
         <div id="catDataVol" style="display:none">
-          <div data-cat="Conservation">Marine conservation,Forest restoration,Wildlife monitoring,Coral reef,Beach clean-up</div>
-          <div data-cat="Nature &amp; wildlife">Animal care,Birding research,Nature walk,Wildlife photography</div>
-          <div data-cat="Farm &amp; land">Organic farming,Permaculture,Eco-building,Homesteading</div>
-          <div data-cat="Community &amp; care">Teaching,Healthcare support,Community development,Women empowerment,Elder care</div>
-          <div data-cat="Wellness &amp; retreat">Yoga retreat support,Meditation centre,Ayurveda centre</div>
-          <div data-cat="Learning &amp; skills">Research assistance,Digital &amp; tech,Language exchange</div>
-          <div data-cat="Arts &amp; media">Documentation,Social media,Arts &amp; crafts,Music &amp; performance</div>
-          <div data-cat="Eco &amp; sustainability">Renewable energy,Zero waste,Sustainable agriculture</div>
+          <div data-cat="Adventure">Beach clean-up,Coral reef,Trail maintenance,Kayaking,Cycling tour</div>
+          <div data-cat="Wellness">Yoga retreat support,Meditation centre,Ayurveda centre,Nutritional support</div>
+          <div data-cat="Retreat">Yoga retreat support,Silent retreat support,Meditation centre,Digital detox support</div>
+          <div data-cat="Culture">Teaching,Community development,Women empowerment,Language exchange,Folk arts,Storytelling</div>
+          <div data-cat="Food">Organic farming,Farm-to-table,Fermentation,Cultural cooking,Bread making</div>
+          <div data-cat="Heritage">Documentation,Museum &amp; archives,Archaeology,Historical reenactment</div>
+          <div data-cat="Art &amp; Craft">Documentation,Arts &amp; crafts,Music &amp; performance,Social media,Photography</div>
+          <div data-cat="Wildlife">Marine conservation,Wildlife monitoring,Animal care,Birding research,Coral reef,Whale watching</div>
+          <div data-cat="Nature">Forest restoration,Nature walk,Wildlife photography,Beach clean-up,Mangrove restoration,River clean-up</div>
+          <div data-cat="Learning">Research assistance,Language exchange,Digital &amp; tech,Teaching,Astronomy</div>
+          <div data-cat="Education">Teaching,Research assistance,Digital &amp; tech,Language exchange,Astronomy</div>
+          <div data-cat="Course">Digital &amp; tech,Language exchange,Teaching</div>
+          <div data-cat="Workshop">Arts &amp; crafts,Music &amp; performance,Documentation</div>
         </div>
 
       </div>
@@ -3581,7 +3593,8 @@ var catSecondary = [];    // [{ label, cat }, ...]
 var SEC_MAX = 5;
 var _catModalWhich = null; // 'primary' or 'sec'
 
-// Read tag data from hidden DOM store
+// Read tag data from hidden DOM store.
+// Returns array of { cat, tags[] } — tags may appear in multiple groups.
 function _getTags() {
   var volBtn = document.querySelector('.al-flow-opt--active');
   var isVol = volBtn && volBtn.dataset.flow === 'volunteers';
@@ -3598,6 +3611,19 @@ function _getTags() {
   return groups;
 }
 
+// Build a deduplicated tag→groups[] map for dropdown use
+function _getTagMap() {
+  var groups = _getTags();
+  var map = {}; // label → [cat, ...]
+  groups.forEach(function(g) {
+    g.tags.forEach(function(t) {
+      if (!map[t]) map[t] = [];
+      if (map[t].indexOf(g.cat) === -1) map[t].push(g.cat);
+    });
+  });
+  return map; // { "Pottery": ["Art & Craft","Workshop","Course"], ... }
+}
+
 // Open dropdown
 function catDdOpen(which) {
   catDdFilter(which); // populate + show
@@ -3612,36 +3638,68 @@ function catDdFilter(which) {
   var query = inp.value.trim().toLowerCase();
   clr.style.display = query ? '' : 'none';
 
-  var groups = _getTags();
+  // Build deduped tag list
+  var tagMap = _getTagMap(); // { label: [cats...] }
   var html = '';
   var anyItem = false;
 
-  groups.forEach(function(g) {
-    var matched = g.tags.filter(function(t) {
-      if (!query && !t) return false;
-      if (query && !t.toLowerCase().includes(query)) return false;
-      // For secondary, exclude whatever is already primary
-      if (!isPrimary && catPrimary && catPrimary.label === t) return false;
-      return true;
+  // When no query, group by first category for organised display
+  if (!query) {
+    var groups = _getTags();
+    var seen = {};
+    groups.forEach(function(g) {
+      var groupItems = '';
+      g.tags.forEach(function(t) {
+        if (seen[t]) return;
+        // For secondary, exclude the current primary
+        if (!isPrimary && catPrimary && catPrimary.label === t) return;
+        seen[t] = true;
+        var allCats = tagMap[t] || [g.cat];
+        var isSelected = isPrimary
+          ? (catPrimary && catPrimary.label === t)
+          : catSecondary.some(function(s){ return s.label === t; });
+        var cls = 'al-cat-dd-item' + (isSelected ? ' al-cat-dd-item--selected' : '');
+        var checkmark = isSelected ? ' ✓' : '';
+        var catHint = allCats.length > 1 ? allCats.slice(0,2).join(', ') + (allCats.length > 2 ? '…' : '') : allCats[0];
+        var onclick = isPrimary
+          ? 'catDdSelectPrimary(this, \'' + t.replace(/'/g, "\\'") + '\', \'' + g.cat.replace(/'/g, "\\'") + '\')'
+          : 'catDdSelectSec(this, \'' + t.replace(/'/g, "\\'") + '\', \'' + g.cat.replace(/'/g, "\\'") + '\')';
+        groupItems += '<button class="' + cls + '" onclick="' + onclick + '">'
+          + t + checkmark
+          + '<span class="al-cat-dd-item-cat">' + catHint + '</span>'
+          + '</button>';
+        anyItem = true;
+      });
+      if (groupItems) {
+        html += '<div class="al-cat-dd-group-label">' + g.cat + '</div>' + groupItems;
+      }
     });
-    if (!matched.length) return;
-    html += '<div class="al-cat-dd-group-label">' + g.cat + '</div>';
-    matched.forEach(function(t) {
+  } else {
+    // Search: match any tag by name, deduplicated
+    var seen2 = {};
+    Object.keys(tagMap).forEach(function(t) {
+      if (!t.toLowerCase().includes(query)) return;
+      if (seen2[t]) return;
+      if (!isPrimary && catPrimary && catPrimary.label === t) return;
+      seen2[t] = true;
+      var allCats = tagMap[t];
       var isSelected = isPrimary
         ? (catPrimary && catPrimary.label === t)
         : catSecondary.some(function(s){ return s.label === t; });
       var cls = 'al-cat-dd-item' + (isSelected ? ' al-cat-dd-item--selected' : '');
       var checkmark = isSelected ? ' ✓' : '';
+      var catHint = allCats.length > 1 ? allCats.slice(0,2).join(', ') + (allCats.length > 2 ? '…' : '') : allCats[0];
+      var firstCat = allCats[0];
       var onclick = isPrimary
-        ? 'catDdSelectPrimary(this, \'' + t.replace(/'/g, "\\'") + '\', \'' + g.cat.replace(/'/g, "\\'") + '\')'
-        : 'catDdSelectSec(this, \'' + t.replace(/'/g, "\\'") + '\', \'' + g.cat.replace(/'/g, "\\'") + '\')';
+        ? 'catDdSelectPrimary(this, \'' + t.replace(/'/g, "\\'") + '\', \'' + firstCat.replace(/'/g, "\\'") + '\')'
+        : 'catDdSelectSec(this, \'' + t.replace(/'/g, "\\'") + '\', \'' + firstCat.replace(/'/g, "\\'") + '\')';
       html += '<button class="' + cls + '" onclick="' + onclick + '">'
         + t + checkmark
-        + '<span class="al-cat-dd-item-cat">' + g.cat + '</span>'
+        + '<span class="al-cat-dd-item-cat">' + catHint + '</span>'
         + '</button>';
       anyItem = true;
     });
-  });
+  }
 
   if (!anyItem) {
     html = '<div class="al-cat-dd-empty">No matches — <button class="al-cat-dd-browse" onclick="catOpenModal(\'' + which + '\')">Browse all</button></div>';
@@ -3761,21 +3819,25 @@ function catOpenModal(which) {
   var groups = _getTags();
   var bodyHtml = '';
   groups.forEach(function(g) {
-    bodyHtml += '<div class="al-cat-modal-group-label">' + g.cat + '</div>';
-    bodyHtml += '<div class="al-cat-modal-chips">';
+    var chipsHtml = '';
     g.tags.forEach(function(t) {
-      // Skip primary tag from secondary modal
-      if (!isPrimary && catPrimary && catPrimary.label === t) return;
+      if (!isPrimary && catPrimary && catPrimary.label === t) return; // skip primary in secondary modal
       var cls = 'al-cat-modal-chip';
-      if (isPrimary && catPrimary && catPrimary.label === t) cls += ' al-cat-modal-chip--primary';
-      else if (!isPrimary && catSecondary.some(function(s){ return s.label === t; })) cls += ' al-cat-modal-chip--selected';
-      else if (!isPrimary && catSecondary.length >= SEC_MAX && !catSecondary.some(function(s){ return s.label === t; })) cls += ' al-cat-modal-chip--disabled';
+      if (isPrimary && catPrimary && catPrimary.label === t) {
+        cls += ' al-cat-modal-chip--primary';
+      } else if (!isPrimary && catSecondary.some(function(s){ return s.label === t; })) {
+        cls += ' al-cat-modal-chip--selected';
+      } else if (!isPrimary && catSecondary.length >= SEC_MAX && !catSecondary.some(function(s){ return s.label === t; })) {
+        cls += ' al-cat-modal-chip--disabled';
+      }
       var onclick = isPrimary
         ? 'catModalSelectPrimary(\'' + t.replace(/'/g, "\\'") + '\', \'' + g.cat.replace(/'/g, "\\'") + '\')'
         : 'catModalToggleSec(\'' + t.replace(/'/g, "\\'") + '\', \'' + g.cat.replace(/'/g, "\\'") + '\')';
-      bodyHtml += '<button class="' + cls + '" onclick="' + onclick + '">' + t + '</button>';
+      chipsHtml += '<button class="' + cls + '" onclick="' + onclick + '">' + t + '</button>';
     });
-    bodyHtml += '</div>';
+    if (!chipsHtml) return;
+    bodyHtml += '<div class="al-cat-modal-group-label">' + g.cat + '</div>';
+    bodyHtml += '<div class="al-cat-modal-chips">' + chipsHtml + '</div>';
   });
 
   var html = '<div class="al-cat-modal-overlay" id="catModal" onclick="catCloseModalOutside(event)">'
@@ -3792,7 +3854,6 @@ function catOpenModal(which) {
     + '</div>';
 
   document.body.insertAdjacentHTML('beforeend', html);
-  // Close any open dropdowns
   catDdClear('primary');
   catDdClear('sec');
 }
