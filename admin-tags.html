@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tag & Category Manager — GDT Admin</title>
+<style>
+/* ── RESET & TOKENS ───────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --orange: #f54900;
+  --orange-light: #fff7ed;
+  --near-black: #101828;
+  --grey-muted: #6b7280;
+  --grey-light: #e5e7eb;
+  --green: #16a34a;
+  --blue: #2563eb;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --sidebar-w: 220px;
+}
+body { font-family: var(--font-sans); background: #f3f4f6; color: var(--near-black); min-height: 100vh; }
+
+/* ── LAYOUT ───────────────────────────────────────────────── */
+.adm-wrap { display: flex; min-height: 100vh; }
+
+/* Sidebar */
+.adm-sidebar {
+  width: var(--sidebar-w);
+  background: var(--near-black);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: fixed;
+  top: 0; bottom: 0; left: 0;
+  z-index: 10;
+}
+.adm-sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.adm-logo-icon {
+  width: 30px; height: 30px;
+  background: var(--orange);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 15px; color: #fff;
+}
+.adm-logo-text { font-size: 14px; font-weight: 700; color: #fff; line-height: 1.2; }
+.adm-logo-sub { font-size: 10px; font-weight: 500; color: rgba(255,255,255,0.4); letter-spacing: 0.06em; text-transform: uppercase; }
+.adm-nav { flex: 1; padding: 16px 0; display: flex; flex-direction: column; gap: 2px; }
+.adm-nav-item {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.6);
+  padding: 10px 20px;
+  cursor: pointer; border: none; background: none;
+  text-align: left; border-radius: 0;
+  transition: color 0.15s, background 0.15s;
+  text-decoration: none;
+}
+.adm-nav-item:hover { color: #fff; background: rgba(255,255,255,0.06); }
+.adm-nav-item--active { color: #fff; background: rgba(255,255,255,0.1); font-weight: 700; }
+.adm-nav-item--active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 3px; height: 36px;
+  background: var(--orange);
+  border-radius: 0 2px 2px 0;
+}
+.adm-nav-item { position: relative; }
+.adm-sidebar-footer { padding: 16px 20px; font-size: 11px; color: rgba(255,255,255,0.3); border-top: 1px solid rgba(255,255,255,0.06); }
+
+/* Main */
+.adm-main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+
+/* Top bar */
+.adm-topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--grey-light);
+  padding: 0 32px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky; top: 0; z-index: 5;
+}
+.adm-topbar-title { font-size: 15px; font-weight: 700; color: var(--near-black); }
+.adm-topbar-breadcrumb { font-size: 12px; color: var(--grey-muted); }
+.adm-topbar-breadcrumb a { color: var(--grey-muted); text-decoration: none; }
+.adm-topbar-breadcrumb a:hover { color: var(--near-black); }
+
+/* Page body */
+.adm-body { padding: 28px 32px; flex: 1; }
+.adm-page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.adm-page-title { font-size: 22px; font-weight: 700; color: var(--near-black); margin-bottom: 4px; }
+.adm-page-desc { font-size: 13px; color: var(--grey-muted); line-height: 1.6; max-width: 560px; }
+
+/* ── BUTTONS ──────────────────────────────────────────────── */
+.btn {
+  font-family: var(--font-sans); font-size: 13px; font-weight: 600;
+  border-radius: 8px; padding: 8px 16px; cursor: pointer;
+  border: none; display: inline-flex; align-items: center; gap: 6px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+.btn--orange { background: var(--orange); color: #fff; }
+.btn--orange:hover { background: #d93e00; }
+.btn--outline { background: #fff; color: var(--near-black); border: 1.5px solid var(--grey-light); }
+.btn--outline:hover { border-color: #9ca3af; }
+.btn--ghost { background: none; color: var(--grey-muted); border: none; padding: 6px 10px; }
+.btn--ghost:hover { color: var(--near-black); background: #f3f4f6; }
+.btn--sm { font-size: 12px; padding: 5px 12px; }
+.btn--danger { background: #fff; color: #ef4444; border: 1.5px solid #fecaca; }
+.btn--danger:hover { background: #fef2f2; border-color: #ef4444; }
+
+/* ── FILTERS BAR ──────────────────────────────────────────── */
+.adm-filterbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.adm-search-wrap {
+  display: flex; align-items: center; gap: 8px;
+  background: #fff; border: 1.5px solid var(--grey-light);
+  border-radius: 8px; padding: 7px 12px;
+  min-width: 240px; flex: 1; max-width: 340px;
+  transition: border-color 0.15s;
+}
+.adm-search-wrap:focus-within { border-color: var(--near-black); }
+.adm-search { font-family: var(--font-sans); font-size: 13px; color: var(--near-black); background: none; border: none; outline: none; flex: 1; }
+.adm-search::placeholder { color: #9ca3af; }
+.adm-filter-sel {
+  font-family: var(--font-sans); font-size: 13px; font-weight: 500;
+  color: var(--near-black); background: #fff;
+  border: 1.5px solid var(--grey-light); border-radius: 8px;
+  padding: 7px 28px 7px 10px; cursor: pointer;
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236b7280' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center;
+  transition: border-color 0.15s; outline: none;
+}
+.adm-filter-sel:focus { border-color: var(--near-black); }
+.adm-results-count { font-size: 13px; color: var(--grey-muted); margin-left: auto; white-space: nowrap; }
+
+/* ── TAG TABLE ────────────────────────────────────────────── */
+.adm-table-wrap {
+  background: #fff;
+  border: 1px solid var(--grey-light);
+  border-radius: 12px;
+  overflow: hidden;
+}
+table { width: 100%; border-collapse: collapse; }
+thead { background: #f9fafb; }
+th {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--grey-muted);
+  padding: 11px 16px; text-align: left;
+  border-bottom: 1px solid var(--grey-light);
+  white-space: nowrap;
+}
+th:first-child { width: 32px; }
+th.sortable { cursor: pointer; user-select: none; }
+th.sortable:hover { color: var(--near-black); }
+.sort-arrow { margin-left: 4px; opacity: 0.5; }
+td {
+  padding: 12px 16px; font-size: 13px; color: var(--near-black);
+  border-bottom: 1px solid #f3f4f6; vertical-align: middle;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #fafafa; }
+tr.is-hidden-row { display: none; }
+
+/* Tag name cell */
+.adm-tag-name { font-weight: 600; color: var(--near-black); }
+.adm-tag-name input {
+  font-family: var(--font-sans); font-size: 13px; font-weight: 600;
+  color: var(--near-black); border: 1.5px solid transparent;
+  border-radius: 6px; padding: 3px 7px; background: transparent;
+  outline: none; transition: border-color 0.15s, background 0.15s;
+  width: 100%;
+}
+.adm-tag-name input:focus { border-color: var(--orange); background: #fff; }
+
+/* Category badge */
+.adm-cat-badge {
+  display: inline-flex; align-items: center;
+  font-size: 11px; font-weight: 600;
+  border-radius: 6px; padding: 3px 9px;
+  white-space: nowrap;
+}
+.adm-cat-badge--adventure    { background: #fff7ed; color: #c2410c; }
+.adm-cat-badge--overland     { background: #fef3c7; color: #92400e; }
+.adm-cat-badge--nature       { background: #dcfce7; color: #15803d; }
+.adm-cat-badge--wellness     { background: #f0fdf4; color: #166534; }
+.adm-cat-badge--immersion    { background: #fdf4ff; color: #7e22ce; }
+.adm-cat-badge--learning     { background: #eff6ff; color: #1d4ed8; }
+.adm-cat-badge--arts         { background: #fff1f2; color: #be123c; }
+.adm-cat-badge--conservation { background: #d1fae5; color: #065f46; }
+.adm-cat-badge--farm         { background: #fef9c3; color: #854d0e; }
+.adm-cat-badge--community    { background: #fce7f3; color: #9d174d; }
+.adm-cat-badge--eco          { background: #ecfdf5; color: #064e3b; }
+
+/* Shows-in pills */
+.adm-shows-wrap { display: flex; gap: 5px; flex-wrap: wrap; }
+.adm-shows-pill {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.05em;
+  text-transform: uppercase; border-radius: 100px; padding: 2px 8px;
+}
+.adm-shows-pill--paid       { background: #eff6ff; color: #1d4ed8; }
+.adm-shows-pill--volunteer  { background: #f0fdf4; color: #15803d; }
+
+/* Status badge */
+.adm-status {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 600; border-radius: 100px; padding: 3px 10px;
+}
+.adm-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.adm-status--active  { background: #dcfce7; color: #15803d; }
+.adm-status--active::before  { background: #16a34a; }
+.adm-status--archived { background: #f3f4f6; color: #9ca3af; }
+.adm-status--archived::before { background: #9ca3af; }
+
+/* Row actions */
+.adm-row-actions { display: flex; gap: 4px; opacity: 0; transition: opacity 0.15s; }
+tr:hover .adm-row-actions { opacity: 1; }
+
+/* ── MODAL ────────────────────────────────────────────────── */
+.adm-modal-backdrop {
+  position: fixed; inset: 0; background: rgba(16,24,40,0.45);
+  z-index: 200; display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.adm-modal-backdrop.is-open { opacity: 1; pointer-events: all; }
+.adm-modal {
+  background: #fff; border-radius: 14px;
+  width: 480px; max-width: calc(100vw - 32px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+  display: flex; flex-direction: column;
+  transform: translateY(10px); transition: transform 0.2s;
+}
+.adm-modal-backdrop.is-open .adm-modal { transform: translateY(0); }
+.adm-modal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 24px; border-bottom: 1px solid var(--grey-light);
+}
+.adm-modal-title { font-size: 16px; font-weight: 700; }
+.adm-modal-close {
+  background: none; border: none; cursor: pointer; color: var(--grey-muted);
+  padding: 4px; border-radius: 6px; display: flex; transition: background 0.15s;
+}
+.adm-modal-close:hover { background: #f3f4f6; }
+.adm-modal-body { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.adm-modal-foot { padding: 16px 24px; border-top: 1px solid var(--grey-light); display: flex; gap: 10px; justify-content: flex-end; }
+
+/* Form fields */
+.adm-field { display: flex; flex-direction: column; gap: 5px; }
+.adm-field label { font-size: 12px; font-weight: 600; color: var(--grey-muted); letter-spacing: 0.04em; text-transform: uppercase; }
+.adm-input {
+  font-family: var(--font-sans); font-size: 14px; color: var(--near-black);
+  border: 1.5px solid var(--grey-light); border-radius: 8px; padding: 9px 12px;
+  outline: none; transition: border-color 0.15s; width: 100%;
+}
+.adm-input:focus { border-color: var(--orange); }
+.adm-select {
+  font-family: var(--font-sans); font-size: 14px; color: var(--near-black);
+  background: #fff; border: 1.5px solid var(--grey-light); border-radius: 8px;
+  padding: 9px 32px 9px 12px; cursor: pointer; outline: none;
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236b7280' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center;
+  transition: border-color 0.15s; width: 100%;
+}
+.adm-select:focus { border-color: var(--orange); }
+
+/* Shows-in checkboxes */
+.adm-check-group { display: flex; gap: 16px; flex-wrap: wrap; }
+.adm-check-label {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; color: var(--near-black); cursor: pointer;
+}
+.adm-check-label input[type="checkbox"] {
+  width: 16px; height: 16px; border: 1.5px solid #d1d5db; border-radius: 4px;
+  appearance: none; -webkit-appearance: none; background: #fff; cursor: pointer;
+  position: relative; flex-shrink: 0; transition: all 0.15s;
+}
+.adm-check-label input[type="checkbox"]:checked { background: var(--orange); border-color: var(--orange); }
+.adm-check-label input[type="checkbox"]:checked::after {
+  content: ''; position: absolute; left: 2px; top: 1px;
+  width: 9px; height: 5px;
+  border-left: 2px solid #fff; border-bottom: 2px solid #fff;
+  transform: rotate(-45deg);
+}
+
+/* ── STATS ROW ────────────────────────────────────────────── */
+.adm-stats { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+.adm-stat-card {
+  background: #fff; border: 1px solid var(--grey-light); border-radius: 10px;
+  padding: 14px 20px; flex: 1; min-width: 140px;
+}
+.adm-stat-label { font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--grey-muted); margin-bottom: 4px; }
+.adm-stat-value { font-size: 24px; font-weight: 700; color: var(--near-black); }
+.adm-stat-sub { font-size: 11px; color: var(--grey-muted); margin-top: 2px; }
+
+/* ── EMPTY STATE ──────────────────────────────────────────── */
+.adm-empty { text-align: center; padding: 48px 20px; }
+.adm-empty-icon { font-size: 32px; margin-bottom: 10px; opacity: 0.4; }
+.adm-empty-title { font-size: 15px; font-weight: 600; color: var(--near-black); margin-bottom: 4px; }
+.adm-empty-sub { font-size: 13px; color: var(--grey-muted); }
+
+/* ── TOAST ────────────────────────────────────────────────── */
+.adm-toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 999;
+  background: var(--near-black); color: #fff;
+  font-size: 13px; font-weight: 500; border-radius: 8px;
+  padding: 10px 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  transform: translateY(10px); opacity: 0;
+  transition: transform 0.2s, opacity 0.2s; pointer-events: none;
+}
+.adm-toast.is-visible { transform: translateY(0); opacity: 1; }
+
+@media (max-width: 768px) {
+  .adm-sidebar { display: none; }
+  .adm-main { margin-left: 0; }
+  .adm-body { padding: 20px 16px; }
+  .adm-topbar { padding: 0 16px; }
+  .adm-filterbar { flex-direction: column; align-items: stretch; }
+  .adm-search-wrap { max-width: none; }
+  .adm-results-count { margin-left: 0; }
+  .adm-stats { gap: 10px; }
+}
+</style>
+</head>
+<body>
+
+<div class="adm-wrap">
+
+  <!-- SIDEBAR -->
+  <aside class="adm-sidebar">
+    <div class="adm-sidebar-logo">
+      <div class="adm-logo-icon">D</div>
+      <div>
+        <div class="adm-logo-text">great d'tour</div>
+        <div class="adm-logo-sub">Admin</div>
+      </div>
+    </div>
+    <nav class="adm-nav">
+      <a class="adm-nav-item" href="#">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><rect x="1.5" y="1.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="8.5" y="1.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="1.5" y="8.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="8.5" y="8.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.4"/></svg>
+        Overview
+      </a>
+      <a class="adm-nav-item" href="#">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2 11l3-3 2.5 2.5 2-3 3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="1.5" y="2" width="12" height="10" rx="1.5" stroke="currentColor" stroke-width="1.4"/></svg>
+        Listings
+      </a>
+      <a class="adm-nav-item" href="#">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><rect x="1.5" y="3.5" width="12" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M4.5 3.5V2.5a1 1 0 011-1h4a1 1 0 011 1v1" stroke="currentColor" stroke-width="1.4"/></svg>
+        Bookings
+      </a>
+      <a class="adm-nav-item" href="#">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="currentColor" stroke-width="1.4"/><path d="M7.5 4.5v3l2 1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Hosts
+      </a>
+      <a class="adm-nav-item adm-nav-item--active" href="admin-tags.html">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M7 1.5H3a1.5 1.5 0 00-1.5 1.5v4c0 .4.16.78.44 1.06l5.5 5.5a1.5 1.5 0 002.12 0l3.88-3.88a1.5 1.5 0 000-2.12L7.94 2.06A1.5 1.5 0 007 1.5z" stroke="currentColor" stroke-width="1.4"/><circle cx="4.5" cy="5" r="1" fill="currentColor"/></svg>
+        Tags &amp; Categories
+      </a>
+      <a class="adm-nav-item" href="#">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="5" r="2.5" stroke="currentColor" stroke-width="1.4"/><path d="M2 13c0-3.04 2.46-5.5 5.5-5.5S13 9.96 13 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Users
+      </a>
+      <a class="adm-nav-item" href="#">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M7.5 1v2M7.5 12v2M1 7.5h2M12 7.5h2M3.1 3.1l1.4 1.4M10.5 10.5l1.4 1.4M3.1 11.9l1.4-1.4M10.5 4.5l1.4-1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="7.5" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.4"/></svg>
+        Settings
+      </a>
+    </nav>
+    <div class="adm-sidebar-footer">GDT Admin · v1.0</div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="adm-main">
+
+    <!-- TOP BAR -->
+    <div class="adm-topbar">
+      <div>
+        <div class="adm-topbar-breadcrumb"><a href="#">Admin</a> / Tags &amp; Categories</div>
+      </div>
+      <button class="btn btn--orange btn--sm" onclick="openModal()">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        New tag
+      </button>
+    </div>
+
+    <!-- BODY -->
+    <div class="adm-body">
+
+      <div class="adm-page-head">
+        <div>
+          <div class="adm-page-title">Tags &amp; Categories</div>
+          <div class="adm-page-desc">One tag library shared across paid experiences and volunteering. Each tag belongs to a parent category and is marked with which listing type shows it.</div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="adm-stats" id="statsRow">
+        <div class="adm-stat-card">
+          <div class="adm-stat-label">Total tags</div>
+          <div class="adm-stat-value" id="statTotal">—</div>
+          <div class="adm-stat-sub">across all categories</div>
+        </div>
+        <div class="adm-stat-card">
+          <div class="adm-stat-label">Active</div>
+          <div class="adm-stat-value" id="statActive">—</div>
+          <div class="adm-stat-sub">shown to hosts</div>
+        </div>
+        <div class="adm-stat-card">
+          <div class="adm-stat-label">Paid only</div>
+          <div class="adm-stat-value" id="statPaid">—</div>
+          <div class="adm-stat-sub">not in volunteer flow</div>
+        </div>
+        <div class="adm-stat-card">
+          <div class="adm-stat-label">Shared</div>
+          <div class="adm-stat-value" id="statShared">—</div>
+          <div class="adm-stat-sub">appear in both flows</div>
+        </div>
+        <div class="adm-stat-card">
+          <div class="adm-stat-label">Archived</div>
+          <div class="adm-stat-value" id="statArchived">—</div>
+          <div class="adm-stat-sub">hidden from pickers</div>
+        </div>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="adm-filterbar">
+        <div class="adm-search-wrap">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" style="flex-shrink:0;color:#9ca3af"><circle cx="5.5" cy="5.5" r="4" stroke="currentColor" stroke-width="1.4"/><path d="M9 9l2.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <input class="adm-search" id="tableSearch" type="text" placeholder="Search tags…" oninput="filterTable()" />
+        </div>
+        <select class="adm-filter-sel" id="filterCat" onchange="filterTable()">
+          <option value="">All categories</option>
+          <option>Adventure</option>
+          <option>Overland expeditions</option>
+          <option>Nature &amp; wildlife</option>
+          <option>Wellness &amp; retreat</option>
+          <option>Immersion &amp; culture</option>
+          <option>Learning &amp; skills</option>
+          <option>Arts &amp; media</option>
+          <option>Conservation</option>
+          <option>Farm &amp; land</option>
+          <option>Community &amp; care</option>
+          <option>Eco &amp; sustainability</option>
+        </select>
+        <select class="adm-filter-sel" id="filterShows" onchange="filterTable()">
+          <option value="">All types</option>
+          <option value="paid">Paid only</option>
+          <option value="volunteer">Volunteer only</option>
+          <option value="both">Both</option>
+        </select>
+        <select class="adm-filter-sel" id="filterStatus" onchange="filterTable()">
+          <option value="">All statuses</option>
+          <option value="active">Active</option>
+          <option value="archived">Archived</option>
+        </select>
+        <span class="adm-results-count" id="resultsCount"></span>
+      </div>
+
+      <!-- Table -->
+      <div class="adm-table-wrap">
+        <table id="tagTable">
+          <thead>
+            <tr>
+              <th></th>
+              <th class="sortable" onclick="sortTable('name')">Tag name <span class="sort-arrow">↕</span></th>
+              <th class="sortable" onclick="sortTable('cat')">Parent category <span class="sort-arrow">↕</span></th>
+              <th>Shows in</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tagBody"></tbody>
+        </table>
+        <div class="adm-empty" id="emptyState" style="display:none">
+          <div class="adm-empty-icon">🏷️</div>
+          <div class="adm-empty-title">No tags match</div>
+          <div class="adm-empty-sub">Try a different search or filter</div>
+        </div>
+      </div>
+
+    </div><!-- /adm-body -->
+  </div><!-- /adm-main -->
+</div><!-- /adm-wrap -->
+
+<!-- NEW / EDIT TAG MODAL -->
+<div class="adm-modal-backdrop" id="modalBackdrop" onclick="onBackdropClick(event)">
+  <div class="adm-modal">
+    <div class="adm-modal-head">
+      <div class="adm-modal-title" id="modalTitle">New tag</div>
+      <button class="adm-modal-close" onclick="closeModal()">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="adm-modal-body">
+      <input type="hidden" id="editId" value="" />
+      <div class="adm-field">
+        <label for="fName">Tag name</label>
+        <input class="adm-input" id="fName" type="text" placeholder="e.g. Scuba &amp; snorkelling" />
+      </div>
+      <div class="adm-field">
+        <label for="fCat">Parent category</label>
+        <select class="adm-select" id="fCat">
+          <option value="">— choose —</option>
+          <option>Adventure</option>
+          <option>Overland expeditions</option>
+          <option>Nature &amp; wildlife</option>
+          <option>Wellness &amp; retreat</option>
+          <option>Immersion &amp; culture</option>
+          <option>Learning &amp; skills</option>
+          <option>Arts &amp; media</option>
+          <option>Conservation</option>
+          <option>Farm &amp; land</option>
+          <option>Community &amp; care</option>
+          <option>Eco &amp; sustainability</option>
+        </select>
+      </div>
+      <div class="adm-field">
+        <label>Shows in</label>
+        <div class="adm-check-group">
+          <label class="adm-check-label"><input type="checkbox" id="fPaid" checked /> Paid experiences</label>
+          <label class="adm-check-label"><input type="checkbox" id="fVol" /> Volunteering</label>
+        </div>
+      </div>
+      <div class="adm-field">
+        <label for="fStatus">Status</label>
+        <select class="adm-select" id="fStatus">
+          <option value="active">Active</option>
+          <option value="archived">Archived</option>
+        </select>
+      </div>
+    </div>
+    <div class="adm-modal-foot">
+      <button class="btn btn--outline" onclick="closeModal()">Cancel</button>
+      <button class="btn btn--orange" onclick="saveTag()">Save tag</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="adm-toast" id="toast"></div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────
+var TAGS = [
+  // Adventure
+  { id:1,  name:'Trekking',               cat:'Adventure',             shows:['paid'],          status:'active'   },
+  { id:2,  name:'Rafting',                cat:'Adventure',             shows:['paid'],          status:'active'   },
+  { id:3,  name:'Paragliding',            cat:'Adventure',             shows:['paid'],          status:'active'   },
+  { id:4,  name:'Rock climbing',          cat:'Adventure',             shows:['paid'],          status:'active'   },
+  { id:5,  name:'Camping',                cat:'Adventure',             shows:['paid'],          status:'active'   },
+  { id:6,  name:'Scuba &amp; snorkelling',    cat:'Adventure',             shows:['paid'],          status:'active'   },
+  { id:7,  name:'Surfing',                cat:'Adventure',             shows:['paid'],          status:'active'   },
+  { id:8,  name:'Kayaking',               cat:'Adventure',             shows:['paid'],          status:'active'   },
+  // Overland
+  { id:9,  name:'Road trip',              cat:'Overland expeditions',  shows:['paid'],          status:'active'   },
+  { id:10, name:'Motorcycle tour',        cat:'Overland expeditions',  shows:['paid'],          status:'active'   },
+  { id:11, name:'Cycling tour',           cat:'Overland expeditions',  shows:['paid'],          status:'active'   },
+  { id:12, name:'Camel safari',           cat:'Overland expeditions',  shows:['paid'],          status:'active'   },
+  { id:13, name:'Jeep safari',            cat:'Overland expeditions',  shows:['paid'],          status:'active'   },
+  // Nature
+  { id:14, name:'Birding',                cat:'Nature &amp; wildlife',     shows:['paid','volunteer'], status:'active' },
+  { id:15, name:'Jungle safari',          cat:'Nature &amp; wildlife',     shows:['paid'],          status:'active'   },
+  { id:16, name:'Marine wildlife',        cat:'Nature &amp; wildlife',     shows:['paid'],          status:'active'   },
+  { id:17, name:'Stargazing',             cat:'Nature &amp; wildlife',     shows:['paid'],          status:'active'   },
+  { id:18, name:'Nature walk',            cat:'Nature &amp; wildlife',     shows:['paid','volunteer'], status:'active' },
+  { id:19, name:'Wildlife photography',   cat:'Nature &amp; wildlife',     shows:['paid','volunteer'], status:'active' },
+  { id:20, name:'Birding research',       cat:'Nature &amp; wildlife',     shows:['volunteer'],     status:'active'   },
+  { id:21, name:'Animal care',            cat:'Nature &amp; wildlife',     shows:['volunteer'],     status:'active'   },
+  // Wellness
+  { id:22, name:'Yoga retreat',           cat:'Wellness &amp; retreat',    shows:['paid','volunteer'], status:'active' },
+  { id:23, name:'Meditation',             cat:'Wellness &amp; retreat',    shows:['paid','volunteer'], status:'active' },
+  { id:24, name:'Ayurveda',               cat:'Wellness &amp; retreat',    shows:['paid','volunteer'], status:'active' },
+  { id:25, name:'Digital detox',          cat:'Wellness &amp; retreat',    shows:['paid'],          status:'active'   },
+  { id:26, name:'Sound healing',          cat:'Wellness &amp; retreat',    shows:['paid'],          status:'active'   },
+  { id:27, name:'Silent retreat',         cat:'Wellness &amp; retreat',    shows:['paid'],          status:'active'   },
+  { id:28, name:'Yoga retreat support',   cat:'Wellness &amp; retreat',    shows:['volunteer'],     status:'active'   },
+  { id:29, name:'Meditation centre',      cat:'Wellness &amp; retreat',    shows:['volunteer'],     status:'active'   },
+  { id:30, name:'Ayurveda centre',        cat:'Wellness &amp; retreat',    shows:['volunteer'],     status:'active'   },
+  // Immersion
+  { id:31, name:'Farm stay',              cat:'Immersion &amp; culture',   shows:['paid'],          status:'active'   },
+  { id:32, name:'Cultural homestay',      cat:'Immersion &amp; culture',   shows:['paid'],          status:'active'   },
+  { id:33, name:'Language immersion',     cat:'Immersion &amp; culture',   shows:['paid'],          status:'active'   },
+  { id:34, name:'Craft apprenticeship',   cat:'Immersion &amp; culture',   shows:['paid'],          status:'active'   },
+  { id:35, name:'Culinary tour',          cat:'Immersion &amp; culture',   shows:['paid'],          status:'active'   },
+  { id:36, name:'Heritage walk',          cat:'Immersion &amp; culture',   shows:['paid'],          status:'active'   },
+  // Learning
+  { id:37, name:'Scuba certification',    cat:'Learning &amp; skills',     shows:['paid'],          status:'active'   },
+  { id:38, name:'Yoga teacher training',  cat:'Learning &amp; skills',     shows:['paid','volunteer'], status:'active' },
+  { id:39, name:'Cooking classes',        cat:'Learning &amp; skills',     shows:['paid'],          status:'active'   },
+  { id:40, name:'Photography',            cat:'Learning &amp; skills',     shows:['paid'],          status:'active'   },
+  { id:41, name:'Riding lessons',         cat:'Learning &amp; skills',     shows:['paid'],          status:'active'   },
+  { id:42, name:'Arts &amp; crafts',          cat:'Learning &amp; skills',     shows:['paid','volunteer'], status:'active' },
+  { id:43, name:'Pottery',                cat:'Learning &amp; skills',     shows:['paid'],          status:'active'   },
+  { id:44, name:'Music',                  cat:'Learning &amp; skills',     shows:['paid','volunteer'], status:'active' },
+  { id:45, name:'Research assistance',    cat:'Learning &amp; skills',     shows:['volunteer'],     status:'active'   },
+  { id:46, name:'Digital &amp; tech',         cat:'Learning &amp; skills',     shows:['volunteer'],     status:'active'   },
+  { id:47, name:'Language exchange',      cat:'Learning &amp; skills',     shows:['volunteer'],     status:'active'   },
+  // Arts
+  { id:48, name:'Filmmaking',             cat:'Arts &amp; media',          shows:['paid'],          status:'active'   },
+  { id:49, name:'Writing workshop',       cat:'Arts &amp; media',          shows:['paid'],          status:'active'   },
+  { id:50, name:'Dance',                  cat:'Arts &amp; media',          shows:['paid','volunteer'], status:'active' },
+  { id:51, name:'Theatre',                cat:'Arts &amp; media',          shows:['paid'],          status:'active'   },
+  { id:52, name:'Street art',             cat:'Arts &amp; media',          shows:['paid'],          status:'active'   },
+  { id:53, name:'Documentation',          cat:'Arts &amp; media',          shows:['volunteer'],     status:'active'   },
+  { id:54, name:'Social media',           cat:'Arts &amp; media',          shows:['volunteer'],     status:'active'   },
+  { id:55, name:'Music &amp; performance',    cat:'Arts &amp; media',          shows:['volunteer'],     status:'active'   },
+  // Conservation
+  { id:56, name:'Marine conservation',    cat:'Conservation',           shows:['volunteer'],     status:'active'   },
+  { id:57, name:'Forest restoration',     cat:'Conservation',           shows:['volunteer'],     status:'active'   },
+  { id:58, name:'Wildlife monitoring',    cat:'Conservation',           shows:['volunteer'],     status:'active'   },
+  { id:59, name:'Coral reef',             cat:'Conservation',           shows:['volunteer'],     status:'active'   },
+  { id:60, name:'Beach clean-up',         cat:'Conservation',           shows:['volunteer'],     status:'active'   },
+  // Farm & land
+  { id:61, name:'Organic farming',        cat:'Farm &amp; land',           shows:['volunteer'],     status:'active'   },
+  { id:62, name:'Permaculture',           cat:'Farm &amp; land',           shows:['volunteer'],     status:'active'   },
+  { id:63, name:'Eco-building',           cat:'Farm &amp; land',           shows:['volunteer'],     status:'active'   },
+  { id:64, name:'Homesteading',           cat:'Farm &amp; land',           shows:['volunteer'],     status:'active'   },
+  // Community
+  { id:65, name:'Teaching',               cat:'Community &amp; care',      shows:['volunteer'],     status:'active'   },
+  { id:66, name:'Healthcare support',     cat:'Community &amp; care',      shows:['volunteer'],     status:'active'   },
+  { id:67, name:'Community development',  cat:'Community &amp; care',      shows:['volunteer'],     status:'active'   },
+  { id:68, name:'Women empowerment',      cat:'Community &amp; care',      shows:['volunteer'],     status:'active'   },
+  { id:69, name:'Elder care',             cat:'Community &amp; care',      shows:['volunteer'],     status:'active'   },
+  // Eco
+  { id:70, name:'Renewable energy',       cat:'Eco &amp; sustainability',  shows:['volunteer'],     status:'active'   },
+  { id:71, name:'Zero waste',             cat:'Eco &amp; sustainability',  shows:['volunteer'],     status:'active'   },
+  { id:72, name:'Sustainable agriculture',cat:'Eco &amp; sustainability',  shows:['volunteer'],     status:'active'   },
+];
+
+var nextId = 73;
+var sortKey = 'name';
+var sortAsc = true;
+
+// ── CATEGORY → CSS CLASS MAP ──────────────────────────────────
+var CAT_CLASS = {
+  'Adventure':            'adventure',
+  'Overland expeditions': 'overland',
+  'Nature &amp; wildlife':    'nature',
+  'Wellness &amp; retreat':   'wellness',
+  'Immersion &amp; culture':  'immersion',
+  'Learning &amp; skills':    'learning',
+  'Arts &amp; media':         'arts',
+  'Conservation':         'conservation',
+  'Farm &amp; land':          'farm',
+  'Community &amp; care':     'community',
+  'Eco &amp; sustainability': 'eco',
+};
+
+// ── RENDER ────────────────────────────────────────────────────
+function renderTable(data) {
+  var tbody = document.getElementById('tagBody');
+  tbody.innerHTML = '';
+
+  if (data.length === 0) {
+    document.getElementById('emptyState').style.display = '';
+    document.getElementById('resultsCount').textContent = '0 tags';
+    return;
+  }
+  document.getElementById('emptyState').style.display = 'none';
+  document.getElementById('resultsCount').textContent = data.length + ' tag' + (data.length !== 1 ? 's' : '');
+
+  data.forEach(function(tag, i) {
+    var cls = CAT_CLASS[tag.cat] || 'adventure';
+    var showsPills = tag.shows.map(function(s) {
+      return s === 'paid'
+        ? '<span class="adm-shows-pill adm-shows-pill--paid">Paid</span>'
+        : '<span class="adm-shows-pill adm-shows-pill--volunteer">Volunteer</span>';
+    }).join('');
+
+    var tr = document.createElement('tr');
+    tr.dataset.id = tag.id;
+    tr.innerHTML =
+      '<td><span style="font-size:12px;color:#9ca3af;font-weight:600;">' + (i+1) + '</span></td>' +
+      '<td class="adm-tag-name"><input value="' + tag.name + '" onchange="inlineRename(' + tag.id + ',this.value)" onblur="inlineRename(' + tag.id + ',this.value)" /></td>' +
+      '<td><span class="adm-cat-badge adm-cat-badge--' + cls + '">' + tag.cat + '</span></td>' +
+      '<td><div class="adm-shows-wrap">' + showsPills + '</div></td>' +
+      '<td><span class="adm-status adm-status--' + tag.status + '">' + (tag.status === 'active' ? 'Active' : 'Archived') + '</span></td>' +
+      '<td><div class="adm-row-actions">' +
+        '<button class="btn btn--ghost btn--sm" onclick="editTag(' + tag.id + ')" title="Edit">✎</button>' +
+        '<button class="btn btn--ghost btn--sm" onclick="toggleArchive(' + tag.id + ')" title="' + (tag.status === 'active' ? 'Archive' : 'Restore') + '">' + (tag.status === 'active' ? '⊘' : '↺') + '</button>' +
+        '<button class="btn btn--ghost btn--sm" style="color:#ef4444" onclick="deleteTag(' + tag.id + ')" title="Delete">🗑</button>' +
+      '</div></td>';
+    tbody.appendChild(tr);
+  });
+}
+
+function getFiltered() {
+  var q = document.getElementById('tableSearch').value.trim().toLowerCase();
+  var cat = document.getElementById('filterCat').value;
+  var shows = document.getElementById('filterShows').value;
+  var status = document.getElementById('filterStatus').value;
+
+  return TAGS.filter(function(t) {
+    var name = t.name.toLowerCase().replace(/&amp;/g,'&');
+    var catMatch = !cat || t.cat === cat;
+    var qMatch = !q || name.includes(q) || t.cat.toLowerCase().includes(q);
+    var showsMatch = !shows ||
+      (shows === 'paid' && t.shows.length === 1 && t.shows[0] === 'paid') ||
+      (shows === 'volunteer' && t.shows.length === 1 && t.shows[0] === 'volunteer') ||
+      (shows === 'both' && t.shows.length === 2);
+    var statusMatch = !status || t.status === status;
+    return catMatch && qMatch && showsMatch && statusMatch;
+  }).sort(function(a, b) {
+    var av = sortKey === 'name' ? a.name : a.cat;
+    var bv = sortKey === 'name' ? b.name : b.cat;
+    return sortAsc ? av.localeCompare(bv) : bv.localeCompare(av);
+  });
+}
+
+function filterTable() { renderTable(getFiltered()); }
+
+function sortTable(key) {
+  if (sortKey === key) sortAsc = !sortAsc;
+  else { sortKey = key; sortAsc = true; }
+  filterTable();
+}
+
+function updateStats() {
+  var total = TAGS.length;
+  var active = TAGS.filter(function(t){ return t.status === 'active'; }).length;
+  var paidOnly = TAGS.filter(function(t){ return t.shows.length === 1 && t.shows[0] === 'paid'; }).length;
+  var shared = TAGS.filter(function(t){ return t.shows.length === 2; }).length;
+  var archived = TAGS.filter(function(t){ return t.status === 'archived'; }).length;
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statActive').textContent = active;
+  document.getElementById('statPaid').textContent = paidOnly;
+  document.getElementById('statShared').textContent = shared;
+  document.getElementById('statArchived').textContent = archived;
+}
+
+// ── INLINE RENAME ─────────────────────────────────────────────
+function inlineRename(id, val) {
+  var tag = TAGS.find(function(t){ return t.id === id; });
+  if (tag) { tag.name = val; updateStats(); }
+}
+
+// ── ARCHIVE / DELETE ──────────────────────────────────────────
+function toggleArchive(id) {
+  var tag = TAGS.find(function(t){ return t.id === id; });
+  if (!tag) return;
+  tag.status = tag.status === 'active' ? 'archived' : 'active';
+  updateStats();
+  filterTable();
+  showToast(tag.status === 'archived' ? 'Tag archived' : 'Tag restored');
+}
+
+function deleteTag(id) {
+  if (!confirm('Delete this tag? It will be removed from any listings using it.')) return;
+  TAGS = TAGS.filter(function(t){ return t.id !== id; });
+  updateStats();
+  filterTable();
+  showToast('Tag deleted');
+}
+
+// ── MODAL ─────────────────────────────────────────────────────
+function openModal(tag) {
+  document.getElementById('modalTitle').textContent = tag ? 'Edit tag' : 'New tag';
+  document.getElementById('editId').value = tag ? tag.id : '';
+  document.getElementById('fName').value = tag ? tag.name.replace(/&amp;/g,'&') : '';
+  document.getElementById('fCat').value = tag ? tag.cat.replace(/&amp;/g,'&') : '';
+  document.getElementById('fPaid').checked = tag ? tag.shows.includes('paid') : true;
+  document.getElementById('fVol').checked = tag ? tag.shows.includes('volunteer') : false;
+  document.getElementById('fStatus').value = tag ? tag.status : 'active';
+  document.getElementById('modalBackdrop').classList.add('is-open');
+  document.getElementById('fName').focus();
+}
+
+function editTag(id) {
+  var tag = TAGS.find(function(t){ return t.id === id; });
+  if (tag) openModal(tag);
+}
+
+function closeModal() {
+  document.getElementById('modalBackdrop').classList.remove('is-open');
+}
+
+function onBackdropClick(e) {
+  if (e.target === document.getElementById('modalBackdrop')) closeModal();
+}
+
+function saveTag() {
+  var name = document.getElementById('fName').value.trim();
+  var cat = document.getElementById('fCat').value;
+  if (!name) { alert('Enter a tag name'); return; }
+  if (!cat) { alert('Choose a parent category'); return; }
+  var shows = [];
+  if (document.getElementById('fPaid').checked) shows.push('paid');
+  if (document.getElementById('fVol').checked) shows.push('volunteer');
+  if (shows.length === 0) { alert('Select at least one listing type'); return; }
+  var status = document.getElementById('fStatus').value;
+  var editId = document.getElementById('editId').value;
+
+  if (editId) {
+    var tag = TAGS.find(function(t){ return t.id === parseInt(editId); });
+    if (tag) { tag.name = name; tag.cat = cat; tag.shows = shows; tag.status = status; }
+    showToast('Tag updated');
+  } else {
+    TAGS.push({ id: nextId++, name: name, cat: cat, shows: shows, status: status });
+    showToast('Tag created');
+  }
+  closeModal();
+  updateStats();
+  filterTable();
+}
+
+// ── TOAST ─────────────────────────────────────────────────────
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('is-visible');
+  setTimeout(function(){ t.classList.remove('is-visible'); }, 2200);
+}
+
+// ── INIT ──────────────────────────────────────────────────────
+updateStats();
+filterTable();
+</script>
+</body>
+</html>

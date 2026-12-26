@@ -1860,7 +1860,7 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
             <button class="al-cat-search-clear" id="catSearchClear" onclick="catClearSearch()" style="display:none">✕</button>
           </div>
 
-          <!-- Flat chip grid — customer flow -->
+          <!-- Paid experience chip grid -->
           <div id="customerCatChips">
             <div class="al-cat-section-label">Adventure</div>
             <div class="al-cat-chips" data-cat="Adventure">
@@ -1870,6 +1870,8 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
               <button class="al-cat-chip" onclick="catChipToggle(this)">Rock climbing</button>
               <button class="al-cat-chip" onclick="catChipToggle(this)">Camping</button>
               <button class="al-cat-chip al-cat-chip--active" onclick="catChipToggle(this)">Scuba &amp; snorkelling</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Surfing</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Kayaking</button>
             </div>
             <div class="al-cat-section-label">Overland expeditions</div>
             <div class="al-cat-chips" data-cat="Overland expeditions">
@@ -1877,6 +1879,7 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
               <button class="al-cat-chip" onclick="catChipToggle(this)">Motorcycle tour</button>
               <button class="al-cat-chip" onclick="catChipToggle(this)">Cycling tour</button>
               <button class="al-cat-chip" onclick="catChipToggle(this)">Camel safari</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Jeep safari</button>
             </div>
             <div class="al-cat-section-label">Nature &amp; wildlife</div>
             <div class="al-cat-chips" data-cat="Nature &amp; wildlife">
@@ -1884,44 +1887,104 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
               <button class="al-cat-chip" onclick="catChipToggle(this)">Jungle safari</button>
               <button class="al-cat-chip" onclick="catChipToggle(this)">Marine wildlife</button>
               <button class="al-cat-chip" onclick="catChipToggle(this)">Stargazing</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Nature walk</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Wildlife photography</button>
             </div>
-            <div class="al-cat-section-label">Wellness</div>
-            <div class="al-cat-chips" data-cat="Wellness">
+            <div class="al-cat-section-label">Wellness &amp; retreat</div>
+            <div class="al-cat-chips" data-cat="Wellness &amp; retreat">
               <button class="al-cat-chip" onclick="catChipToggle(this)">Yoga retreat</button>
               <button class="al-cat-chip" onclick="catChipToggle(this)">Meditation</button>
               <button class="al-cat-chip" onclick="catChipToggle(this)">Ayurveda</button>
               <button class="al-cat-chip" onclick="catChipToggle(this)">Digital detox</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Sound healing</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Silent retreat</button>
             </div>
-            <div class="al-cat-section-label">Immersion</div>
-            <div class="al-cat-chips" data-cat="Immersion">
+            <div class="al-cat-section-label">Immersion &amp; culture</div>
+            <div class="al-cat-chips" data-cat="Immersion &amp; culture">
               <button class="al-cat-chip" onclick="catChipToggle(this)">Farm stay</button>
               <button class="al-cat-chip" onclick="catChipToggle(this)">Cultural homestay</button>
               <button class="al-cat-chip" onclick="catChipToggle(this)">Language immersion</button>
               <button class="al-cat-chip" onclick="catChipToggle(this)">Craft apprenticeship</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Culinary tour</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Heritage walk</button>
             </div>
-            <div class="al-cat-section-label">Learning</div>
-            <div class="al-cat-chips" data-cat="Learning">
+            <div class="al-cat-section-label">Learning &amp; skills</div>
+            <div class="al-cat-chips" data-cat="Learning &amp; skills">
               <button class="al-cat-chip" onclick="catChipToggle(this)">Scuba certification</button>
               <button class="al-cat-chip" onclick="catChipToggle(this)">Yoga teacher training</button>
               <button class="al-cat-chip" onclick="catChipToggle(this)">Cooking classes</button>
               <button class="al-cat-chip" onclick="catChipToggle(this)">Photography</button>
               <button class="al-cat-chip" onclick="catChipToggle(this)">Riding lessons</button>
               <button class="al-cat-chip" onclick="catChipToggle(this)">Arts &amp; crafts</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Pottery</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Music</button>
+            </div>
+            <div class="al-cat-section-label">Arts &amp; media</div>
+            <div class="al-cat-chips" data-cat="Arts &amp; media">
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Filmmaking</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Writing workshop</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Dance</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Theatre</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Street art</button>
             </div>
           </div>
 
-          <!-- Flat chip grid — volunteer flow -->
+          <!-- Volunteer experience chip grid -->
           <div id="volunteerCatChips" style="display:none">
-            <div class="al-cat-section-label">Volunteering</div>
-            <div class="al-cat-chips" data-cat="Volunteering">
-              <button class="al-cat-chip al-cat-chip--active" onclick="catChipToggle(this)">Work exchange</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Teaching</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Conservation</button>
+            <div class="al-cat-section-label">Conservation</div>
+            <div class="al-cat-chips" data-cat="Conservation">
+              <button class="al-cat-chip al-cat-chip--active" onclick="catChipToggle(this)">Marine conservation</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Forest restoration</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Wildlife monitoring</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Coral reef</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Beach clean-up</button>
+            </div>
+            <div class="al-cat-section-label">Nature &amp; wildlife</div>
+            <div class="al-cat-chips" data-cat="Nature &amp; wildlife">
               <button class="al-cat-chip" onclick="catChipToggle(this)">Animal care</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Community &amp; health</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Farming</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Birding research</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Nature walk</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Wildlife photography</button>
+            </div>
+            <div class="al-cat-section-label">Farm &amp; land</div>
+            <div class="al-cat-chips" data-cat="Farm &amp; land">
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Organic farming</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Permaculture</button>
               <button class="al-cat-chip" onclick="catChipToggle(this)">Eco-building</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Arts &amp; media</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Homesteading</button>
+            </div>
+            <div class="al-cat-section-label">Community &amp; care</div>
+            <div class="al-cat-chips" data-cat="Community &amp; care">
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Teaching</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Healthcare support</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Community development</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Women empowerment</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Elder care</button>
+            </div>
+            <div class="al-cat-section-label">Wellness &amp; retreat</div>
+            <div class="al-cat-chips" data-cat="Wellness &amp; retreat">
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Yoga retreat support</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Meditation centre</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Ayurveda centre</button>
+            </div>
+            <div class="al-cat-section-label">Learning &amp; skills</div>
+            <div class="al-cat-chips" data-cat="Learning &amp; skills">
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Research assistance</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Digital &amp; tech</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Language exchange</button>
+            </div>
+            <div class="al-cat-section-label">Arts &amp; media</div>
+            <div class="al-cat-chips" data-cat="Arts &amp; media">
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Documentation</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Social media</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Arts &amp; crafts</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Music &amp; performance</button>
+            </div>
+            <div class="al-cat-section-label">Eco &amp; sustainability</div>
+            <div class="al-cat-chips" data-cat="Eco &amp; sustainability">
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Renewable energy</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Zero waste</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Sustainable agriculture</button>
             </div>
           </div>
 
