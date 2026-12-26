@@ -2086,13 +2086,13 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
             <div class="al-cat-no-results" id="catNoResults" style="display:none">No matches — try a different word.</div>
           </div>
 
-          <!-- Stage 2: Also includes (shown after primary selected) -->
-          <div class="al-secondary-section" id="catSecondarySection" style="display:none">
+          <!-- Stage 2: Also includes (always visible) -->
+          <div class="al-secondary-section" id="catSecondarySection">
             <div class="al-secondary-header">
               <p class="al-stage-label" style="margin:0">Also includes</p>
               <span class="al-sec-counter" id="catSecCounter">0 / 5</span>
             </div>
-            <p class="al-sec-helper">What else does this experience include? Helps guests who search for camping or stargazing find your trekking trip. Up to 5.</p>
+            <p class="al-sec-helper">What else does this experience include? Helps guests discover your listing when they search for specific activities. Up to 5.</p>
 
             <!-- Secondary search -->
             <div class="al-cat-search-wrap">
@@ -2101,8 +2101,13 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
               <button class="al-cat-search-clear" id="catSecSearchClear" onclick="catSecClearSearch()" style="display:none">✕</button>
             </div>
 
-            <!-- Secondary chip grid (cloned from primary panel, populated by JS) -->
-            <div id="catSecChips"></div>
+            <!-- Browse all toggle for secondary -->
+            <div style="margin-bottom:12px">
+              <button class="al-cat-browse-btn" id="catSecBrowseBtn" onclick="catSecToggleBrowse()">Browse all experiences</button>
+            </div>
+
+            <!-- Secondary chip grid (populated by JS) -->
+            <div id="catSecChips" style="display:none"></div>
             <div class="al-cat-no-results" id="catSecNoResults" style="display:none">No matches — try a different word.</div>
           </div>
         </div>
@@ -3576,14 +3581,17 @@ function goBack() {
 function setFlow(btn) {
   document.querySelectorAll('.al-flow-opt').forEach(function(b){ b.classList.remove('al-flow-opt--active'); });
   btn.classList.add('al-flow-opt--active');
-  var isVol = btn.dataset.flow === 'volunteers';
-  // Hide both panels on flow switch; active one will show on search/browse
+  // Hide both panels on flow switch
   document.getElementById('customerCatChips').style.display = 'none';
   document.getElementById('volunteerCatChips').style.display = 'none';
   // Reset category state when switching flow
   catReset();
-  // Track which panel is "current" via browse btn
-  document.getElementById('catBrowseBtn').classList.remove('is-open');
+  // Reset browse btns
+  var bb = document.getElementById('catBrowseBtn');
+  if (bb) { bb.classList.remove('is-open'); bb.textContent = 'Browse all experiences'; }
+  var sb = document.getElementById('catSecBrowseBtn');
+  if (sb) { sb.classList.remove('is-open'); sb.textContent = 'Browse all experiences'; }
+  document.getElementById('catSecChips').style.display = 'none';
 }
 
 // Returns the panel relevant to the current flow (regardless of visibility)
@@ -3622,7 +3630,7 @@ var SEC_MAX = 5;
 function catReset() {
   catPrimary = null;
   catSecondary = [];
-  // Hide chip panels and reset browse btn
+  // Hide chip panels and reset browse btns
   document.getElementById('customerCatChips').style.display = 'none';
   document.getElementById('volunteerCatChips').style.display = 'none';
   var browseBtn = document.getElementById('catBrowseBtn');
@@ -3634,8 +3642,9 @@ function catReset() {
   catPrimaryClearSearch();
   catSecClearSearch();
   document.getElementById('catPrimaryDisplay').innerHTML = '<span class="al-primary-empty" id="catPrimaryEmpty">No primary experience selected yet</span>';
-  document.getElementById('catSecondarySection').style.display = 'none';
   document.getElementById('catNoResults').style.display = 'none';
+  // Rebuild secondary with full list (no primary to exclude)
+  catBuildSecondary();
 }
 
 // PRIMARY — select a chip
@@ -3687,9 +3696,12 @@ function catPrimarySelect(chip) {
     + '<button class="al-primary-pill-remove" onclick="catReset()" title="Change">✕</button>'
     + '</span>';
 
-  // Build secondary chip grid (all chips except primary chip's label)
+  // Build secondary chip grid (excludes chosen primary chip)
+  var secWasOpen = document.getElementById('catSecBrowseBtn') && document.getElementById('catSecBrowseBtn').classList.contains('is-open');
   catBuildSecondary();
-  document.getElementById('catSecondarySection').style.display = 'block';
+  if (!secWasOpen) {
+    document.getElementById('catSecChips').style.display = 'none';
+  }
   catSecClearSearch();
 }
 
@@ -3790,6 +3802,16 @@ function catSecFilter() {
   var query = document.getElementById('catSecSearch').value.trim().toLowerCase();
   document.getElementById('catSecSearchClear').style.display = query ? '' : 'none';
   var panel = document.getElementById('catSecChips');
+  if (query) {
+    panel.style.display = 'block';
+    var browseBtn = document.getElementById('catSecBrowseBtn');
+    if (browseBtn) browseBtn.classList.remove('is-open');
+  } else {
+    var browseBtn = document.getElementById('catSecBrowseBtn');
+    if (!browseBtn || !browseBtn.classList.contains('is-open')) {
+      panel.style.display = 'none';
+    }
+  }
   _filterPanel(panel, query, 'catSecNoResults');
 }
 
@@ -3804,6 +3826,28 @@ function catSecClearSearch() {
   panel.querySelectorAll('.al-cat-chips, .al-cat-section-label').forEach(function(el){ el.style.display = ''; });
   var nr = document.getElementById('catSecNoResults');
   if (nr) nr.style.display = 'none';
+  // Hide panel unless browse is open
+  var browseBtn = document.getElementById('catSecBrowseBtn');
+  if (!browseBtn || !browseBtn.classList.contains('is-open')) {
+    panel.style.display = 'none';
+  }
+}
+
+// Browse all toggle for secondary
+function catSecToggleBrowse() {
+  var btn = document.getElementById('catSecBrowseBtn');
+  var panel = document.getElementById('catSecChips');
+  var isOpen = btn.classList.contains('is-open');
+  if (isOpen) {
+    panel.style.display = 'none';
+    btn.classList.remove('is-open');
+    btn.textContent = 'Browse all experiences';
+  } else {
+    panel.style.display = 'block';
+    btn.classList.add('is-open');
+    btn.textContent = 'Hide all';
+    catSecClearSearch();
+  }
 }
 
 // Shared filter helper
@@ -4739,6 +4783,8 @@ buildProgress();
 updateFooter();
 tryItRebuildChips();
 _tryItRenderInventory();
+// Build secondary category chips on load (full list, no primary excluded yet)
+catBuildSecondary();
 </script>
 </body>
 </html>
