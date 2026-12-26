@@ -495,6 +495,86 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
 }
 
 /* ── CATEGORY CHIP PICKER ─────────────────────────────────── */
+/* Stage labels */
+.al-stage-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9ca3af;
+  margin-bottom: 8px;
+}
+/* Primary selected chip display */
+.al-primary-selected {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-height: 36px;
+  margin-bottom: 16px;
+}
+.al-primary-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #101828;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 100px;
+  padding: 6px 14px;
+}
+.al-primary-pill-remove {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.6);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.15s;
+}
+.al-primary-pill-remove:hover { color: #fff; }
+.al-primary-empty {
+  font-size: 13px;
+  color: #9ca3af;
+  font-style: italic;
+}
+/* Stage 2 secondary section */
+.al-secondary-section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1.5px solid #f3f4f6;
+  animation: catStageIn 0.22s ease;
+}
+@keyframes catStageIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.al-secondary-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.al-sec-counter {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: #9ca3af;
+  transition: color 0.15s;
+}
+.al-sec-counter--at-limit { color: var(--orange); }
+.al-sec-helper {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Search input (shared for both stages) */
 .al-cat-search-wrap {
   display: flex;
   align-items: center;
@@ -503,7 +583,7 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
   border: 1.5px solid #e5e7eb;
   border-radius: 8px;
   padding: 8px 12px;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
   transition: border-color 0.15s;
 }
 .al-cat-search-wrap:focus-within { border-color: var(--orange); }
@@ -555,62 +635,43 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
   border-radius: 100px;
   padding: 6px 14px;
   cursor: pointer;
-  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  transition: border-color 0.15s, color 0.15s, background 0.15s, opacity 0.15s;
   white-space: nowrap;
 }
 .al-cat-chip:hover { border-color: #9ca3af; color: var(--near-black); }
+/* Primary active — orange fill */
+.al-cat-chip--primary-active {
+  background: var(--orange);
+  color: #fff;
+  border-color: var(--orange);
+  font-weight: 600;
+}
+.al-cat-chip--primary-active:hover { background: #d93e00; border-color: #d93e00; }
+/* Secondary active — dark fill */
 .al-cat-chip--active {
   background: #101828;
   color: #fff;
   border-color: #101828;
 }
 .al-cat-chip--active:hover { background: #1f2937; border-color: #1f2937; }
+/* Faded — primary chosen, this chip is not it */
+.al-cat-chip--faded {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+/* Disabled — secondary limit reached */
+.al-cat-chip--disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
 .al-cat-chip--hidden { display: none; }
 
 .al-cat-no-results {
   font-size: 13px;
   color: var(--grey-muted);
   padding: 12px 0;
-}
-
-/* Derived category bar */
-.al-cat-derived {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid #f3f4f6;
-}
-.al-cat-derived-label {
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: #9ca3af;
-  flex-shrink: 0;
-}
-.al-cat-derived-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.al-cat-derived-pill {
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--orange);
-  background: #fff7ed;
-  border: 1.5px solid #fed7aa;
-  border-radius: 100px;
-  padding: 3px 12px;
-}
-.al-cat-derived--empty .al-cat-derived-pills::after {
-  content: 'None selected yet';
-  font-size: 12px;
-  color: #9ca3af;
-  font-style: italic;
 }
 
 /* ── FLOW OPTIONS (customers / volunteers) ────────────────── */
@@ -1851,152 +1912,174 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
         <!-- Card 2: Category -->
         <div class="al-card">
           <div class="al-card-title">2 · What is it about?</div>
-          <p class="al-hint" style="margin-bottom:14px">Search or browse — select everything that fits. We'll figure out the main category.</p>
 
-          <!-- Search box -->
-          <div class="al-cat-search-wrap">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex-shrink:0;color:#9ca3af"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.4"/><path d="M10 10l2.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-            <input class="al-cat-search" id="catSearch" type="text" placeholder="e.g. scuba, yoga, trekking…" oninput="catFilterChips()" />
-            <button class="al-cat-search-clear" id="catSearchClear" onclick="catClearSearch()" style="display:none">✕</button>
+          <!-- Stage 1: Primary experience -->
+          <div style="margin-bottom:20px">
+            <p class="al-stage-label" style="margin-bottom:6px">Primary experience <span style="color:#ef4444;font-size:11px">required</span></p>
+            <p class="al-hint" style="margin-bottom:12px">Search and pick the one thing guests will mainly do. This sets your category.</p>
+
+            <!-- Primary search -->
+            <div class="al-cat-search-wrap">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex-shrink:0;color:#9ca3af"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.4"/><path d="M10 10l2.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <input class="al-cat-search" id="catPrimarySearch" type="text" placeholder="e.g. trekking, yoga, pottery…" oninput="catPrimaryFilter()" />
+              <button class="al-cat-search-clear" id="catPrimarySearchClear" onclick="catPrimaryClearSearch()" style="display:none">✕</button>
+            </div>
+
+            <!-- Selected primary display -->
+            <div class="al-primary-selected" id="catPrimaryDisplay">
+              <span class="al-primary-empty" id="catPrimaryEmpty">No primary experience selected yet</span>
+            </div>
+
+            <!-- Paid experience chip grid (primary mode) -->
+            <div id="customerCatChips">
+              <div class="al-cat-section-label">Adventure</div>
+              <div class="al-cat-chips" data-cat="Adventure">
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Trekking</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Rafting</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Paragliding</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Rock climbing</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Camping</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Scuba &amp; snorkelling</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Surfing</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Kayaking</button>
+              </div>
+              <div class="al-cat-section-label">Overland expeditions</div>
+              <div class="al-cat-chips" data-cat="Overland expeditions">
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Road trip</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Motorcycle tour</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Cycling tour</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Camel safari</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Jeep safari</button>
+              </div>
+              <div class="al-cat-section-label">Nature &amp; wildlife</div>
+              <div class="al-cat-chips" data-cat="Nature &amp; wildlife">
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Birding</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Jungle safari</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Marine wildlife</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Stargazing</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Nature walk</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Wildlife photography</button>
+              </div>
+              <div class="al-cat-section-label">Wellness &amp; retreat</div>
+              <div class="al-cat-chips" data-cat="Wellness &amp; retreat">
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Yoga retreat</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Meditation</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Ayurveda</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Digital detox</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Sound healing</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Silent retreat</button>
+              </div>
+              <div class="al-cat-section-label">Immersion &amp; culture</div>
+              <div class="al-cat-chips" data-cat="Immersion &amp; culture">
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Farm stay</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Cultural homestay</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Language immersion</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Craft apprenticeship</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Culinary tour</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Heritage walk</button>
+              </div>
+              <div class="al-cat-section-label">Learning &amp; skills</div>
+              <div class="al-cat-chips" data-cat="Learning &amp; skills">
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Scuba certification</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Yoga teacher training</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Cooking classes</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Photography</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Riding lessons</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Arts &amp; crafts</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Pottery</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Music</button>
+              </div>
+              <div class="al-cat-section-label">Arts &amp; media</div>
+              <div class="al-cat-chips" data-cat="Arts &amp; media">
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Filmmaking</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Writing workshop</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Dance</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Theatre</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Street art</button>
+              </div>
+            </div>
+
+            <!-- Volunteer experience chip grid (primary mode) -->
+            <div id="volunteerCatChips" style="display:none">
+              <div class="al-cat-section-label">Conservation</div>
+              <div class="al-cat-chips" data-cat="Conservation">
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Marine conservation</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Forest restoration</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Wildlife monitoring</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Coral reef</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Beach clean-up</button>
+              </div>
+              <div class="al-cat-section-label">Nature &amp; wildlife</div>
+              <div class="al-cat-chips" data-cat="Nature &amp; wildlife">
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Animal care</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Birding research</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Nature walk</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Wildlife photography</button>
+              </div>
+              <div class="al-cat-section-label">Farm &amp; land</div>
+              <div class="al-cat-chips" data-cat="Farm &amp; land">
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Organic farming</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Permaculture</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Eco-building</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Homesteading</button>
+              </div>
+              <div class="al-cat-section-label">Community &amp; care</div>
+              <div class="al-cat-chips" data-cat="Community &amp; care">
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Teaching</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Healthcare support</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Community development</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Women empowerment</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Elder care</button>
+              </div>
+              <div class="al-cat-section-label">Wellness &amp; retreat</div>
+              <div class="al-cat-chips" data-cat="Wellness &amp; retreat">
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Yoga retreat support</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Meditation centre</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Ayurveda centre</button>
+              </div>
+              <div class="al-cat-section-label">Learning &amp; skills</div>
+              <div class="al-cat-chips" data-cat="Learning &amp; skills">
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Research assistance</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Digital &amp; tech</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Language exchange</button>
+              </div>
+              <div class="al-cat-section-label">Arts &amp; media</div>
+              <div class="al-cat-chips" data-cat="Arts &amp; media">
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Documentation</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Social media</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Arts &amp; crafts</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Music &amp; performance</button>
+              </div>
+              <div class="al-cat-section-label">Eco &amp; sustainability</div>
+              <div class="al-cat-chips" data-cat="Eco &amp; sustainability">
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Renewable energy</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Zero waste</button>
+                <button class="al-cat-chip" onclick="catPrimarySelect(this)">Sustainable agriculture</button>
+              </div>
+            </div>
+
+            <!-- No results -->
+            <div class="al-cat-no-results" id="catNoResults" style="display:none">No matches — try a different word.</div>
           </div>
 
-          <!-- Paid experience chip grid -->
-          <div id="customerCatChips">
-            <div class="al-cat-section-label">Adventure</div>
-            <div class="al-cat-chips" data-cat="Adventure">
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Trekking</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Rafting</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Paragliding</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Rock climbing</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Camping</button>
-              <button class="al-cat-chip al-cat-chip--active" onclick="catChipToggle(this)">Scuba &amp; snorkelling</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Surfing</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Kayaking</button>
+          <!-- Stage 2: Also includes (shown after primary selected) -->
+          <div class="al-secondary-section" id="catSecondarySection" style="display:none">
+            <div class="al-secondary-header">
+              <p class="al-stage-label" style="margin:0">Also includes</p>
+              <span class="al-sec-counter" id="catSecCounter">0 / 5</span>
             </div>
-            <div class="al-cat-section-label">Overland expeditions</div>
-            <div class="al-cat-chips" data-cat="Overland expeditions">
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Road trip</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Motorcycle tour</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Cycling tour</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Camel safari</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Jeep safari</button>
-            </div>
-            <div class="al-cat-section-label">Nature &amp; wildlife</div>
-            <div class="al-cat-chips" data-cat="Nature &amp; wildlife">
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Birding</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Jungle safari</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Marine wildlife</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Stargazing</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Nature walk</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Wildlife photography</button>
-            </div>
-            <div class="al-cat-section-label">Wellness &amp; retreat</div>
-            <div class="al-cat-chips" data-cat="Wellness &amp; retreat">
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Yoga retreat</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Meditation</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Ayurveda</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Digital detox</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Sound healing</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Silent retreat</button>
-            </div>
-            <div class="al-cat-section-label">Immersion &amp; culture</div>
-            <div class="al-cat-chips" data-cat="Immersion &amp; culture">
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Farm stay</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Cultural homestay</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Language immersion</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Craft apprenticeship</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Culinary tour</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Heritage walk</button>
-            </div>
-            <div class="al-cat-section-label">Learning &amp; skills</div>
-            <div class="al-cat-chips" data-cat="Learning &amp; skills">
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Scuba certification</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Yoga teacher training</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Cooking classes</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Photography</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Riding lessons</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Arts &amp; crafts</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Pottery</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Music</button>
-            </div>
-            <div class="al-cat-section-label">Arts &amp; media</div>
-            <div class="al-cat-chips" data-cat="Arts &amp; media">
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Filmmaking</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Writing workshop</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Dance</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Theatre</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Street art</button>
-            </div>
-          </div>
+            <p class="al-sec-helper">What else does this experience include? Helps guests who search for camping or stargazing find your trekking trip. Up to 5.</p>
 
-          <!-- Volunteer experience chip grid -->
-          <div id="volunteerCatChips" style="display:none">
-            <div class="al-cat-section-label">Conservation</div>
-            <div class="al-cat-chips" data-cat="Conservation">
-              <button class="al-cat-chip al-cat-chip--active" onclick="catChipToggle(this)">Marine conservation</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Forest restoration</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Wildlife monitoring</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Coral reef</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Beach clean-up</button>
+            <!-- Secondary search -->
+            <div class="al-cat-search-wrap">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex-shrink:0;color:#9ca3af"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.4"/><path d="M10 10l2.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <input class="al-cat-search" id="catSecSearch" type="text" placeholder="e.g. camping, stargazing…" oninput="catSecFilter()" />
+              <button class="al-cat-search-clear" id="catSecSearchClear" onclick="catSecClearSearch()" style="display:none">✕</button>
             </div>
-            <div class="al-cat-section-label">Nature &amp; wildlife</div>
-            <div class="al-cat-chips" data-cat="Nature &amp; wildlife">
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Animal care</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Birding research</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Nature walk</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Wildlife photography</button>
-            </div>
-            <div class="al-cat-section-label">Farm &amp; land</div>
-            <div class="al-cat-chips" data-cat="Farm &amp; land">
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Organic farming</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Permaculture</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Eco-building</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Homesteading</button>
-            </div>
-            <div class="al-cat-section-label">Community &amp; care</div>
-            <div class="al-cat-chips" data-cat="Community &amp; care">
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Teaching</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Healthcare support</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Community development</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Women empowerment</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Elder care</button>
-            </div>
-            <div class="al-cat-section-label">Wellness &amp; retreat</div>
-            <div class="al-cat-chips" data-cat="Wellness &amp; retreat">
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Yoga retreat support</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Meditation centre</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Ayurveda centre</button>
-            </div>
-            <div class="al-cat-section-label">Learning &amp; skills</div>
-            <div class="al-cat-chips" data-cat="Learning &amp; skills">
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Research assistance</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Digital &amp; tech</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Language exchange</button>
-            </div>
-            <div class="al-cat-section-label">Arts &amp; media</div>
-            <div class="al-cat-chips" data-cat="Arts &amp; media">
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Documentation</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Social media</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Arts &amp; crafts</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Music &amp; performance</button>
-            </div>
-            <div class="al-cat-section-label">Eco &amp; sustainability</div>
-            <div class="al-cat-chips" data-cat="Eco &amp; sustainability">
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Renewable energy</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Zero waste</button>
-              <button class="al-cat-chip" onclick="catChipToggle(this)">Sustainable agriculture</button>
-            </div>
-          </div>
 
-          <!-- No results state -->
-          <div class="al-cat-no-results" id="catNoResults" style="display:none">No matches — try a different word.</div>
-
-          <!-- Auto-derived main category -->
-          <div class="al-cat-derived" id="catDerived">
-            <span class="al-cat-derived-label">Main category</span>
-            <div class="al-cat-derived-pills" id="catDerivedPills">
-              <span class="al-cat-derived-pill">Adventure</span>
-            </div>
+            <!-- Secondary chip grid (cloned from primary panel, populated by JS) -->
+            <div id="catSecChips"></div>
+            <div class="al-cat-no-results" id="catSecNoResults" style="display:none">No matches — try a different word.</div>
           </div>
         </div>
 
@@ -3472,85 +3555,195 @@ function setFlow(btn) {
   var isVol = btn.dataset.flow === 'volunteers';
   document.getElementById('customerCatChips').style.display = isVol ? 'none' : 'block';
   document.getElementById('volunteerCatChips').style.display = isVol ? 'block' : 'none';
-  // Clear search when switching flow
-  catClearSearch();
-  catUpdateDerived();
+  // Reset category state when switching flow
+  catReset();
 }
 
-// ── CATEGORY CHIP PICKER ────────────────────────────────────
-function catChipToggle(chip) {
-  chip.classList.toggle('al-cat-chip--active');
-  catUpdateDerived();
+// ── CATEGORY CHIP PICKER — TWO-STAGE ───────────────────────
+// State
+var catPrimary = null; // { label, cat, chip }
+var catSecondary = []; // array of { label, chip }
+var SEC_MAX = 5;
+
+function catReset() {
+  catPrimary = null;
+  catSecondary = [];
+  // Remove all active/faded/disabled states from primary chips
+  document.querySelectorAll('#customerCatChips .al-cat-chip, #volunteerCatChips .al-cat-chip').forEach(function(c){
+    c.classList.remove('al-cat-chip--primary-active','al-cat-chip--faded','al-cat-chip--active','al-cat-chip--disabled','al-cat-chip--hidden');
+  });
+  catPrimaryClearSearch();
+  catSecClearSearch();
+  document.getElementById('catPrimaryDisplay').innerHTML = '<span class="al-primary-empty" id="catPrimaryEmpty">No primary experience selected yet</span>';
+  document.getElementById('catSecondarySection').style.display = 'none';
+  document.getElementById('catNoResults').style.display = 'none';
 }
 
-function catFilterChips() {
-  var query = document.getElementById('catSearch').value.trim().toLowerCase();
-  var clearBtn = document.getElementById('catSearchClear');
-  clearBtn.style.display = query ? '' : 'none';
+// PRIMARY — select a chip
+function catPrimarySelect(chip) {
+  var label = chip.textContent.trim();
+  var group = chip.closest('.al-cat-chips');
+  var cat = group ? group.dataset.cat : '';
 
-  // Determine active panel
-  var panel = document.getElementById('customerCatChips').style.display !== 'none'
+  // If clicking the already-selected primary → deselect
+  if (catPrimary && catPrimary.label === label) {
+    catReset();
+    return;
+  }
+
+  // Clear any old primary styling
+  document.querySelectorAll('#customerCatChips .al-cat-chip, #volunteerCatChips .al-cat-chip').forEach(function(c){
+    c.classList.remove('al-cat-chip--primary-active','al-cat-chip--faded');
+  });
+  // Clear old secondary state
+  catSecondary = [];
+
+  // Activate this chip
+  chip.classList.add('al-cat-chip--primary-active');
+  // Fade all others
+  var activePanel = document.getElementById('customerCatChips').style.display !== 'none'
+    ? document.getElementById('customerCatChips')
+    : document.getElementById('volunteerCatChips');
+  activePanel.querySelectorAll('.al-cat-chip').forEach(function(c){
+    if (c !== chip) c.classList.add('al-cat-chip--faded');
+  });
+
+  catPrimary = { label: label, cat: cat };
+
+  // Update primary display
+  var display = document.getElementById('catPrimaryDisplay');
+  display.innerHTML =
+    '<span class="al-primary-pill">'
+    + '<span>' + label + '</span>'
+    + '<span style="font-size:10px;font-weight:400;opacity:0.6;margin-left:4px">' + cat + '</span>'
+    + '<button class="al-primary-pill-remove" onclick="catReset()" title="Change">✕</button>'
+    + '</span>';
+
+  // Build secondary chip grid (all chips except primary chip's label)
+  catBuildSecondary();
+  document.getElementById('catSecondarySection').style.display = 'block';
+  catSecClearSearch();
+}
+
+// Build secondary chip grid from the active panel's tags, excluding primary
+function catBuildSecondary() {
+  var activePanel = document.getElementById('customerCatChips').style.display !== 'none'
     ? document.getElementById('customerCatChips')
     : document.getElementById('volunteerCatChips');
 
+  var html = '';
+  activePanel.querySelectorAll('.al-cat-chips').forEach(function(group){
+    var cat = group.dataset.cat || '';
+    var chips = Array.from(group.querySelectorAll('.al-cat-chip'));
+    var validChips = chips.filter(function(c){ return c.textContent.trim() !== catPrimary.label; });
+    if (validChips.length === 0) return;
+    var labelEl = group.previousElementSibling;
+    var labelText = (labelEl && labelEl.classList.contains('al-cat-section-label')) ? labelEl.textContent : cat;
+    html += '<div class="al-cat-section-label" data-sec-label="' + cat + '">' + labelText + '</div>';
+    html += '<div class="al-cat-chips" data-sec-cat="' + cat + '">';
+    validChips.forEach(function(c){
+      var lbl = c.textContent.trim();
+      html += '<button class="al-cat-chip" onclick="catSecToggle(this)">' + lbl + '</button>';
+    });
+    html += '</div>';
+  });
+  document.getElementById('catSecChips').innerHTML = html;
+  catSecUpdateCounter();
+}
+
+// SECONDARY — toggle a chip
+function catSecToggle(chip) {
+  var label = chip.textContent.trim();
+  var already = catSecondary.findIndex(function(s){ return s.label === label; });
+  if (already !== -1) {
+    // Deselect
+    catSecondary.splice(already, 1);
+    chip.classList.remove('al-cat-chip--active');
+  } else {
+    if (catSecondary.length >= SEC_MAX) return; // at limit — ignore
+    catSecondary.push({ label: label });
+    chip.classList.add('al-cat-chip--active');
+  }
+  catSecUpdateCounter();
+}
+
+function catSecUpdateCounter() {
+  var cnt = catSecondary.length;
+  var el = document.getElementById('catSecCounter');
+  if (!el) return;
+  el.textContent = cnt + ' / ' + SEC_MAX;
+  el.classList.toggle('al-sec-counter--at-limit', cnt >= SEC_MAX);
+  // Disable remaining chips when at limit
+  document.querySelectorAll('#catSecChips .al-cat-chip').forEach(function(c){
+    var isActive = c.classList.contains('al-cat-chip--active');
+    c.classList.toggle('al-cat-chip--disabled', cnt >= SEC_MAX && !isActive);
+  });
+}
+
+// PRIMARY search filter
+function catPrimaryFilter() {
+  var query = document.getElementById('catPrimarySearch').value.trim().toLowerCase();
+  document.getElementById('catPrimarySearchClear').style.display = query ? '' : 'none';
+  var activePanel = document.getElementById('customerCatChips').style.display !== 'none'
+    ? document.getElementById('customerCatChips')
+    : document.getElementById('volunteerCatChips');
+  _filterPanel(activePanel, query, 'catNoResults');
+}
+
+function catPrimaryClearSearch() {
+  var inp = document.getElementById('catPrimarySearch');
+  if (inp) inp.value = '';
+  var clr = document.getElementById('catPrimarySearchClear');
+  if (clr) clr.style.display = 'none';
+  document.querySelectorAll('#customerCatChips .al-cat-chip, #volunteerCatChips .al-cat-chip').forEach(function(c){
+    c.classList.remove('al-cat-chip--hidden');
+  });
+  document.querySelectorAll('#customerCatChips .al-cat-chips, #customerCatChips .al-cat-section-label, #volunteerCatChips .al-cat-chips, #volunteerCatChips .al-cat-section-label').forEach(function(el){ el.style.display = ''; });
+  var nr = document.getElementById('catNoResults');
+  if (nr) nr.style.display = 'none';
+}
+
+// SECONDARY search filter
+function catSecFilter() {
+  var query = document.getElementById('catSecSearch').value.trim().toLowerCase();
+  document.getElementById('catSecSearchClear').style.display = query ? '' : 'none';
+  var panel = document.getElementById('catSecChips');
+  _filterPanel(panel, query, 'catSecNoResults');
+}
+
+function catSecClearSearch() {
+  var inp = document.getElementById('catSecSearch');
+  if (inp) inp.value = '';
+  var clr = document.getElementById('catSecSearchClear');
+  if (clr) clr.style.display = 'none';
+  var panel = document.getElementById('catSecChips');
+  if (!panel) return;
+  panel.querySelectorAll('.al-cat-chip').forEach(function(c){ c.classList.remove('al-cat-chip--hidden'); });
+  panel.querySelectorAll('.al-cat-chips, .al-cat-section-label').forEach(function(el){ el.style.display = ''; });
+  var nr = document.getElementById('catSecNoResults');
+  if (nr) nr.style.display = 'none';
+}
+
+// Shared filter helper
+function _filterPanel(panel, query, noResultsId) {
+  if (!panel) return;
   var anyVisible = false;
   var sectionLabels = panel.querySelectorAll('.al-cat-section-label');
   var chipGroups = panel.querySelectorAll('.al-cat-chips');
-
   chipGroups.forEach(function(group, i) {
     var chips = group.querySelectorAll('.al-cat-chip');
     var groupHasMatch = false;
     chips.forEach(function(chip) {
-      var text = chip.textContent.toLowerCase();
-      var match = !query || text.includes(query);
+      var match = !query || chip.textContent.toLowerCase().includes(query);
       chip.classList.toggle('al-cat-chip--hidden', !match);
       if (match) groupHasMatch = true;
     });
-    if (sectionLabels[i]) {
-      sectionLabels[i].style.display = groupHasMatch ? '' : 'none';
-    }
+    if (sectionLabels[i]) sectionLabels[i].style.display = groupHasMatch ? '' : 'none';
     group.style.display = groupHasMatch ? '' : 'none';
     if (groupHasMatch) anyVisible = true;
   });
-
-  document.getElementById('catNoResults').style.display = anyVisible ? 'none' : '';
-}
-
-function catClearSearch() {
-  var inp = document.getElementById('catSearch');
-  if (inp) inp.value = '';
-  document.getElementById('catSearchClear').style.display = 'none';
-  // Show all chips
-  document.querySelectorAll('.al-cat-chip').forEach(function(c){ c.classList.remove('al-cat-chip--hidden'); });
-  document.querySelectorAll('.al-cat-chips, .al-cat-section-label').forEach(function(el){ el.style.display = ''; });
-  document.getElementById('catNoResults').style.display = 'none';
-}
-
-function catUpdateDerived() {
-  // Count active chips per parent group (data-cat attribute)
-  var counts = {};
-  document.querySelectorAll('.al-cat-chips').forEach(function(group) {
-    var cat = group.dataset.cat;
-    if (!cat) return;
-    var active = group.querySelectorAll('.al-cat-chip--active').length;
-    if (active > 0) counts[cat] = (counts[cat] || 0) + active;
-  });
-
-  var derived = document.getElementById('catDerived');
-  var pillsEl = document.getElementById('catDerivedPills');
-  var cats = Object.keys(counts);
-
-  if (cats.length === 0) {
-    derived.classList.add('al-cat-derived--empty');
-    pillsEl.innerHTML = '';
-  } else {
-    derived.classList.remove('al-cat-derived--empty');
-    // Sort by count descending, show all matched categories
-    cats.sort(function(a, b){ return counts[b] - counts[a]; });
-    pillsEl.innerHTML = cats.map(function(c){
-      return '<span class="al-cat-derived-pill">' + c + '</span>';
-    }).join('');
-  }
+  var nr = document.getElementById(noResultsId);
+  if (nr) nr.style.display = anyVisible ? 'none' : '';
 }
 
 // ── TOGGLE PAIRS ───────────────────────────────────────────
