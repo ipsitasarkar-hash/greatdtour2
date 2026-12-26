@@ -494,6 +494,125 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
   transform: rotate(-45deg);
 }
 
+/* ── CATEGORY CHIP PICKER ─────────────────────────────────── */
+.al-cat-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f9fafb;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 20px;
+  transition: border-color 0.15s;
+}
+.al-cat-search-wrap:focus-within { border-color: var(--orange); }
+.al-cat-search {
+  flex: 1;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--near-black);
+  background: transparent;
+  border: none;
+  outline: none;
+}
+.al-cat-search::placeholder { color: #9ca3af; }
+.al-cat-search-clear {
+  background: none;
+  border: none;
+  font-size: 12px;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+  transition: color 0.15s;
+}
+.al-cat-search-clear:hover { color: var(--near-black); }
+
+.al-cat-section-label {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9ca3af;
+  margin: 16px 0 8px;
+}
+.al-cat-section-label:first-child { margin-top: 0; }
+
+.al-cat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.al-cat-chip {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  background: #fff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 100px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+.al-cat-chip:hover { border-color: #9ca3af; color: var(--near-black); }
+.al-cat-chip--active {
+  background: #101828;
+  color: #fff;
+  border-color: #101828;
+}
+.al-cat-chip--active:hover { background: #1f2937; border-color: #1f2937; }
+.al-cat-chip--hidden { display: none; }
+
+.al-cat-no-results {
+  font-size: 13px;
+  color: var(--grey-muted);
+  padding: 12px 0;
+}
+
+/* Derived category bar */
+.al-cat-derived {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #f3f4f6;
+}
+.al-cat-derived-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #9ca3af;
+  flex-shrink: 0;
+}
+.al-cat-derived-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.al-cat-derived-pill {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--orange);
+  background: #fff7ed;
+  border: 1.5px solid #fed7aa;
+  border-radius: 100px;
+  padding: 3px 12px;
+}
+.al-cat-derived--empty .al-cat-derived-pills::after {
+  content: 'None selected yet';
+  font-size: 12px;
+  color: #9ca3af;
+  font-style: italic;
+}
+
 /* ── FLOW OPTIONS (customers / volunteers) ────────────────── */
 .al-flow-opts {
   display: grid;
@@ -1732,127 +1851,88 @@ input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
         <!-- Card 2: Category -->
         <div class="al-card">
           <div class="al-card-title">2 · What is it about?</div>
-          <p class="al-hint" style="margin-bottom:14px">Pick a category, then up to 3 sub-categories.</p>
+          <p class="al-hint" style="margin-bottom:14px">Search or browse — select everything that fits. We'll figure out the main category.</p>
 
-          <!-- Customer flow categories -->
-          <div id="customerCats">
-            <div class="al-accordion-item">
-              <div class="al-accordion-head is-open" onclick="toggleAccordion(this)">
-                <input type="checkbox" class="al-accordion-cb" checked />
-                <span class="al-accordion-name">Adventure</span>
-                <svg class="al-accordion-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <div class="al-accordion-body is-open">
-                <div class="al-subcat-grid">
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Trekking</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Rafting</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Paragliding</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Rock climbing</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Camping</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" checked /> Scuba &amp; snorkelling</label>
-                </div>
-              </div>
+          <!-- Search box -->
+          <div class="al-cat-search-wrap">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex-shrink:0;color:#9ca3af"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.4"/><path d="M10 10l2.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <input class="al-cat-search" id="catSearch" type="text" placeholder="e.g. scuba, yoga, trekking…" oninput="catFilterChips()" />
+            <button class="al-cat-search-clear" id="catSearchClear" onclick="catClearSearch()" style="display:none">✕</button>
+          </div>
+
+          <!-- Flat chip grid — customer flow -->
+          <div id="customerCatChips">
+            <div class="al-cat-section-label">Adventure</div>
+            <div class="al-cat-chips" data-cat="Adventure">
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Trekking</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Rafting</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Paragliding</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Rock climbing</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Camping</button>
+              <button class="al-cat-chip al-cat-chip--active" onclick="catChipToggle(this)">Scuba &amp; snorkelling</button>
             </div>
-            <div class="al-accordion-item">
-              <div class="al-accordion-head" onclick="toggleAccordion(this)">
-                <input type="checkbox" class="al-accordion-cb" />
-                <span class="al-accordion-name">Overland expeditions</span>
-                <svg class="al-accordion-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <div class="al-accordion-body">
-                <div class="al-subcat-grid">
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Road trip</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Motorcycle tour</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Cycling tour</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Camel safari</label>
-                </div>
-              </div>
+            <div class="al-cat-section-label">Overland expeditions</div>
+            <div class="al-cat-chips" data-cat="Overland expeditions">
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Road trip</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Motorcycle tour</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Cycling tour</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Camel safari</button>
             </div>
-            <div class="al-accordion-item">
-              <div class="al-accordion-head" onclick="toggleAccordion(this)">
-                <input type="checkbox" class="al-accordion-cb" />
-                <span class="al-accordion-name">Nature &amp; wildlife</span>
-                <svg class="al-accordion-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <div class="al-accordion-body">
-                <div class="al-subcat-grid">
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Birding</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Jungle safari</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Marine wildlife</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Stargazing</label>
-                </div>
-              </div>
+            <div class="al-cat-section-label">Nature &amp; wildlife</div>
+            <div class="al-cat-chips" data-cat="Nature &amp; wildlife">
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Birding</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Jungle safari</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Marine wildlife</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Stargazing</button>
             </div>
-            <div class="al-accordion-item">
-              <div class="al-accordion-head" onclick="toggleAccordion(this)">
-                <input type="checkbox" class="al-accordion-cb" />
-                <span class="al-accordion-name">Wellness</span>
-                <svg class="al-accordion-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <div class="al-accordion-body">
-                <div class="al-subcat-grid">
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Yoga retreat</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Meditation</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Ayurveda</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Digital detox</label>
-                </div>
-              </div>
+            <div class="al-cat-section-label">Wellness</div>
+            <div class="al-cat-chips" data-cat="Wellness">
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Yoga retreat</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Meditation</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Ayurveda</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Digital detox</button>
             </div>
-            <div class="al-accordion-item">
-              <div class="al-accordion-head" onclick="toggleAccordion(this)">
-                <input type="checkbox" class="al-accordion-cb" />
-                <span class="al-accordion-name">Immersion</span>
-                <svg class="al-accordion-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <div class="al-accordion-body">
-                <div class="al-subcat-grid">
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Farm stay</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Cultural homestay</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Language immersion</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Craft apprenticeship</label>
-                </div>
-              </div>
+            <div class="al-cat-section-label">Immersion</div>
+            <div class="al-cat-chips" data-cat="Immersion">
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Farm stay</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Cultural homestay</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Language immersion</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Craft apprenticeship</button>
             </div>
-            <div class="al-accordion-item">
-              <div class="al-accordion-head" onclick="toggleAccordion(this)">
-                <input type="checkbox" class="al-accordion-cb" />
-                <span class="al-accordion-name">Learning</span>
-                <svg class="al-accordion-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <div class="al-accordion-body">
-                <div class="al-subcat-grid">
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Scuba certification</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Yoga teacher training</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Cooking classes</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Photography</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Riding lessons</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Arts &amp; crafts</label>
-                </div>
-              </div>
+            <div class="al-cat-section-label">Learning</div>
+            <div class="al-cat-chips" data-cat="Learning">
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Scuba certification</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Yoga teacher training</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Cooking classes</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Photography</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Riding lessons</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Arts &amp; crafts</button>
             </div>
           </div>
 
-          <!-- Volunteer flow categories (pre-expanded, Volunteering only) -->
-          <div id="volunteerCats" style="display:none">
-            <div class="al-accordion-item">
-              <div class="al-accordion-head is-open" onclick="toggleAccordion(this)">
-                <input type="checkbox" class="al-accordion-cb" checked />
-                <span class="al-accordion-name">Volunteering</span>
-                <svg class="al-accordion-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <div class="al-accordion-body is-open">
-                <p class="al-accordion-hint">Select the types of volunteer work you need:</p>
-                <div class="al-subcat-grid">
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" checked /> Work exchange</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Teaching</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Conservation</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Animal care</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Community &amp; health</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Farming</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Eco-building</label>
-                  <label class="al-subcat-label"><input type="checkbox" class="al-subcat-cb" /> Arts &amp; media</label>
-                </div>
-              </div>
+          <!-- Flat chip grid — volunteer flow -->
+          <div id="volunteerCatChips" style="display:none">
+            <div class="al-cat-section-label">Volunteering</div>
+            <div class="al-cat-chips" data-cat="Volunteering">
+              <button class="al-cat-chip al-cat-chip--active" onclick="catChipToggle(this)">Work exchange</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Teaching</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Conservation</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Animal care</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Community &amp; health</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Farming</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Eco-building</button>
+              <button class="al-cat-chip" onclick="catChipToggle(this)">Arts &amp; media</button>
+            </div>
+          </div>
+
+          <!-- No results state -->
+          <div class="al-cat-no-results" id="catNoResults" style="display:none">No matches — try a different word.</div>
+
+          <!-- Auto-derived main category -->
+          <div class="al-cat-derived" id="catDerived">
+            <span class="al-cat-derived-label">Main category</span>
+            <div class="al-cat-derived-pills" id="catDerivedPills">
+              <span class="al-cat-derived-pill">Adventure</span>
             </div>
           </div>
         </div>
@@ -3327,8 +3407,87 @@ function setFlow(btn) {
   document.querySelectorAll('.al-flow-opt').forEach(function(b){ b.classList.remove('al-flow-opt--active'); });
   btn.classList.add('al-flow-opt--active');
   var isVol = btn.dataset.flow === 'volunteers';
-  document.getElementById('customerCats').style.display = isVol ? 'none' : 'block';
-  document.getElementById('volunteerCats').style.display = isVol ? 'block' : 'none';
+  document.getElementById('customerCatChips').style.display = isVol ? 'none' : 'block';
+  document.getElementById('volunteerCatChips').style.display = isVol ? 'block' : 'none';
+  // Clear search when switching flow
+  catClearSearch();
+  catUpdateDerived();
+}
+
+// ── CATEGORY CHIP PICKER ────────────────────────────────────
+function catChipToggle(chip) {
+  chip.classList.toggle('al-cat-chip--active');
+  catUpdateDerived();
+}
+
+function catFilterChips() {
+  var query = document.getElementById('catSearch').value.trim().toLowerCase();
+  var clearBtn = document.getElementById('catSearchClear');
+  clearBtn.style.display = query ? '' : 'none';
+
+  // Determine active panel
+  var panel = document.getElementById('customerCatChips').style.display !== 'none'
+    ? document.getElementById('customerCatChips')
+    : document.getElementById('volunteerCatChips');
+
+  var anyVisible = false;
+  var sectionLabels = panel.querySelectorAll('.al-cat-section-label');
+  var chipGroups = panel.querySelectorAll('.al-cat-chips');
+
+  chipGroups.forEach(function(group, i) {
+    var chips = group.querySelectorAll('.al-cat-chip');
+    var groupHasMatch = false;
+    chips.forEach(function(chip) {
+      var text = chip.textContent.toLowerCase();
+      var match = !query || text.includes(query);
+      chip.classList.toggle('al-cat-chip--hidden', !match);
+      if (match) groupHasMatch = true;
+    });
+    if (sectionLabels[i]) {
+      sectionLabels[i].style.display = groupHasMatch ? '' : 'none';
+    }
+    group.style.display = groupHasMatch ? '' : 'none';
+    if (groupHasMatch) anyVisible = true;
+  });
+
+  document.getElementById('catNoResults').style.display = anyVisible ? 'none' : '';
+}
+
+function catClearSearch() {
+  var inp = document.getElementById('catSearch');
+  if (inp) inp.value = '';
+  document.getElementById('catSearchClear').style.display = 'none';
+  // Show all chips
+  document.querySelectorAll('.al-cat-chip').forEach(function(c){ c.classList.remove('al-cat-chip--hidden'); });
+  document.querySelectorAll('.al-cat-chips, .al-cat-section-label').forEach(function(el){ el.style.display = ''; });
+  document.getElementById('catNoResults').style.display = 'none';
+}
+
+function catUpdateDerived() {
+  // Count active chips per parent group (data-cat attribute)
+  var counts = {};
+  document.querySelectorAll('.al-cat-chips').forEach(function(group) {
+    var cat = group.dataset.cat;
+    if (!cat) return;
+    var active = group.querySelectorAll('.al-cat-chip--active').length;
+    if (active > 0) counts[cat] = (counts[cat] || 0) + active;
+  });
+
+  var derived = document.getElementById('catDerived');
+  var pillsEl = document.getElementById('catDerivedPills');
+  var cats = Object.keys(counts);
+
+  if (cats.length === 0) {
+    derived.classList.add('al-cat-derived--empty');
+    pillsEl.innerHTML = '';
+  } else {
+    derived.classList.remove('al-cat-derived--empty');
+    // Sort by count descending, show all matched categories
+    cats.sort(function(a, b){ return counts[b] - counts[a]; });
+    pillsEl.innerHTML = cats.map(function(c){
+      return '<span class="al-cat-derived-pill">' + c + '</span>';
+    }).join('');
+  }
 }
 
 // ── TOGGLE PAIRS ───────────────────────────────────────────
