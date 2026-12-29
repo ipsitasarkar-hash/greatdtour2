@@ -357,6 +357,23 @@ body { font-family: var(--font-sans); background: var(--bg); color: var(--text);
 }
 
 @media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; }
+  .bottombar { left: 0; }
+  .sidebar-toggle { display: flex; }
+  .intro-screen { padding: 32px 24px 100px; }
+  .intro-title { font-size: 28px; }
+  .flow-screen { padding: 32px 24px 100px; }
+  .sg-cols { grid-template-columns: 1fr; }
+  .story-header { flex-direction: column; }
+  .persona-row { flex-direction: column; }
+  .persona-card { max-width: 100%; }
+  .area-divider { padding: 40px 24px 24px; }
+}
+</style>
+</head>
+<body>
 
 <!-- TOP BAR -->
 <div class="topbar">
